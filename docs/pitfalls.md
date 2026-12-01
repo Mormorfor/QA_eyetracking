@@ -56,13 +56,14 @@ by the fraction of words that were read, and you recover the per-read-word value
 
 | Metric | Answers A → D | Spread | What that means |
 |---|---|---|---|
-| first fixation duration | 192.2 · 184.8 · 181.9 · 181.2 ms | **6%** | almost pure coverage — it is `skip_rate` wearing a hat |
+| first fixation duration | 192.2 · 184.8 · 181.9 · 181.2 ms | **6%** | almost nothing beyond coverage — averaged with unread words as 0, it would be `skip_rate` wearing a hat |
 | dwell time | 381.2 · 323.3 · 296.5 · 284.7 ms | **34%** | real signal on top of coverage |
 | fixation count | 1.911 · 1.693 · 1.581 · 1.536 | **24%** | real signal on top of coverage |
 
 A word inside the chosen answer genuinely gets more time and more fixations *when it is
-read*. First fixation duration does not — the differences between answers on that metric are
-entirely about how often the words got read at all.
+read*. First fixation duration does not. Averaged with unread words as 0, its differences
+between answers would be entirely about how often the words got read. That is why it leaves
+unread words out (next table), and why, measured that way, it barely separates the answers.
 
 ### Which metrics include unread words, and which don't
 
@@ -89,86 +90,154 @@ zeros. That zero is real data and needs no special handling.
 ### Where missing values do need care
 
 Pupil size and first fixation duration follow the exclude convention, so they are the two
-families that carry genuine NaN — one cell for every area a participant never fixated.
+families that carry genuine NaN — one cell for every area a participant never fixated. The
+z-scored pupil has a few more: a trial with only one pupil reading has no SD, so its one fixated
+area has no z-score either (7 trials on L1, `data-pipeline.md` §8).
 
 On L1:
 
-| | Cells per metric family |
-|---|---|
-| the five area columns | **8,461** — question 5,810 · A 253 · B 784 · C 829 · D 785 |
-| all ten columns (areas plus the five contrasts) | **10,021** |
+| | First fixation duration | Pupil size, z-scored |
+|---|---|---|
+| the five area columns | **8,461** — question 5,810 · A 253 · B 784 · C 829 · D 785 | **8,467** — question 5,815 · D 786, the rest the same |
+| all ten columns (areas plus the five contrasts) | **10,021** | **10,028** |
 
 The contrasts inherit NaN unevenly, which matters if you quote either number. `__wrong_mean`
-is NaN only when all three wrong answers went unread (158 trials). `__contrast`,
-`__distance_furthest` and `__distance_closest` are NaN when *either* side is (383 trials).
+is NaN only when all three wrong answers have no value (first fixation duration 158 trials,
+pupil 159). `__contrast`, `__distance_furthest` and `__distance_closest` are NaN when *either*
+side is (383 trials).
 
 **The model fills every NaN with `0`.** For a z-scored pupil that asserts "this area had
-exactly this participant's average pupil size" for an area they never looked at — a specific
+exactly this trial's average pupil size" for an area they never looked at — a specific
 claim, and a false one. The fill is a deliberate choice, and `conventions.md` has the
 reasoning; what matters here is that you know those cells are assumptions, not measurements.
 
 In the headline model it is **253 cells, 1.3% of trials**, all in
 `mean_max_fix_pupil_size_z__correct`. The other nine features have none.
 
+For first fixation duration the fill does something more specific, covered next.
+
+### When first fixation duration is just skip rate, and when it isn't
+
+| Where | Unread words and areas | Skip rate in disguise? |
+|---|---|---|
+| the per-area value, `mean_first_fixation_duration`, on all four datasets | unread words left out; an area with no word read is NaN, never 0 | **No.** On L1's answers its correlation with `skip_rate` is −0.02 to +0.03 |
+| `attention_allocation` (bar plots, heatmaps, mixed models) and preference matching | NaN areas left out | **No.** Each answer's `n` counts only the trials where it was read, so `n` differs between answers |
+| the model | NaN filled with `0` | **Yes, in the filled cells.** Real values average 185 ms on L1 (SD 56), so a filled 0 on one answer (`__answer_X`, `__correct`, `__wrong_mean`) sits 3.3 SD below the mean and in effect says "this answer was never looked at", which is `skip_rate` = 1. On a difference (`__contrast`, `__distance_*`) a filled 0 says "no difference" instead |
+
+No saved feature set in `configs/feature_sets/` uses first fixation duration, so the last row
+matters for feature search and the explorations, not for the paper's models.
+
+The question area is the one place the value tracks skipping on its own: −0.26 on L1, −0.43 on
+KnowQA. Unread words are already left out there too, so this is a real relationship in the data,
+not one built in by the averaging.
+
 ---
 
-## 3. Participant-level features depend on which trials you hand them
+## 3. A person's opening-scan features depend on which of their trials you use
 
-A dominance score summarises a person across their trials. Which trials? Whichever ones are
-in the frame you passed.
+Some features describe a person, not a single trial. These are the opening-scan features:
+`dominance_score_*`, `breaks_pattern_*`, `strategy_distance_*` and `breaks_x_dominance_*`. A
+person's opening scan on a trial is the first four places they look on the answer screen, in
+order (§4). Each feature comes in two versions: `_with_q` counts looks at the question, `_no_q`
+leaves them out.
 
-The strategy and dominance features take two arguments that make this explicit:
+The features are built in two steps:
 
-| | What it decides | Default |
-|---|---|---|
-| `scope_df` | which trials estimate the aggregate | the frame being featurised — never wider |
-| `scope_by` | how to subdivide below the participant | not at all — one value per person, pooling regimes and sessions |
+1. Find each person's usual scan: the opening scan they use most often.
+2. Compare every trial with it. `dominance_score` is the share of the person's trials that use
+   their usual scan. `breaks_pattern` is 1 when a trial does not use it. `strategy_distance`
+   says how different the trial's scan is from it.
 
-The default is the narrow one, and that is deliberate: a score computed over *all* of
-someone's trials includes the held-out ones, so attaching it to a training row leaks the test
-set into the model. Small — one number per person — but real, and easy for a reviewer to
-name.
+Step 1 uses only the trials you give the function. Give it a different set of trials and the
+same person can get a different usual scan, and so different values in all of these features.
+Nothing warns you when this happens.
 
-**Read a saved dominance score by looking at its trial count first.** Every row carries
-`n_strategy_trials_with_q` and `n_strategy_trials_no_q`. A proportion looks identical whether
-it came from 145 trials or 46; the count is the only thing that tells them apart. On KnowQA,
-145 means pooled across a person's regimes and sittings, about 48 means one regime.
+### Choosing which trials are used
 
-### The two studies split in opposite directions
+`build_trial_level_pattern_features` in `features/strategies.py` has two optional arguments for
+this. `features/build.py` passes them on as `pattern_scope_df` and `pattern_scope_by`.
 
-| | Study 1 (L1) | Study 2 (KnowQA) |
-|---|---|---|
-| what varies | question preview | knowledge regime |
-| design | **between** participants | **within** participants |
-| a person appears in | exactly one group | all three regimes, every session |
-| splitting by it | **safe** | **splits that person's trials** |
+**`scope_df` is a DataFrame of trials** The usual scan is found from
+these trials.
 
-**Study 1 is safe.** 360 participants, 180 per group, nobody in both. So a per-participant
-feature comes out the same whether you compute it on `hunters` alone or on everybody —
-pooling the other group adds that person no trials.
+- Leave it out, and the usual scan is found from `df`: the same trials you are building
+  features for.
+- Pass a DataFrame, and the usual scan is found from it instead. It can contain trials that
+  are not in `df`. For example, `df` holds one person's 48 no-knowledge trials and `scope_df`
+  holds all 145 of their trials. You get features for the 48 trials, and the usual scan they
+  are compared with comes from all 145.
 
-**Study 2 is not.** Filtering KnowQA to one regime keeps the participant but drops two thirds
-of their trials, so anything per-participant becomes a different quantity. Do not reason by
-analogy from hunters/gatherers — it is the opposite design. KnowQA also has a second version
-of this: one person sits for several sessions, so regime and session are two different ways
-of cutting the same person's data.
 
-### Where this actually bites
+**`scope_by` is a list of column names.** It splits each person's trials by those columns and
+finds one usual scan for each part. With `scope_by=["regime"]`, each Study 2 participant gets
+one usual scan per knowledge regime. Leave it out, and each person gets one usual scan from all
+their trials.
 
-**Cross-validation.** By default each fold is cut from the ready-made model table, where these
-features are worked out from all of a person's trials, held-out ones included. That is fine for
-the saved feature sets, which do not use them. For a feature set that does, pass
-`rebuild_features=True` (`modeling/crossval.py`): the features are then rebuilt from each
-regime's own trials. Per regime is the only scope that works, because in a new-person regime
-the person has no training trials to estimate from. On KnowQA the two scopes give a different
+### Check how many trials a score came from
+
+Every row has `n_strategy_trials_with_q` and `n_strategy_trials_no_q`: the number of trials the
+usual scan was found from. A score of 0.5 looks the same whether it came from 145 trials or
+from 48; only this count tells them apart. On KnowQA, about 145 means all of a person's
+trials, and about 48 means one knowledge regime.
+
+### Study 1 and Study 2 differ here
+
+**Study 1 (L1):** each person is in one group only, hunters or gatherers. Keeping one group
+removes whole people. Everyone left still has all their trials, so their usual scan does not
+change.
+
+**Study 2 (KnowQA):** each person did all three knowledge regimes, over several sessions.
+Keeping one regime keeps the person but only about a third of their trials, so their usual scan
+can change. On KnowQA, finding the usual scan per regime instead of from all trials changes
 `breaks_pattern_no_q` on 52 of 300 no-knowledge trials.
 
-**Any filter that keeps a person but drops some of their trials** — correct-trials-only
-analyses, exclusion thresholds, and so on.
+So do not assume Study 2 behaves like Study 1 here.
 
-**KnowQA sessions.** Pupil baselines are per person, computed over that dataset's own
-fixations. Strategy features pool across sittings unless you pass
-`scope_by=["session_id"]`.
+Sessions also split a KnowQA person's trials. The usual scan uses all of a person's sessions
+together unless you ask otherwise: pass `scope_by=["session_id"]` for one per session. The
+pupil features are not affected, because each pupil size is measured against its own trial
+(`features/pupil.py`).
+
+### When this matters
+
+**Cross-validation.** The ready-made model table (`load_model_ready()`) finds each person's
+usual scan from all their trials, including the ones set aside for testing. When training and
+test trials are both cut from this table, the training rows carry information from the test
+trials.
+
+- This can only happen in the `new_item` test set, where the same people are in training and
+  test. In `new_subject` and `both`, the test people are not in training.
+- What reaches the training rows is eye data from the test trials (which scan the person
+  used), never whether they answered correctly.
+- The saved feature sets in `configs/feature_sets/` do not use these features.
+  `GENERAL_FEATURES` and `ALL_FEATURES` do, and so does `run_full_features_correctness_bundle`
+  (`analyses/correctness_prediction/run.py`) when it is not given a feature list, because it
+  then uses every feature.
+- Only `analyses/correctness_prediction/comparison.py` refuses to run a model with these
+  features. `modeling/crossval.py` and `run.py` do not check: they run, and say nothing.
+- To cross-validate a model that uses them, call `modeling/crossval.py` with
+  `rebuild_features=True`. It rebuilds the features separately for the training trials and
+  for each test set, each from its own trials only. The test sets are new participants, new
+  paragraphs, or both; the code calls them `regime`, which has nothing to do with Study 2's
+  knowledge regimes. Each test set has to use its own trials, because a new participant has no
+  training trials to find a usual scan from. This works for Study 1 only.
+
+**The pupil features do not have this problem.** Each pupil size is z-scored against the
+average and SD of its own trial's fixations on that screen (`features/pupil.py`), so no other
+trial goes into it, held out or not.
+
+**Study 2's test of the L1 model uses all of a person's trials, on purpose.**
+`knowledge_regimes/comparison_runs.py` finds each person's usual scan from all their KnowQA
+trials, and only then splits the trials by regime. That way the features mean the same as when
+the L1 model learned them: something about the person, not about one regime. A usual scan per
+regime answers a different question, whether a person's scan changes with what they know, and
+the two can differ a lot. Computed per regime, participant 4000's `dominance_score_no_q` is
+0.224 under full knowledge and 0.630 under partial knowledge.
+
+**Any filter that keeps a person but removes some of their trials**, for example keeping only
+correct trials. If you build the features after filtering, the usual scan comes from the
+remaining trials only. If you want it to describe the whole person, pass the unfiltered trials
+as `scope_df`.
 
 ---
 

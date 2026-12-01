@@ -73,9 +73,11 @@ gets added without Diana's ruling.
 > Decided 2026-09-05 (**T3.14** in `docs/archive/restructure/todo.md`), implemented 2026-09-23.
 >
 > *The deviation:* this is "never silently replace a problematic value". A z-scored pupil of
-> `0` asserts *this area had exactly this participant's mean dilation*, and a first-fixation
+> `0` asserts *this area had exactly this trial's mean dilation*, and a first-fixation
 > duration of `0` asserts a fixation of length zero. Neither is a measurement; both are
-> assumptions about areas the participant never looked at.
+> assumptions about areas the participant never looked at. Since real durations sit far above
+> 0, a filled duration on one answer also acts as a "never looked at" flag, that is, as skip
+> rate (`pitfalls.md` §2).
 >
 > *The fill is deliberately blanket.* **Every** NaN in the feature matrix becomes `0`, not
 > only those two families — Diana, 2026-09-23, amending T3.14's original point 2. One rule
@@ -87,7 +89,8 @@ gets added without Diana's ruling.
 > counted (`imputed_cell_counts`, `imputed_counts_`) and kept identifiable after the fact
 > (`imputed_mask_`), so a genuine `0` can always be told from a filled one. `pupil_size` and
 > `first_fixation_duration` are named in `EXCLUDE_CONVENTION_MARKERS` not to gate the fill but
-> to separate the missingness we can *explain* — an area nobody fixated — from any we cannot;
+> to separate the missingness we can *explain* — an area nobody fixated, or a trial with too
+> few pupil readings for an SD — from any we cannot;
 > a NaN outside them still gets `0`, but **warns** on the way so an upstream problem is not
 > absorbed invisibly. An imputation that is written down and counted is a stated modelling
 > choice; the same one unrecorded is the violation.
@@ -154,6 +157,27 @@ standard. Don't add comments that restate the code.
 
 ---
 
+## How to write: plain, short, no jargon
+
+This applies to everything Claude writes: code comments, docstrings, notebook text, the docs,
+and replies in chat. In Diana's words: "I want clear, simple language explanations for what
+the function / document does and why. I want minimal jargon, it should be very clear but also
+not too long."
+
+- **Plain words, short sentences.** Say what the thing does and why. Someone new to the
+  project should follow it on the first read.
+- **As little jargon as possible.** Use a technical term only when there is no plain one, and
+  say what it means the first time. Naming a column or an argument is fine, but say what it
+  holds and what kind of thing it is: a DataFrame, a list of column names, a yes/no flag.
+- **No figures of speech or stock phrases.** Say the thing directly. Never write "where it
+  bites", "load-bearing", "wearing a hat", "in disguise", or anything like them.
+- **No history**, except in the history documents (the change log in `docs/findings.md`, the
+  todo files, `docs/archive/`). No todo numbers (T3.14), no dates, no "used to be" or "was
+  changed to", no "decided on", no references to decision notes. Describe what is true now.
+- **Short.** Say each thing once. Leave out what the reader does not need.
+
+---
+
 ## Working with Diana
 
 ### She writes the paper; Claude does the code
@@ -211,7 +235,7 @@ that calls `fig.savefig` directly is a bug, not a shortcut.
 ```python
 save_output(
     fig,
-    analysis="correctness_associations",   # validated against plot_output.ANALYSES
+    analysis="correctness_by_length",   # validated against plot_output.ANALYSES
     plot="correctness_by_seq_len_threshold",
     tables={"summary": summary_df, "fisher": test_res},
     save=save, to_paper=None,

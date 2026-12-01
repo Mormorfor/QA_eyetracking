@@ -15,8 +15,8 @@ but not which of them is right.
   the fixation sequence, the press times and the fixation report.
 * `deliberation.py` -- groups of deliberation features added to the selected version, in
   every combination.
-* `matching.py` -- whether the chosen answer stood out on each measure (the
-  correctness-associations "matching" idea), as features added to the selected version.
+* `matching.py` -- whether the chosen answer stood out on each measure (the "matching"
+  idea of `analyses/correctness_by_length`), as features added to the selected version.
 * `tracker.py` -- the chosen set split into what needs no eye tracker, gaze times, and
   where the eyes went, to show what the eye tracker adds.
 * `wrong_trials.py` -- on wrong answers, whether the correct answer got more looking than

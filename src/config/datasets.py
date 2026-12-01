@@ -270,10 +270,10 @@ class Dataset:
         base = getattr(self, grain)
         return base.with_name(f"{base.stem}__{facet}{base.suffix}")
 
-    # Each person's typical pupil size, worked out separately for the answer
-    # screen and the paragraph screen. The two screens differ in brightness and
-    # in task, so the same person's baseline differs between them. Each is
-    # computed per participant from this dataset's own fixations on that screen.
+    # Each trial's average and SD of pupil size, worked out separately for the
+    # answer screen and the paragraph screen, because the two differ in
+    # brightness and in task. Each comes from this dataset's own fixations on
+    # that screen, and is saved as a record of what a build used.
     @property
     def pupil_baseline_answers(self) -> Path:
         return self.aux / "pupil_baseline__answers.csv"
@@ -488,9 +488,12 @@ TEXTS_NO_REPHRASALS_PATH = EXPERIMENT_DIR / "texts_no_rephrasals.csv"
 # Precomputed splits of the trials into training and test sets, ten folds per
 # group. The `*Folds` folders are the original assignments. The `*Refolded`
 # folders are what cross-validation uses: in them each trial's regime is
-# rebuilt from the group's participant split and the shared paragraph split,
-# and the pairs that cross the two held-out sets (a validation participant on
-# a test paragraph, or the reverse) count as test, both new. Both are made in
+# rebuilt from the group's participant split and the shared paragraph split.
+# A pair that crosses the two held-out sets goes to the test half, where the
+# validation half counts as seen: a validation participant on a test paragraph
+# is a new paragraph, and a test participant on a validation paragraph is a new
+# participant. This is also how the `*Folds` folders label them, so
+# `HuntersRefolded` is identical to `HuntersFolds`. Both are made in
 # src/vendor/cv_folds/create_merge_folds_csv.ipynb.
 # ---------------------------------------------------------------------------
 

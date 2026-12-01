@@ -2,7 +2,7 @@
 
 The model predicts whether a participant picked the correct answer. It gets two
 kinds of thing wrong, in very unequal numbers: false negatives (the person was
-right, the model said wrong) outnumber false positives by about eight to one.
+right, the model said wrong) outnumber false positives by seven to eight to one.
 Nothing in the training favours one kind of error over the other, so that comes
 from the data.
 
@@ -65,7 +65,7 @@ from src.modeling.confusion import (
 )
 
 # The three held-out regimes the paper reports. `train_train` is the training
-# set, and the three `val_*` regimes are a second test set whose trials would
+# set, and the three `val_*` regimes are the validation half, whose trials would
 # count the same reader twice here, so none of the four belong.
 TEST_REGIMES: List[str] = [
     "test_seen_subject_unseen_item",

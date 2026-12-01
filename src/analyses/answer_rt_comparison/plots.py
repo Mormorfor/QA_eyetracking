@@ -4,7 +4,7 @@ One figure with two curves: the share of correct answers as a function of the ti
 the correct answer, and as a function of the average time spent on the three wrong answers.
 The times are `RT_normalized_*`: the time spent on visits to each answer, divided by its
 number of words (`data-pipeline.md` §7) -- not the per-word area measurements that
-`correctness_associations` uses. On Study 1, accuracy hardly changes with time on the correct
+`correctness_by_length` uses. On Study 1, accuracy hardly changes with time on the correct
 answer, and falls steeply with time on the wrong ones.
 
 A second figure, `plot_correctness_by_each_answer_rt`, draws one curve per answer (A, B, C

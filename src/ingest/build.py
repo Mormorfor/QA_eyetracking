@@ -43,7 +43,7 @@ from src.config.datasets import (
 )
 from src.ingest.clicks import run_trial_level_pipeline
 from src.features.fixations import load_fixations, match_key_types
-from src.features.pupil import get_participant_pupil_stats
+from src.features.pupil import compute_trial_pupil_stats
 from src.features.reading_times import build_rt_and_tfd
 from src.features.last_visited import compute_last_area_labels
 from src.ingest.readers import load_raw_answers_data
@@ -311,7 +311,6 @@ def main(
     split_output_paths: dict = None,
     add_last: bool = True,
     add_rts: bool = True,
-    pupil_fixations_path: Path = None,
     pupil_stats_path: Path = PUPIL_BASELINE_ANSWERS_PATH,
     button_clicks_path: Path = BUTTON_CLICKS_PATH,
     button_clicks_fix_tsv_path: Path = FIX_A_TSV_PATH,
@@ -352,8 +351,7 @@ def main(
     - `ia_answers_path` -- the interest-area report (one row per word).
     - `fixations_path` -- the matching fixation report (one row per fixation),
       read once. Used for the button presses, the fixation sequence, the area
-      looked at before each press, the reading times and, unless
-      `pupil_fixations_path` says otherwise, the pupil baseline.
+      looked at before each press, the reading times and the pupil baseline.
     - `button_clicks_fix_tsv_path` -- where the message log for the button
       presses is. Study 1 keeps it in a separate TSV export. For a fixation
       report that holds it too (Study 2), pass `button_clicks_fix_tsv_path=None`,
@@ -362,9 +360,9 @@ def main(
 
     **Side files** (saved when `save_auxiliary=True`):
 
-    - the answer-screen pupil baseline: each participant's typical pupil size,
-      worked out from the fixation report -> `pupil_stats_path`. The paragraph
-      screen has its own baseline, made in `features/paragraph/spans.py`.
+    - the answer-screen pupil baseline: each trial's average and SD of pupil
+      size, worked out from that trial's fixations -> `pupil_stats_path`. The
+      paragraph screen has its own baseline, made in `features/paragraph/spans.py`.
     - the button presses (only when `add_last`) -> `button_clicks_path`.
     - the area looked at before each press (`add_last`) -> `last_labels_path`.
     - the reading times (`add_rts`) -> `rt_and_tfd_path`.
@@ -379,11 +377,6 @@ def main(
       needs (`registry.raw_whitelist`). Pass False to read every column, e.g. to
       check that the filter changes nothing.
     """
-    # The pupil baseline comes from the same fixation report as everything else,
-    # unless pupil_fixations_path names a different one.
-    if pupil_fixations_path is None:
-        pupil_fixations_path = fixations_path
-
     if verbose:
         print(f"\nLoading raw answers from: {ia_answers_path}")
 
@@ -453,19 +446,15 @@ def main(
             for func, kwargs in group_funcs
         ]
 
-    # Work out each participant's typical pupil size on the answer screen, and give
-    # it to the pupil z-scoring feature (only if that feature is being run). It is
-    # always computed from this run's fixations, never loaded from a file.
+    # Work out each trial's average and SD of pupil size on the answer screen,
+    # from that trial's fixations, and give them to the pupil z-scoring feature
+    # (only if that feature is being run). Always computed from this run's
+    # fixations, never loaded from a file.
     #
     # The paragraph screen gets its own baseline, in features/paragraph/spans.py:
-    # the two screens differ in brightness and in task, so a person's typical
-    # pupil size is not the same on both.
+    # the two screens differ in brightness and in task.
     if any(func is add_zscored_pupil_columns for func, _ in base_funcs):
-        pupil_stats = get_participant_pupil_stats(
-            fixations_path=pupil_fixations_path,
-            fixations=fixations_df if pupil_fixations_path == fixations_path else None,
-            verbose=verbose,
-        )
+        pupil_stats = compute_trial_pupil_stats(fixations_df)
         # Saved as a record of the baseline this run used.
         if save_auxiliary:
             _save(

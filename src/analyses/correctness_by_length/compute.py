@@ -37,7 +37,7 @@ from src.features.sequences import (
     parse_seq,
     sequence_len_literal_eval,
 )
-from src.analyses.correctness_associations.stats import (
+from src.analyses.correctness_by_length.stats import (
     correctness_by_seq_len_threshold_test,
     correctness_by_sequence_pattern_test,
     correctness_by_trial_mean_dwell_threshold_test,

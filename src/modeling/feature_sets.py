@@ -331,7 +331,7 @@ def get_derived_feature_cols(df: pd.DataFrame) -> List[str]:
     Return the five sequence statistics (`DERIVED_COLS`) present in df.
 
     Preference matching is deliberately not a model feature. It is used as an
-    analysis instead: `analyses/correctness_associations/plots.py` calls
+    analysis instead: `analyses/correctness_by_length/plots.py` calls
     `features/preference.py::compute_trial_matching` directly, for each measure
     and direction it needs. It is a family with settings, not one column.
     """

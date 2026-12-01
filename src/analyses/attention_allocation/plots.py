@@ -56,6 +56,9 @@ def plot_area_ci_bar(
     Saves the figure and a summary (mean, sd and n per answer; n counts the trials
     with a value) through `save_output`, under reports/attention_allocation/ in a
     subfolder per measurement. Returns (fig, summary).
+
+    For first-fixation duration and pupil size, an answer nobody looked at has no
+    value and is left out, so n differs between answers (pitfalls.md §2).
     """
 
     dedup = df[list(trial_cols) + [area_col, stat_col]].drop_duplicates(
@@ -201,8 +204,8 @@ def matrix_plot_ABCD(
 ) -> pd.DataFrame:
     """Heatmap of one measurement by answer (rows) and screen position (columns).
 
-    Each cell is the measurement's mean over trials, for that answer when it was
-    shown in that position. `df` must already hold only the trials where
+    Each cell is the measurement's mean over the trials with a value, for that
+    answer when it was shown in that position. `df` must already hold only the trials where
     `selected` was chosen: `selected` and `h_or_g` only label the figure and its
     file name. `stat` is meant to come from `AREA_METRIC_COLUMNS_VIZES` (pupil
     size in mm). `drop_questions=True` leaves the question out.

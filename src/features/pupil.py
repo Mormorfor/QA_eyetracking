@@ -1,14 +1,22 @@
-"""Pupil size: convert to millimetres, and z-score against each person's own
-typical size.
+"""Pupil size: convert to millimetres, and z-score against the trial's own
+average.
 
 The tracker reports pupil size as an area in its own units. This converts it to
 a diameter in mm, then expresses it as a z-score: how many standard deviations
-above or below that participant's own average it is. Z-scoring keeps people
-with naturally larger pupils from dominating.
+above or below the trial's own average it is.
 
-Each person's average and SD (the "baseline") come from all of their fixations
-on one screen of one dataset. The answer screen and the paragraph screen each
-get their own baseline, because they differ in brightness and in task.
+The average and SD (the "baseline") come from all of the trial's fixations on
+one screen, including fixations on the question and outside every area. So a
+z-score says how the pupil on one part of the screen compared with the rest of
+the same trial. Nothing outside the trial goes into it: not the person's other
+trials, and so never a held-out trial. The answer screen and the paragraph
+screen each get their own baseline, because they differ in brightness and in
+task.
+
+A trial with fewer than two pupil readings on a screen (none at all included),
+or with readings that are all equal, has no usable SD. Its z-scores on that
+screen are left empty (NaN), and the build prints how many such trials there
+are.
 """
 
 import sys
@@ -25,9 +33,8 @@ import pandas as pd
 from src.config import columns as C
 from src.features import area_metrics as am
 
-# This module deliberately knows no dataset paths. It computes a baseline from
-# whatever fixations it is given, so the caller must say which ones -- it can
-# never quietly fall back to another dataset's fixations.
+# A trial is one participant x TRIAL_INDEX; the baseline is joined on both.
+TRIAL_KEYS = list(C.TRIAL_ID_COLS)
 
 
 def scale_pupil_area_to_mm(
@@ -47,138 +54,87 @@ def scale_pupil_area_to_mm(
     return scaling_factor * np.sqrt(pupil_area)
 
 
-def compute_participant_pupil_stats(
-    df: pd.DataFrame,
-    group_col: str = C.PARTICIPANT_ID,
-) -> pd.DataFrame:
-    """Each person's average and SD of pupil size (in mm), over their fixations.
+def compute_trial_pupil_stats(fixations: pd.DataFrame) -> pd.DataFrame:
+    """Each trial's average and SD of pupil size (in mm), over its fixations on
+    one screen.
 
-    `df` is a fixation report (one row per fixation). `group_col` decides what
-    "this person's typical pupil size" means; the project uses the person
-    (`participant_id`) for every dataset, so in Study 2 a person's sessions are
-    pooled.
+    `fixations` is that screen's fixation report (one row per fixation), with
+    its ids given the word table's types (`fixations.match_key_types`), so the
+    result can be joined to the word table. A fixation with no pupil reading is
+    left out of the average and SD.
 
-    Returns columns [group_col, pupil_mean, pupil_sd].
+    Returns one row per trial: the trial's ids, `pupil_n` (how many readings),
+    `pupil_mean` and `pupil_sd`. `pupil_sd` is NaN with fewer than two readings.
     """
-    df_local = df.copy()
-
-    df_local["pupil_mm"] = scale_pupil_area_to_mm(df_local[C.CURRENT_FIX_PUPIL_SIZE])
-
+    pupil_mm = scale_pupil_area_to_mm(fixations[C.CURRENT_FIX_PUPIL_SIZE])
     return (
-        df_local.groupby(group_col)["pupil_mm"]
-        .agg(pupil_mean="mean", pupil_sd="std")
+        fixations[TRIAL_KEYS]
+        .assign(pupil_mm=pupil_mm.values)
+        .groupby(TRIAL_KEYS)["pupil_mm"]
+        .agg(pupil_n="count", pupil_mean="mean", pupil_sd="std")
         .reset_index()
     )
 
 
-def get_participant_pupil_stats(
-    stats=None,
-    fixations_path: Path = None,
-    fixations=None,
-    group_col: str = C.PARTICIPANT_ID,
-    verbose: bool = True,
-) -> pd.DataFrame:
-    """Each person's pupil baseline (average and SD), from the source you name.
-
-    In order of preference:
-    1. `stats`, if it is already a baseline table -- used as is;
-    2. `fixations`, an already-loaded fixation report;
-    3. the fixation report at `fixations_path`.
-
-    There is no default: if none is given, this stops with an error, so a
-    baseline can never quietly come from the wrong dataset or screen.
-
-    The pipeline always computes the baseline from fixations. The saved
-    `pupil_baseline__*.csv` files are a record of what a run used, not an input:
-    a baseline read back from a file cannot say which fixations it came from.
-
-    Returns columns [group_col, pupil_mean, pupil_sd].
-    """
-    if isinstance(stats, pd.DataFrame):
-        return stats
-
-    if isinstance(fixations, pd.DataFrame):
-        if verbose:
-            print("Computing participant pupil stats from preloaded fixations")
-        return compute_participant_pupil_stats(fixations, group_col=group_col)
-
-    if fixations_path is None:
-        raise ValueError(
-            "No pupil baseline source given. Pass one of: `stats` (a resolved "
-            "stats frame), `fixations` (a loaded fixation report), or "
-            "`fixations_path` (a fixation report to compute from). There is no "
-            "default, so that a baseline can never come from the wrong dataset."
-        )
-    if verbose:
-        print(f"Computing participant pupil stats from: {fixations_path}")
-    return compute_participant_pupil_stats(
-        pd.read_csv(fixations_path), group_col=group_col
+def report_trials_without_sd(
+    df: pd.DataFrame,
+    stats: pd.DataFrame,
+    screen_label: str,
+) -> int:
+    """Print how many of the trials in `df` have no usable pupil SD on this
+    screen, so that their pupil z-scores are empty. Returns that number."""
+    trials = df[TRIAL_KEYS].drop_duplicates().merge(stats, on=TRIAL_KEYS, how="left")
+    no_sd = int((trials["pupil_sd"].isna() | (trials["pupil_sd"] <= 0)).sum())
+    print(
+        f"  pupil baseline, {screen_label}: one per trial. {no_sd} of "
+        f"{len(trials):,} trials have no usable SD (fewer than two pupil "
+        f"readings, or all equal), so their pupil z-scores are left empty."
     )
+    return no_sd
 
 
-def zscore_pupil_by_participant(
+def zscore_pupil_by_trial(
     df: pd.DataFrame,
     pupil_col: str,
-    participant_col: str,
-    stats,
+    stats: pd.DataFrame,
     out_col: str = None,
 ) -> pd.DataFrame:
-    """Z-score one pupil column against each person's baseline.
+    """Z-score one pupil column against each trial's baseline.
 
-        pupil_z = (pupil - person's average) / person's SD
+        pupil_z = (pupil - trial's average) / trial's SD
 
-    `stats` is the baseline table (columns participant_col, pupil_mean,
-    pupil_sd), or the path to one. It is required.
+    `stats` is the baseline table from `compute_trial_pupil_stats`, for the
+    same screen as `df`. A trial whose SD is missing or zero gets NaN. So does a
+    trial with no fixation on the screen at all: it has no row in `stats`, and
+    no pupil value in `df` either.
 
-    Stops with an error if anyone in `df` has no baseline, or a baseline SD
-    that is missing or not positive -- otherwise their z-scores would quietly
+    Stops with an error if a trial has pupil values in `df` but no row in
+    `stats`: the word table saw fixations that the fixation report does not
+    have, so the two do not match, and those values would otherwise quietly
     come out empty.
     """
     if out_col is None:
         out_col = f"{pupil_col}_z"
 
-    if isinstance(stats, pd.DataFrame):
-        stats_df = stats
-    else:
-        stats_df = pd.read_csv(stats)
+    read = df.loc[df[pupil_col].notna(), TRIAL_KEYS].drop_duplicates()
+    unmatched = read.merge(
+        stats[TRIAL_KEYS], on=TRIAL_KEYS, how="left", indicator=True
+    ).query("_merge == 'left_only'")[TRIAL_KEYS]
+    if len(unmatched):
+        raise ValueError(
+            f"{len(unmatched)} trial(s) have `{pupil_col}` values in the word "
+            f"table but no fixation in this screen's fixation report: "
+            f"{unmatched.head(10).to_dict('records')}. The report and the word "
+            "table do not match. Do not z-score without a baseline."
+        )
 
-    stats_df = stats_df[[participant_col, "pupil_mean", "pupil_sd"]]
-
-    # Everyone needs a usable baseline. Without these checks, a missing one would
-    # silently give that person empty z-scores. The worst case is a baseline
-    # table from another dataset: no ids would match, and every z-score would be
-    # empty without any error.
-    missing = sorted(
-        set(df[participant_col].dropna().unique())
-        - set(stats_df[participant_col].dropna().unique())
+    out = df.merge(
+        stats[TRIAL_KEYS + ["pupil_mean", "pupil_sd"]],
+        on=TRIAL_KEYS, how="left", validate="many_to_one",
     )
-    if missing:
-        raise ValueError(
-            f"No pupil baseline for {len(missing)} of "
-            f"{df[participant_col].nunique()} {participant_col} value(s): "
-            f"{missing[:10]}{' ...' if len(missing) > 10 else ''}. "
-            "Either the stats table is from a different dataset, or these people "
-            "have no fixations in the baseline report. Do not z-score without a "
-            "baseline."
-        )
-
-    unusable = stats_df[
-        stats_df[participant_col].isin(df[participant_col].dropna().unique())
-        & (stats_df["pupil_sd"].isna() | (stats_df["pupil_sd"] <= 0))
-    ][participant_col].tolist()
-    if unusable:
-        raise ValueError(
-            f"Pupil baseline SD is missing or non-positive for {participant_col} "
-            f"{unusable[:10]}{' ...' if len(unusable) > 10 else ''}. A z-score is "
-            "undefined here; too few baseline fixations is the usual cause."
-        )
-
-    df = df.merge(stats_df, on=participant_col, how="left")
-
-    df[out_col] = (df[pupil_col] - df["pupil_mean"]) / df["pupil_sd"]
-    df[out_col] = df[out_col].replace([float("inf"), float("-inf")], pd.NA)
-
-    return df.drop(columns=["pupil_mean", "pupil_sd"])
+    usable_sd = out["pupil_sd"].where(out["pupil_sd"] > 0)
+    out[out_col] = (out[pupil_col] - out["pupil_mean"]) / usable_sd
+    return out.drop(columns=["pupil_mean", "pupil_sd"])
 
 # ---------------------------------------------------------------------------
 # Preparing a screen's pupil columns, and the registry entries
@@ -189,24 +145,26 @@ def prepare_screen_pupil(
     df: pd.DataFrame,
     pupil_stats: pd.DataFrame,
     pupil_cols=None,
+    screen_label: str = "paragraph screen",
 ) -> pd.DataFrame:
     """Turn a screen's word columns into numbers, then convert the pupil
     columns to mm and z-score them.
 
-    `pupil_stats` must be this screen's own baseline, from this screen's
-    fixations. Used for the paragraph screen.
+    `pupil_stats` must be this screen's own per-trial baseline, from this
+    screen's fixations (`compute_trial_pupil_stats`). Used for the paragraph
+    screen.
     """
     from src.config.screens import PUPIL_RAW_COLS
     from src.features import area_metrics as _am
 
     cols = PUPIL_RAW_COLS if pupil_cols is None else pupil_cols
     out = _am.coerce_ia_columns(df, pupil=True)
+    report_trials_without_sd(out, pupil_stats, screen_label)
     for col in cols:
         out[col] = scale_pupil_area_to_mm(out[col])
-        out = zscore_pupil_by_participant(
+        out = zscore_pupil_by_trial(
             df=out,
             pupil_col=col,
-            participant_col=C.PARTICIPANT_ID,
             stats=pupil_stats,
             out_col=f"{col}_z",
         )
@@ -220,19 +178,18 @@ def add_zscored_pupil_columns(
     versions.
 
     The mm values replace the raw ones in the same columns. `pupil_stats` is
-    required and must be this dataset's own answer-screen baseline;
-    `ingest/build.py::main` works it out and passes it in.
+    required: this dataset's per-trial answer-screen baseline, which
+    `ingest/build.py::main` works out from the fixation report and passes in.
     """
     if pupil_stats is None:
         raise ValueError(
-            "add_zscored_pupil_columns needs `pupil_stats` for THIS dataset. "
-            "main() injects it; a direct caller must resolve it explicitly via "
-            "get_participant_pupil_stats(fixations_path=<this dataset's fixations>)."
+            "add_zscored_pupil_columns needs `pupil_stats`: the per-trial "
+            "baseline from THIS dataset's answer-screen fixations. main() passes "
+            "it in; a direct caller must make it with compute_trial_pupil_stats."
         )
-    pupil_stats = get_participant_pupil_stats(stats=pupil_stats)
-
     out = df.copy()
     out = out.reset_index()
+    report_trials_without_sd(out, pupil_stats, "answer screen")
 
     pupil_cols = [
         C.IA_MAX_FIX_PUPIL_SIZE,
@@ -243,10 +200,9 @@ def add_zscored_pupil_columns(
     for col in pupil_cols:
         out[col] = scale_pupil_area_to_mm(out[col])
 
-        out = zscore_pupil_by_participant(
+        out = zscore_pupil_by_trial(
             df=out,
             pupil_col=col,
-            participant_col=C.PARTICIPANT_ID,
             stats=pupil_stats,
             out_col=f"{col}_z",
         )

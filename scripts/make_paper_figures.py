@@ -27,6 +27,13 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+# Draw figures off-screen. Some plotting functions call plt.show() for the
+# notebooks; from the command line that would open a window for every figure.
+# Must run before anything imports matplotlib.pyplot.
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")
+
 
 @dataclass(frozen=True)
 class Figure:
@@ -46,8 +53,8 @@ FIGURES: list[Figure] = [
            "analysis:last_visitation", True),
     Figure("Results - Attention allocation", "attention_allocation",
            "analysis:attention_allocation", True),
-    Figure("Results - Correctness associations", "correctness_associations",
-           "analysis:correctness_associations", True),
+    Figure("Results - Correctness by length", "correctness_by_length",
+           "analysis:correctness_by_length", True),
     Figure("Results - Text Associations", "text_qa_relationship",
            "sequence of map/contrast calls; see analyses/text_qa_relationship/overview.ipynb", False),
     Figure("Results - Error analysis", "error_analysis",

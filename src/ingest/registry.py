@@ -145,6 +145,7 @@ FUNCTION_REGISTRY = {
             C.IA_MIN_FIX_PUPIL_SIZE,
             C.IA_AVERAGE_FIX_PUPIL_SIZE,
             C.PARTICIPANT_ID,
+            C.TRIAL_ID,
         ],
         "default_kwargs": {},
         "kind": "row",

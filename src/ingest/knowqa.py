@@ -46,14 +46,11 @@ Study 2 has no paragraph data, so `run_pipeline` refuses
 it converts TRIAL_INDEX to a number and drops what will not convert, which for
 these ids would be every row.)
 
-Pupil baseline: one per person
-------------------------------
-Each participant's typical pupil size is worked out once, pooling all their
-sessions and all three knowledge regimes -- the same as Study 1, so the pupil
-measures mean the same thing in both studies. `pupil_norm_unit="session"` (or
-``--pupil-norm-unit session``) instead gives one baseline per session; then the
-z-scoring is done in the `clean` step and the pipeline's own pupil feature is
-skipped.
+Pupil baseline: one per trial
+-----------------------------
+Pupil size is z-scored against the trial's own average and SD, worked out in
+the `pipeline` step from the trial's fixations -- the same as Study 1
+(`features/pupil.py`). Sessions and knowledge regimes do not come into it.
 """
 
 from __future__ import annotations
@@ -348,8 +345,8 @@ def add_identity_columns(
             print(f"  {participant}: {', '.join(sorted(labels_for_participant))}")
         repeats = sessions[sessions.apply(len) > 1]
         if len(repeats):
-            # Anything computed per participant -- the pupil baseline, the
-            # dominant scan strategy -- pools these sessions together.
+            # Anything computed per participant -- the dominant scan
+            # strategy -- pools these sessions together.
             print(
                 f"  NOTE: {len(repeats)} participant(s) sat more than one "
                 f"session ({', '.join(repeats.index)}), so per-participant "
@@ -389,10 +386,6 @@ RENAME_MAP: dict[str, str] = {
 # The row features Study 2 skips, as listed on its dataset record in
 # config/datasets.py. `run_pipeline` reads the record directly.
 EXCLUDED_BASE_FUNCS = set(dataset("knowqa").skip_base_features)
-
-# Also skipped when pupil size is normalized per session, because the clean step
-# has then already converted and z-scored it. See `add_zscored_pupil_columns_by`.
-PUPIL_BASE_FUNC = "add_zscored_pupil_columns"
 
 
 def answers_order_to_letters(value):
@@ -662,82 +655,15 @@ def check_text_alignment(
 
 
 # ---------------------------------------------------------------------------
-# Pupil normalization
+# Pupil columns
 # ---------------------------------------------------------------------------
 
-# The per-word pupil columns that get converted to mm and z-scored.
+# The per-word pupil columns the pipeline converts to mm and z-scores.
 PUPIL_IA_COLUMNS = (
     Con.IA_MAX_FIX_PUPIL_SIZE,
     Con.IA_MIN_FIX_PUPIL_SIZE,
     Con.IA_AVERAGE_FIX_PUPIL_SIZE,
 )
-
-PUPIL_STATS_NAME = "pupil_stats_by_session.csv"
-
-# "participant" (the default) gives one pupil baseline per person, pooling their
-# sessions, as the main pipeline does. "session" gives one per recording.
-PUPIL_NORM_UNITS = ("session", "participant")
-
-
-def compute_pupil_stats_by(fixations: pd.DataFrame, group_col: str) -> pd.DataFrame:
-    """Mean and standard deviation of pupil size (in mm) over all fixations,
-    per `group_col` (a person or a session).
-
-    Like `features.pupil.compute_participant_pupil_stats`, but the grouping
-    column is a choice, so the baseline can be per session.
-    """
-    from src.features.pupil import scale_pupil_area_to_mm
-
-    if Con.CURRENT_FIX_PUPIL_SIZE not in fixations.columns:
-        raise KeyError(
-            f"{Con.CURRENT_FIX_PUPIL_SIZE!r} not in the fixations report -- "
-            f"cannot compute pupil stats."
-        )
-    pupil_mm = scale_pupil_area_to_mm(fixations[Con.CURRENT_FIX_PUPIL_SIZE])
-    return (
-        pd.DataFrame({group_col: fixations[group_col].values, "pupil_mm": pupil_mm.values})
-        .groupby(group_col)["pupil_mm"]
-        .agg(pupil_mean="mean", pupil_sd="std")
-        .reset_index()
-    )
-
-
-def add_zscored_pupil_columns_by(
-    ia_df: pd.DataFrame,
-    fixations_df: pd.DataFrame,
-    group_col: str = Con.PARTICIPANT_ID,
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Convert the per-word pupil columns to mm and z-score them within `group_col`.
-
-    Like `features.pupil.add_zscored_pupil_columns`, but the grouping column is
-    a choice. Only used when `pupil_norm_unit="session"`; by default the main
-    pipeline does this per person.
-
-    Careful: the raw pupil columns are overwritten with their mm values, not
-    kept beside them.
-
-    Returns (the frame with `_z` columns added, the means and SDs used).
-    """
-    from src.features.pupil import (
-        scale_pupil_area_to_mm,
-        zscore_pupil_by_participant,
-    )
-
-    stats = compute_pupil_stats_by(fixations_df, group_col)
-
-    out = ia_df.copy()
-    for col in PUPIL_IA_COLUMNS:
-        if col not in out.columns:
-            raise KeyError(f"{col!r} not in the IA report -- cannot z-score pupils.")
-        out[col] = scale_pupil_area_to_mm(out[col])
-        out = zscore_pupil_by_participant(
-            df=out,
-            pupil_col=col,
-            participant_col=group_col,
-            stats=stats,
-            out_col=f"{col}_z",
-        )
-    return out, stats
 
 
 # ---------------------------------------------------------------------------
@@ -747,7 +673,6 @@ def add_zscored_pupil_columns_by(
 
 def clean_reports(
     raw_dir: Path,
-    pupil_norm_unit: str = "participant",
     strict: bool = True,
     verbose: bool = True,
 ) -> dict[str, Path]:
@@ -756,19 +681,10 @@ def clean_reports(
     For both the word and the fixation report: rename the columns and add the
     id columns (`standardize_columns`). Then print two checks -- missing trial
     numbers against recalibrations, and stored text against the words on
-    screen.
-
-    With `pupil_norm_unit="session"`, pupil z-scoring also happens here, using
-    per-session averages from the fixation report. With "participant" (the
-    default) it is left to the main pipeline.
+    screen. Pupil size is left raw; the pipeline converts and z-scores it.
 
     Returns {CSV name: path written}.
     """
-    if pupil_norm_unit not in PUPIL_NORM_UNITS:
-        raise ValueError(
-            f"pupil_norm_unit must be one of {PUPIL_NORM_UNITS}, got {pupil_norm_unit!r}"
-        )
-
     raw_dir = Path(raw_dir)
     csv_dir = raw_dir / CSV_SUBDIR
     cleaned_dir = csv_dir / CLEANED_SUBDIR
@@ -795,19 +711,6 @@ def clean_reports(
     check_text_alignment(frames[IA_REPORT_NAME], strict=False, verbose=verbose)
 
     written: dict[str, Path] = {}
-
-    if pupil_norm_unit == "session":
-        if verbose:
-            print(f"pupil z-scoring within {Con.SESSION_ID}:")
-        frames[IA_REPORT_NAME], pupil_stats = add_zscored_pupil_columns_by(
-            frames[IA_REPORT_NAME], frames[FIX_REPORT_NAME], group_col=Con.SESSION_ID
-        )
-        stats_path = cleaned_dir / PUPIL_STATS_NAME
-        pupil_stats.to_csv(stats_path, index=False)
-        written[PUPIL_STATS_NAME] = stats_path
-        if verbose:
-            print(pupil_stats.to_string(index=False))
-
     for name, df in frames.items():
         out_path = cleaned_dir / name
         df.to_csv(out_path, index=False)
@@ -822,48 +725,28 @@ def clean_reports(
 # ---------------------------------------------------------------------------
 
 
-def _require_pupil_z_columns(ia_path: Path) -> None:
-    """Stop if a "session" run is about to use a report cleaned for "participant".
+def _refuse_report_with_pupil_z(ia_path: Path) -> None:
+    """Stop if the cleaned word report already has z-scored pupil columns.
 
-    With "session", the pipeline skips its own pupil z-scoring and expects the
-    cleaned report to have the `_z` columns already. If they are missing, every
-    pupil feature would quietly come out empty.
-    """
-    header = pd.read_csv(ia_path, nrows=0)
-    missing = [f"{c}_z" for c in PUPIL_IA_COLUMNS if f"{c}_z" not in header.columns]
-    if missing:
-        raise ValueError(
-            f"{ia_path} is missing {missing} -- it was cleaned without "
-            f"per-session pupil normalization. Re-run the clean step with "
-            f"pupil_norm_unit='session', or run the pipeline with "
-            f"pupil_norm_unit='participant'."
-        )
-
-
-def _refuse_participant_over_session_cleaned(ia_path: Path) -> None:
-    """Stop if a "participant" run is about to use a report cleaned for "session".
-
-    The "session" clean step overwrites the raw pupil columns with mm values.
-    The "participant" pipeline would then convert them to mm a second time --
+    A report with `_z` pupil columns holds millimetres, not area units, in its
+    raw pupil columns. The pipeline would convert them to mm a second time --
     nothing would fail, and every pupil z-score would be quietly wrong. If this
-    stops your run, re-run the clean step with `pupil_norm_unit="participant"`.
+    stops your run, re-run the clean step.
     """
     header = pd.read_csv(ia_path, nrows=0)
     already = [f"{c}_z" for c in PUPIL_IA_COLUMNS if f"{c}_z" in header.columns]
     if already:
         raise ValueError(
-            f"{ia_path} already carries {already}, so it was cleaned with "
-            "pupil_norm_unit='session' -- and its raw pupil columns hold "
-            "millimetres, not area units. Running the participant path over it "
-            "would scale them a second time and silently produce wrong z-scores. "
-            "Re-run the clean step with pupil_norm_unit='participant' first."
+            f"{ia_path} already carries {already}, so its raw pupil columns "
+            "hold millimetres, not area units. The pipeline would scale them a "
+            "second time and silently produce wrong z-scores. Re-run the clean "
+            "step first."
         )
 
 
 def run_pipeline(
     cleaned_dir: Path,
     out_dir: Path,
-    pupil_norm_unit: str = "participant",
     include_paragraph: bool = False,
     verbose: bool = True,
 ) -> dict[str, Path]:
@@ -874,10 +757,6 @@ def run_pipeline(
     from the fixation report itself, which holds the messages too, so no
     separate messages report is needed.
 
-    `pupil_norm_unit` must match what `clean_reports` used; two checks stop the
-    run if it does not. With "session" the pipeline's own pupil z-scoring is
-    skipped, because the clean step has done it.
-
     Returns {name: path} for the three tables.
     """
     from src.ingest import registry as registry_mod
@@ -887,10 +766,6 @@ def run_pipeline(
     # dataset-specific below is read from its record.
     ds = dataset_for_root(out_dir)
 
-    if pupil_norm_unit not in PUPIL_NORM_UNITS:
-        raise ValueError(
-            f"pupil_norm_unit must be one of {PUPIL_NORM_UNITS}, got {pupil_norm_unit!r}"
-        )
     if include_paragraph and not ds.has_paragraph:
         raise ValueError(
             f"include_paragraph=True is unsupported for {ds.key} "
@@ -921,15 +796,9 @@ def run_pipeline(
             f"FUNCTION_REGISTRY does not define."
         )
     excluded = set(ds.skip_base_features)
-    if pupil_norm_unit == "session":
-        # The clean step has already converted and z-scored pupil size per
-        # session, so the pipeline must not do it again.
-        excluded.add(PUPIL_BASE_FUNC)
-        _require_pupil_z_columns(ia_path)
-    else:
-        # The pipeline will convert and z-score pupil size per person, which is
-        # only right if the cleaned report still has the raw values.
-        _refuse_participant_over_session_cleaned(ia_path)
+    # The pipeline converts and z-scores pupil size, which is only right if the
+    # cleaned report still has the raw values.
+    _refuse_report_with_pupil_z(ia_path)
     base_function_names = [
         name
         for name, entry in registry_mod.FUNCTION_REGISTRY.items()
@@ -949,10 +818,8 @@ def run_pipeline(
         # One fixation report feeds the pupil baseline, the fixation sequence
         # and the reading times.
         fixations_path=fix_path,
-        # With pupil_norm_unit="participant" (the default), main() works out each
-        # person's baseline from THIS dataset's fixations, pooling their
-        # sessions and regimes, and saves it here. With "session" the pipeline's
-        # pupil step is skipped (see above) and nothing is written here.
+        # main() works out each trial's pupil baseline from THIS dataset's
+        # fixations and saves it here.
         pupil_stats_path=ds.pupil_baseline_answers,
         button_clicks_path=aux_dir / "button_clicks_data.csv",
         last_labels_path=aux_dir / "all_participants_last.csv",
@@ -1018,7 +885,6 @@ STEPS = ("convert", "clean", "pipeline", "features")
 def prepare_know_qa(
     run: str = DEFAULT_RUN,
     steps: Iterable[str] = STEPS,
-    pupil_norm_unit: str = "participant",
     strict: bool = True,
     verbose: bool = True,
     runs: Mapping[str, tuple[Path, Path]] = RAW_RUNS,
@@ -1030,8 +896,7 @@ def prepare_know_qa(
     earlier ones are done. `features` reads the three tables `pipeline` wrote.
 
     `strict` stops the run when a recording name disagrees with the report's
-    own batch/list columns; otherwise it only warns. `pupil_norm_unit` chooses
-    one pupil baseline per person ("participant") or per session.
+    own batch/list columns; otherwise it only warns.
 
     Returns {name: path} for everything produced.
     """
@@ -1050,7 +915,6 @@ def prepare_know_qa(
         print(f"raw:   {raw_dir}")
         print(f"out:   {out_dir}")
         print(f"steps: {', '.join(requested)}")
-        print(f"pupil: z-scored per {pupil_norm_unit}")
 
     produced: dict[str, Path] = {}
 
@@ -1064,7 +928,6 @@ def prepare_know_qa(
             print("\n--- clean ---")
         cleaned = clean_reports(
             raw_dir,
-            pupil_norm_unit=pupil_norm_unit,
             strict=strict,
             verbose=verbose,
         )
@@ -1076,7 +939,6 @@ def prepare_know_qa(
         produced.update(run_pipeline(
             cleaned_dir,
             out_dir,
-            pupil_norm_unit=pupil_norm_unit,
             verbose=verbose,
         ))
 
@@ -1109,13 +971,6 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="stages to run (convert clean pipeline features)",
     )
     parser.add_argument(
-        "--pupil-norm-unit",
-        default="participant",
-        choices=list(PUPIL_NORM_UNITS),
-        help="baseline pupil sizes are z-scored against; 'participant' pools a "
-        "person's sessions",
-    )
-    parser.add_argument(
         "--lenient",
         action="store_true",
         help="warn instead of raising when a label's batch/list disagrees with "
@@ -1130,7 +985,6 @@ def main(argv: Sequence[str] | None = None) -> dict[str, Path]:
     return prepare_know_qa(
         run=args.run,
         steps=args.steps,
-        pupil_norm_unit=args.pupil_norm_unit,
         strict=not args.lenient,
         verbose=not args.quiet,
     )

@@ -9,7 +9,7 @@ look like -- that is `ingest/` -- and it never imports from `ingest/`.
     reading_times.py  how long each area was looked at, three ways
     sequences.py      the order areas were looked at, and statistics of it
     strategies.py     the opening scan and each person's dominant one
-    pupil.py          pupil size in mm, z-scored per person
+    pupil.py          pupil size in mm, z-scored within its trial
     last_visited.py   which area was looked at last
     preference.py     did the person choose the answer their eyes favoured
     scope.py          splitting Study 1 into hunters and gatherers

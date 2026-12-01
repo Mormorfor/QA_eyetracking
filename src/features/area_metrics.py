@@ -24,7 +24,10 @@ What is measured, per area:
     first fixation duration, pupil  left out -- these describe a fixation, and
                                     there was none
 
-Do not make these consistent; the difference is deliberate.
+Do not make these consistent; the difference is deliberate. Counting unread
+words as 0 would also turn first fixation duration into skip rate under
+another name, since its value per read word barely differs between areas
+(pitfalls.md §2).
 
 Two things differ between the screens, and follow from the area column:
 

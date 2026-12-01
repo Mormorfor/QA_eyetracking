@@ -13,7 +13,9 @@ folder is vendored code:
     from the hunters' tables.
   * `create_merge_folds_csv.ipynb`, cells 12–17, check that the two groups hold out the same
     paragraphs, then build `HuntersRefolded/` and `GatherersRefolded/` — the folds the
-    cross-validation uses — from `HuntersFolds/` and `GatherersFolds/`.
+    cross-validation uses — from `HuntersFolds/` and `GatherersFolds/`. As in the lab's
+    code, a validation participant or paragraph counts as seen for the test half, so
+    `HuntersRefolded/` comes out identical to `HuntersFolds/`.
 
 Building the folds from scratch runs in this order:
 

@@ -87,7 +87,7 @@ ANALYSES: Dict[str, str] = {
     "attention_allocation": "Per-area attention metrics across the five screen areas",
     "scan_strategies": "Opening-scan strategies, dominance, first-visit matrices, dominant eye",
     "last_visitation": "Last area fixated before select / before confirm",
-    "correctness_associations": "Correctness against scan effort, dwell, RT, preference matching",
+    "correctness_by_length": "Correctness against scan effort, dwell, RT, preference matching",
     "correctness_prediction": "The headline answer-correctness model",
     "correctness_prediction/person_variance": "Models fitted per participant: coefficients and accuracy",
     "correctness_prediction/knowledge_regimes": "Study 2 regimes, confidence, transfer",

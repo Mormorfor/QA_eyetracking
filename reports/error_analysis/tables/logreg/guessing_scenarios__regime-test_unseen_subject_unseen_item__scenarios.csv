@@ -1,0 +1,8 @@
+regime,scenario,mode,p,FP,FN,FN/FP,n_lucky,n_lucky_applied,clamped,n_trials
+test_unseen_subject_unseen_item,raw,-,,44.0,309.0,7.0227272727272725,0.0,0.0,False,1944
+test_unseen_subject_unseen_item,guess 1/2,excuse_false_negatives,0.5,44.0,0.0,0.0,325.0,309.0,True,1944
+test_unseen_subject_unseen_item,guess 1/2,proportional,0.5,306.970969734404,246.97096973440395,0.8045417778368001,325.0,325.0,False,1944
+test_unseen_subject_unseen_item,guess 1/3,excuse_false_negatives,0.3333333333333333,44.0,146.50000000000003,3.329545454545455,162.49999999999997,162.49999999999997,False,1944
+test_unseen_subject_unseen_item,guess 1/3,proportional,0.3333333333333333,175.48548486720196,277.985484867202,1.5840938928798958,162.49999999999997,162.49999999999997,False,1944
+test_unseen_subject_unseen_item,guess 1/4,excuse_false_negatives,0.25,44.0,200.66666666666669,4.560606060606061,108.33333333333333,108.33333333333333,False,1944
+test_unseen_subject_unseen_item,guess 1/4,proportional,0.25,131.65698991146797,288.32365657813466,2.189960873114419,108.33333333333333,108.33333333333333,False,1944

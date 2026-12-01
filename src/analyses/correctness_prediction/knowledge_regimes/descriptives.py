@@ -15,13 +15,10 @@ applied to it. `overview.ipynb`, beside this file, walks through them.
 Start from `load_showcase_frame`: the KnowQA feature table, with `regime`, `session_id`
 and `confidence_rating` taken from the cleaned IA report.
 
-Two things about the transfer that the numbers do not show on their own:
+One thing about the transfer that the numbers do not show on their own:
 
 * **The scaler is L1's.** Every feature is standardised with L1's mean and SD, so a
   feature that runs higher in KnowQA shows up as shifted rather than rescaled.
-* **Pupil baselines.** Pupil size is z-scored against each person's own baseline in both
-  studies, but in KnowQA that baseline pools the person's three sessions. One of the
-  model's features, `mean_max_fix_pupil_size_z__correct`, is such a z-score.
 
 Each plot function returns its figure and, when `save` is on, also writes it, with the
 table behind it, to `reports/correctness_prediction/knowledge_regimes/`. `plot_lextale`

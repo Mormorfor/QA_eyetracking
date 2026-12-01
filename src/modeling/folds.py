@@ -215,12 +215,14 @@ def iter_leave_one_trial_out_for_participant(
 # both -- and is what the paper reports, under the short names below.
 #
 # SPLIT comes from how the folds were built: each held-out set was halved so
-# that one half could be used for tuning. Nothing is tuned here (the logistic
-# regression has no searched settings), so `val` and `test` are two
-# interchangeable held-out samples. They are kept apart in case that changes;
-# `eval_split` chooses which to use. Pooling them matters most for `both`, the
-# smallest novelty (per fold and group, 78-120 validation trials and 234-360
-# test trials; the test half also holds the pairs that cross the two halves).
+# that one half could be used for tuning. The logistic regression has no
+# searched settings, but results on the validation half can still inform
+# choices made while building the model, so for a test trial the validation
+# half counts as seen: a validation participant reading a test paragraph is
+# test `new_item`, and a test participant reading a validation paragraph is
+# test `new_subject`. `eval_split` chooses which halves to score. Pooling them
+# matters most for `both`, the smallest novelty (per fold and group, 78-120
+# trials in each half).
 
 NOVELTY_BY_CELL: Dict[str, str] = {
     "seen_subject_unseen_item": "new_item",

@@ -149,7 +149,7 @@ Generic. It doesn't know this is about eye-tracking — you could point it at an
 
 1. `feature_sets.py` (407) — named lists of which columns a model uses. The paper's model uses
    ten of them, picked by hand (`SELECT_1_COLS`).
-2. `folds.py` (396) — which trials train and which are held out. Ten stored folds per group;
+2. `folds.py` (398) — which trials train and which are held out. Ten stored folds per group;
    each gives every person × paragraph pair a regime: new paragraph, new person, or both. **Read
    the docstring of `attach_fold_regimes`** — the join leaves out, without a message, the trials
    a fold file has no regime for (none, with the current files).
@@ -174,7 +174,7 @@ Generic. It doesn't know this is about eye-tracking — you could point it at an
 **This is the paper.** One folder per result. Each folder works out its numbers and draws its
 figures, and every figure is saved with the numbers behind it under `reports/<folder>/`. The small
 folders do both in `plots.py`; `attention_allocation/` and
-`correctness_associations/` keep their tests in `stats.py`; the two big ones are split into several
+`correctness_by_length/` keep their tests in `stats.py`; the two big ones are split into several
 modules, each listed at the top of the folder's `__init__.py`. `python scripts/run_analysis.py
 --list` says which folders run without a notebook; the others are run from their `overview.ipynb`.
 
@@ -189,7 +189,7 @@ Read them in the order the paper makes its argument:
 | `scan_strategies/` | most people (about 60%) look over the four answers in a habitual order, most often clockwise | 1,070 |
 | `last_visitation/` | the last area looked at before confirming is usually the chosen answer | 210 |
 | `attention_allocation/` | people look most at the answer they end up choosing | 790 |
-| `correctness_associations/` | longer, more back-and-forth trials are less accurate | 1,830 |
+| `correctness_by_length/` | longer, more back-and-forth trials are less accurate | 1,830 |
 | `correctness_prediction/` | **the headline model** — and the biggest folder | 7,690 |
 | `text_qa_relationship/` | how time on the paragraph's parts relates to time on the answers | 1,970 |
 | `answer_rt_comparison/` | accuracy barely moves with time on the correct answer, and falls with time on the wrong ones | 230 |
@@ -269,7 +269,7 @@ Not bugs I know about — places where a mistake would be quiet rather than loud
    that (`scope_df`, `scope_by`), and it's worth confirming each caller passes what it means.
    These features are deliberately not in the registry, because a registry entry is computed once
    over the whole dataset — which is exactly the scope that leaks. The docstring says so.
-4. **`analyses/correctness_associations/stats.py`.** These tests treat every trial as independent,
+4. **`analyses/correctness_by_length/stats.py`.** These tests treat every trial as independent,
    when trials are grouped within people and within texts. It makes the p-values too small. Known,
    not yet addressed.
 5. **Anything where the paragraph screen and the answer screen are compared.** Both are measured

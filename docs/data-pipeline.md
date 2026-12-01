@@ -107,7 +107,7 @@ In order, it:
    single fixations uses this one table;
 3. rebuilds when each answer was selected and confirmed, from the tracker's message log
    (`ingest/clicks.py`);
-4. works out each participant's pupil baseline (§8);
+4. works out each trial's pupil baseline (§8);
 5. runs the features listed in `ingest/registry.py`: first the per-word ones, then the per-area
    and per-trial ones;
 6. adds the three reading-time measures (§7) and the area looked at before each button press;
@@ -133,7 +133,7 @@ the three tables each column goes into. To add a feature, add an entry and its `
 | File | One row per | Holds |
 |---|---|---|
 | `button_clicks_data.csv` | trial | the time of every selection press and of the confirming press; the answers clicked; the number of presses |
-| `pupil_baseline__answers.csv` | participant | average and SD of pupil size (mm) on the answer screen |
+| `pupil_baseline__answers.csv` | trial | number of pupil readings, and average and SD of pupil size (mm), on the answer screen |
 | `all_participants_last.csv` | trial | the area looked at before the last selection press, and before the confirming press |
 | `RT_and_TFD.csv` | trial | the three reading-time measures for each area |
 
@@ -224,18 +224,24 @@ only mean "not looked at".
 
 ## 8. Pupil baselines
 
-A pupil z-score is `(pupil size − mean) / SD`, using the participant's own mean and SD: their
-**baseline**.
+A pupil z-score is `(pupil size − mean) / SD`, using the mean and SD of the pupil over all of
+the trial's fixations on that screen, including fixations on the question and outside every
+area: the trial's **baseline**. So a z-score says how the pupil on one part of the screen
+compared with the rest of the same trial.
 
-- **One baseline per person**, in every dataset. In Study 2, a person's sessions and all three
-  knowledge regimes are pooled into one, so "this person's typical pupil size" means the same
-  thing in both studies. (`python -m src.ingest.knowqa --pupil-norm-unit session` gives one
-  per session instead.)
+- **One baseline per trial**, in every dataset. No other trial goes into it, so it does not
+  depend on which of a person's trials are held out, or on Study 2's sessions and regimes.
+- **A trial with no usable SD gets empty z-scores**: fewer than two pupil readings on the
+  screen (none at all included), or readings that are all equal. The build prints how many
+  such trials there are: on the answer screen, 7 of 19,436 in Study 1, none in Study 2, 4 of
+  340 in the `second_test` pilot (trials with no fixation at all). On Study 1's paragraph
+  screen, none.
+- **A trial with pupil readings in the word table but no fixation in the fixation report stops
+  the build**, because then the two reports do not match.
 - **One per screen.** The answer screen and the paragraph screen differ in brightness and in
-  task, so the same person's pupil differs between them. An answer-screen pupil z-score and a
-  paragraph one are therefore on different scales; do not compare them as one measure.
-- **Each dataset uses its own fixations.** There is no default: `get_participant_pupil_stats`
-  stops with an error unless it is told which fixations to use.
+  task. An answer-screen pupil z-score and a paragraph one are therefore on different scales;
+  do not compare them as one measure.
+- **Each dataset uses its own fixations**: the fixation report read for the rest of the build.
 
 | Dataset | Baseline from | Saved to |
 |---|---|---|

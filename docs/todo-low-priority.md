@@ -63,8 +63,8 @@ Written by Claude, 18 Nov 2026. Not reviewed by Diana.
 - [ ] Should `Screen` carry the two sequence properties (stage D §3.9)? Your ruling: decide
       when reading `features/sequences.py` and `features/paragraph/spans.py`.
       *(todo_after_restructure §2)*
-- [ ] A participant-level table, one row per participant, for pupil baselines, the dominant
-      strategy and per-person results. Deferred until the three-grain feature split has
+- [ ] A participant-level table, one row per participant, for the dominant strategy and
+      per-person results. Deferred until the three-grain feature split has
       settled. *(todo_after_restructure §2)*
 
 ## Noted, not work

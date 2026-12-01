@@ -271,8 +271,9 @@ MEAN_AVG_FIX_PUPIL_SIZE = "mean_avg_fix_pupil_size"
 MEAN_MAX_FIX_PUPIL_SIZE = "mean_max_fix_pupil_size"
 MEAN_MIN_FIX_PUPIL_SIZE = "mean_min_fix_pupil_size"
 
-# The same, z-scored: expressed relative to the participant's own typical pupil
-# size, so that people with naturally larger pupils do not dominate.
+# The same, z-scored: expressed relative to the trial's own average and SD on
+# that screen (`features/pupil.py`), so that people with naturally larger pupils
+# do not dominate.
 MEAN_AVG_FIX_PUPIL_SIZE_Z = "mean_avg_fix_pupil_size_z"
 MEAN_MAX_FIX_PUPIL_SIZE_Z = "mean_max_fix_pupil_size_z"
 MEAN_MIN_FIX_PUPIL_SIZE_Z = "mean_min_fix_pupil_size_z"

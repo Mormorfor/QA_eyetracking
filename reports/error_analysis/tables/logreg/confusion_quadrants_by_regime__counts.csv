@@ -1,0 +1,13 @@
+regime,regime_title,quadrant,label,n_trials,share,n_regime_trials
+test_seen_subject_unseen_item,"Seen subject, new item",TP,TP - true positive,11720,0.670020580836954,17492
+test_seen_subject_unseen_item,"Seen subject, new item",TN,TN - true negative,2378,0.13594786187971644,17492
+test_seen_subject_unseen_item,"Seen subject, new item",FP,FP - false positive,394,0.022524582666361766,17492
+test_seen_subject_unseen_item,"Seen subject, new item",FN,FN - false negative,3000,0.17150697461696776,17492
+test_unseen_subject_seen_item,"New subject, seen item",TP,TP - true positive,11708,0.6693345529384862,17492
+test_unseen_subject_seen_item,"New subject, seen item",TN,TN - true negative,2382,0.1361765378458724,17492
+test_unseen_subject_seen_item,"New subject, seen item",FP,FP - false positive,390,0.022295906700205807,17492
+test_unseen_subject_seen_item,"New subject, seen item",FN,FN - false negative,3012,0.17219300251543562,17492
+test_unseen_subject_unseen_item,"New subject, new item (""both"")",TP,TP - true positive,1310,0.6738683127572016,1944
+test_unseen_subject_unseen_item,"New subject, new item (""both"")",TN,TN - true negative,281,0.14454732510288065,1944
+test_unseen_subject_unseen_item,"New subject, new item (""both"")",FP,FP - false positive,44,0.02263374485596708,1944
+test_unseen_subject_unseen_item,"New subject, new item (""both"")",FN,FN - false negative,309,0.15895061728395063,1944

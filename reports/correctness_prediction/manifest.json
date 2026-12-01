@@ -6,12 +6,12 @@
     },
     "produced_by": "src.analyses.correctness_prediction.plots.model_comparison.plot_model_comparison",
     "figure": "model_comparison__dataset-knowqa.png",
-    "subdir": null,
+    "subdir": "logreg",
     "tables": [
       "scores"
     ],
     "source": null,
-    "saved_at": "2026-10-17T11:59:09"
+    "saved_at": "2026-12-01T13:22:13"
   },
   "model_comparison__dataset-l1": {
     "plot": "model_comparison",
@@ -20,12 +20,12 @@
     },
     "produced_by": "src.analyses.correctness_prediction.plots.model_comparison.plot_model_comparison",
     "figure": "model_comparison__dataset-l1.png",
-    "subdir": null,
+    "subdir": "logreg",
     "tables": [
       "folds",
       "scores"
     ],
     "source": null,
-    "saved_at": "2026-10-17T11:59:09"
+    "saved_at": "2026-12-01T13:22:13"
   }
 }

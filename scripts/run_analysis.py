@@ -24,6 +24,13 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+# Draw figures off-screen. Some plotting functions call plt.show() for the
+# notebooks; from the command line that would open a window for every figure.
+# Must run before anything imports matplotlib.pyplot.
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")
+
 # analysis -> [(module, function), ...], or (module, function, {arguments}) where a runner is
 # called with something other than its defaults. Every runner listed here takes the
 # word-level frame as its first argument; the one that does not (`run_all_area_mixed_models`,
@@ -39,16 +46,16 @@ RUNNERS: dict[str, list[tuple]] = {
         ("src.analyses.scan_strategies.plots", "run_all_simplified_visit_matrices"),
         ("src.analyses.scan_strategies.dominant_eye", "run_dominant_strategy_eye_analysis"),
     ],
-    "correctness_associations": [
-        ("src.analyses.correctness_associations.plots", "run_all_correctness_seq_len_threshold_plots"),
-        ("src.analyses.correctness_associations.plots", "run_all_correctness_seq_len_continuous_plots"),
-        ("src.analyses.correctness_associations.plots", "run_all_trial_mean_dwell_threshold_plots"),
-        ("src.analyses.correctness_associations.plots", "run_all_trial_mean_dwell_continuous_plots"),
-        ("src.analyses.correctness_associations.plots", "run_all_total_answering_rt_continuous_plots"),
-        ("src.analyses.correctness_associations.plots", "run_all_back_and_forth_pattern_plots"),
-        ("src.analyses.correctness_associations.plots", "run_all_back_and_forth_pattern_plots",
+    "correctness_by_length": [
+        ("src.analyses.correctness_by_length.plots", "run_all_correctness_seq_len_threshold_plots"),
+        ("src.analyses.correctness_by_length.plots", "run_all_correctness_seq_len_continuous_plots"),
+        ("src.analyses.correctness_by_length.plots", "run_all_trial_mean_dwell_threshold_plots"),
+        ("src.analyses.correctness_by_length.plots", "run_all_trial_mean_dwell_continuous_plots"),
+        ("src.analyses.correctness_by_length.plots", "run_all_total_answering_rt_continuous_plots"),
+        ("src.analyses.correctness_by_length.plots", "run_all_back_and_forth_pattern_plots"),
+        ("src.analyses.correctness_by_length.plots", "run_all_back_and_forth_pattern_plots",
          {"use_xyxy": True}),
-        ("src.analyses.correctness_associations.plots", "run_all_matching_correctness_plots"),
+        ("src.analyses.correctness_by_length.plots", "run_all_matching_correctness_plots"),
     ],
     "last_visitation": [
         ("src.analyses.last_visitation.plots", "run_all_last_label_before_confirm_plots"),

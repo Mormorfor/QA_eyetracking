@@ -1,0 +1,5 @@
+quadrant,label,n_trials,share
+TP,TP - true positive,11708,0.6693345529384862
+TN,TN - true negative,2382,0.1361765378458724
+FP,FP - false positive,390,0.022295906700205807
+FN,FN - false negative,3012,0.17219300251543562

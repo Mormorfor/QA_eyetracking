@@ -1,7 +1,7 @@
 """Figures: accuracy against simple measures of how a trial's answers were read.
 
 Seven families of figures, each saved with the numbers behind it under
-reports/correctness_associations/, one subfolder per family:
+reports/correctness_by_length/, one subfolder per family:
 
     correctness_by_seq_len_threshold            bars: at most N visits vs more
     correctness_by_seq_len_continuous           line: accuracy at each number of visits
@@ -25,7 +25,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 from src.config import columns as Con
-from src.analyses.correctness_associations.compute import (
+from src.analyses.correctness_by_length.compute import (
     compute_seq_len_threshold_summary,
     compute_back_and_forth_pattern_summary,
     compute_trial_mean_dwell_threshold_summary,
@@ -43,16 +43,16 @@ from src.lib.plotting.output import save_output
 from pathlib import Path
 from typing import Optional, Dict, List, Sequence
 from src.config import columns as C
-from src.analyses.correctness_associations.stats import correctness_by_pref_group_test
+from src.analyses.correctness_by_length.stats import correctness_by_pref_group_test
 from src.features import preference as PM
 from src.lib.plotting.annotate import (
     add_wilson_errorbars_and_ns,
     barplot_accuracy,
 )
-from src.analyses.correctness_associations.compute import summarize_binary_by_group
+from src.analyses.correctness_by_length.compute import summarize_binary_by_group
 
 
-ANALYSIS = "correctness_associations"
+ANALYSIS = "correctness_by_length"
 
 # ------------------------------------------
 # Sequence Length Measures
@@ -1172,7 +1172,7 @@ def plot_correctness_by_matching(
 
     save_output(
         fig,
-        analysis="correctness_associations",
+        analysis="correctness_by_length",
         plot="correctness_by_matching",
         tables={"summary": summary},
         save=save,

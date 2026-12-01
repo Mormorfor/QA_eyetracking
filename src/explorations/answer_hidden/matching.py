@@ -1,7 +1,7 @@
 """Did the participant choose the answer their eyes favoured? As model features, without the
 answer key.
 
-The correctness-associations analysis (`features/preference.py::compute_trial_matching`)
+The `correctness_by_length` analysis (`features/preference.py::compute_trial_matching`)
 calls a trial "matching" when the answer the participant chose is the one that stands out on
 a measure. Which answer was chosen is observed and whether it was right is not, so the idea
 needs no answer key, and here it becomes features on the answer-hidden table: one 0/1 column

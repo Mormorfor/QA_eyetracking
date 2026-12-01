@@ -9,7 +9,7 @@ code (`area_metrics.py`, `reading_times.py`):
     RT_* / TFD_* / TimeSinceOffset_* per part
 
 The paragraph fixation report is read once (`fixations.load_fixations`) and
-used for the pupil baseline -- each person's own, from their fixations on this
+used for the pupil baseline -- each trial's own, from its fixations on this
 screen -- the visit counts and the reading times.
 
 `save_paragraph_features` builds the table and saves it to
@@ -35,7 +35,7 @@ from src.config.datasets import (
 from src.features import area_metrics as am
 from src.features.fixations import load_fixations, match_key_types
 from src.features.sequences import build_area_sequences
-from src.features.pupil import compute_participant_pupil_stats, prepare_screen_pupil
+from src.features.pupil import compute_trial_pupil_stats, prepare_screen_pupil
 from src.features.reading_times import build_screen_rt_tfd
 from src.features.build import build_area_metric_pivot
 
@@ -96,7 +96,8 @@ def prepare_paragraph_ia(
     pupil_stats: pd.DataFrame,
 ) -> pd.DataFrame:
     """Turn the paragraph word columns into numbers and add z-scored pupil
-    columns, using this screen's own baseline. See `pupil.prepare_screen_pupil`."""
+    columns, using this screen's own per-trial baseline. See
+    `pupil.prepare_screen_pupil`."""
     return prepare_screen_pupil(paragraph_ia, pupil_stats, _PUPIL_RAW_COLS)
 
 
@@ -195,28 +196,15 @@ def build_paragraph_features(
     One row per trial: `<metric>__<part>` for every measurement, the reading
     times per part (unless `include_rt_tfd=False`), and `question_preview`.
 
-    The paragraph pupil baseline is computed here, from all of each person's
-    fixations in the paragraph report, with the same function as the answer
-    screen's (`pupil.compute_participant_pupil_stats`). It is saved to
-    `pupil_baseline_path` as a record of what was used (None skips saving), and
-    never read back from that file.
+    The paragraph pupil baseline is computed here: each trial's average and SD
+    of pupil size over its fixations in the paragraph report, with the same
+    function as the answer screen's (`pupil.compute_trial_pupil_stats`). It is
+    saved to `pupil_baseline_path` as a record of what was used (None skips
+    saving), and never read back from that file.
     """
     if verbose:
         print("Reading the paragraph fixation report...")
     fixations = load_fixations(fixations_path, FIXATION_COLUMNS, verbose=verbose)
-    pupil_stats = compute_participant_pupil_stats(fixations)
-
-    # Saved under its own name: this screen's baseline differs from the answer
-    # screen's (different brightness, different task).
-    if pupil_baseline_path is not None:
-        pupil_baseline_path = Path(pupil_baseline_path)
-        pupil_baseline_path.parent.mkdir(parents=True, exist_ok=True)
-        pupil_stats.to_csv(pupil_baseline_path, index=False)
-        if verbose:
-            print(
-                f"  paragraph pupil baseline: {len(pupil_stats)} participants "
-                f"-> {pupil_baseline_path}"
-            )
 
     if paragraph_ia is None:
         if verbose:
@@ -227,6 +215,21 @@ def build_paragraph_features(
     if verbose:
         print(f"  {len(paragraph_ia):,} paragraph interest areas")
     fixations = match_key_types(fixations, paragraph_ia)
+
+    # After the ids are matched, so the baseline joins to the word table.
+    pupil_stats = compute_trial_pupil_stats(fixations)
+
+    # Saved under its own name: this screen's baseline differs from the answer
+    # screen's (different brightness, different task).
+    if pupil_baseline_path is not None:
+        pupil_baseline_path = Path(pupil_baseline_path)
+        pupil_baseline_path.parent.mkdir(parents=True, exist_ok=True)
+        pupil_stats.to_csv(pupil_baseline_path, index=False)
+        if verbose:
+            print(
+                f"  paragraph pupil baseline: {len(pupil_stats):,} trials "
+                f"-> {pupil_baseline_path}"
+            )
 
     prepared = prepare_paragraph_ia(paragraph_ia, pupil_stats)
 

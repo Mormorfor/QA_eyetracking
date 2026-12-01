@@ -21,9 +21,11 @@ from src.modeling.inference import get_coef_summary, bootstrap_logreg_coef_cis, 
 #
 # That 0 is an ASSUMPTION, NOT A MEASUREMENT:
 #   - for a z-scored pupil column, 0 says "this area had exactly this
-#     participant's average pupil size" -- a specific and false claim;
+#     trial's average pupil size" -- a specific and false claim;
 #   - for a first-fixation duration, 0 says the fixation lasted 0 ms, which
-#     cannot happen.
+#     cannot happen. Real values sit around 185 ms, so on a single answer a
+#     filled 0 stands out and in effect says "never looked at": skip rate
+#     again, in those cells only (pitfalls.md §2).
 #
 # The fill covers EVERY NaN in the feature matrix, not only these two
 # families: one rule for the whole matrix is the simplest to state in Methods

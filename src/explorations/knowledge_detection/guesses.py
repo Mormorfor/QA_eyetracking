@@ -19,7 +19,7 @@ Two changes to `run.py`'s setup are tried, alone and together, on three feature 
   wrong. That uses no labels, but it does use the held-out person's own trials: in use it
   needs a batch of trials from the person, in a known mix of conditions. Here the design
   sets the mix, about half each. Features with missing values -- pupil size, already
-  z-scored per person, and first-fixation duration -- are left as they are, so the model's
+  z-scored within its trial, and first-fixation duration -- are left as they are, so the model's
   fill of missing values is not changed.
 
 **Scores.** The within-person AUC (`run.score_tables`): within each held-out person, how

@@ -1,4 +1,4 @@
-"""Fisher exact tests behind the correctness-association bar charts.
+"""Fisher exact tests behind the bar charts in `plots.py`.
 
 Each test splits trials into two groups and asks whether accuracy differs:
 
@@ -50,7 +50,7 @@ def _check_trial_frame(trial_df: pd.DataFrame, name: str) -> None:
         raise ValueError(
             f"{name} expects one row per (participant, trial); found {n_dup} "
             f"duplicated keys across {len(trial_df)} rows. Pass the trial-level "
-            "frame built by correctness_associations.compute.build_trial_df_for_*, "
+            "frame built by correctness_by_length.compute.build_trial_df_for_*, "
             "not the IA-level frame."
         )
 

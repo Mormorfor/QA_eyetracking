@@ -49,8 +49,9 @@ column to every join, batch and list are folded into `TRIAL_INDEX` itself: `b2l0
 batch 2, list 1, trial 5.
 
 **What that means for per-person features.** In Study 2, anything computed per person pools all
-of their sessions. For the pupil baseline that is on purpose. For the opening-scan features it is
-the default, and `scope_by=["session_id"]` computes them per session instead.
+of their sessions. For the opening-scan features that is the default, and
+`scope_by=["session_id"]` computes them per session instead. The pupil baseline is per trial, so
+sessions do not come into it.
 
 ---
 
@@ -184,7 +185,7 @@ Do not make the two consistent; `pitfalls.md` §2 explains why.
 
 **Pupil size**, in mm and z-scored. The tracker reports pupil size as an area in its own units;
 the pipeline converts it to a diameter in mm, and the `_z` version is z-scored against the
-participant's own baseline (`data-pipeline.md` §8).
+trial's own average and SD on that screen (`data-pipeline.md` §8).
 
 | Column (each also has a `_z` version) | Meaning |
 |---|---|
@@ -218,7 +219,9 @@ direction. Examples: `mean_dwell_time__contrast`, `skip_rate__correct`.
 the correct answer has no value or none of the wrong answers does. That happens only for
 first-fixation duration and pupil size, the measurements that leave unread words out. The model
 fills every missing value with 0. For a `contrast`, 0 means "looked at like the others"; for a
-z-scored pupil value, it means "this person's own average". `conventions.md` records this choice
+z-scored pupil value, it means "this trial's own average"; for a first-fixation duration on one
+answer, it is far below any real value and in effect means "never looked at", which is skip rate
+again (`pitfalls.md` §2). `conventions.md` records this choice
 and how many values it affects, under accepted deviations.
 
 ---
@@ -388,7 +391,8 @@ prefixes. `_normalized` divides by the area's number of words. An area nobody lo
 Folds are worked out in advance and read from `data/cv_folds/HuntersRefolded/` and
 `GatherersRefolded/`, one file per group and fold (`fold_{i}_trial_ids_by_regime.csv`). Each
 participant × paragraph pair in a fold file has one of seven regimes, crossing whether the
-participant and the item were seen in training:
+participant and the item were seen before: in training, or, for a `test_*` regime, in training or
+validation (below):
 
 | Regime | Participant | Item |
 |---|---|---|
@@ -400,18 +404,22 @@ participant and the item were seen in training:
 The paper reports three, named in figures and folders `new_item`, `new_subject` and `both`.
 `both` (new participant *and* new item) is the strictest test of generalising.
 
-Held-out people and held-out paragraphs are each split into a validation and a test half. A
-validation person reading a test paragraph (or a test person reading a validation paragraph) is new
-on both counts, so these crossing pairs are filed under `test_unseen_subject_unseen_item`: 156–240
-trials per group and fold, which makes the test "both new" regime about three times the size of
-the validation one. The two groups hold out the same paragraphs in each fold, so their folds can
-be pooled. The original assignments, which file the crossing pairs under test "new item" and test
-"new participant", are kept in `HuntersFolds/` and `GatherersFolds/`; both refolded sets are made
-in `src/vendor/cv_folds/create_merge_folds_csv.ipynb`.
+Held-out people and held-out paragraphs are each split into a validation and a test half. A pair
+that crosses the two halves is scored in the test half, where the validation half counts as seen:
+results on validation can inform choices made while building the model, so a validation person or
+paragraph is not new by the time of the test. A validation person reading a test paragraph is
+therefore test "new item", and a test person reading a validation paragraph is test "new
+participant". The test "both new" regime holds only test people reading test paragraphs: 78–120
+trials per group and fold, the same range as its validation half.
 
-Nothing in the model is tuned, so the `val_*` regimes do not choose anything: they are a second
-held-out sample, like `test_*`. The summary tables (`modeling/evaluate.py`) read each regime
-name as a `split` (`val` or `test`) and a `novelty` (`new_item`, `new_subject` or `both`).
+The two groups hold out the same paragraphs in each fold, so their folds can be pooled.
+`HuntersRefolded/` is identical to the original `HuntersFolds/`. `GatherersRefolded/` takes its
+paragraph split from the hunters' folds, so it differs from `GatherersFolds/`. Both refolded sets
+are made in `src/vendor/cv_folds/create_merge_folds_csv.ipynb`.
+
+The logistic regression has no settings searched on the `val_*` regimes. The summary tables
+(`modeling/evaluate.py`) read each regime name as a `split` (`val` or `test`) and a `novelty`
+(`new_item`, `new_subject` or `both`).
 `eval_split` (`modeling/crossval.py`) picks which splits to evaluate — both by default — and
 `summary_by_novelty_df` gives one result per novelty: the paper's numbers. The three novelties
 ask different questions and differ a lot in size, so `summary_overall_df`, which averages over
@@ -429,7 +437,7 @@ Terms used in the paper's error-analysis section.
 
 | Term | Meaning |
 |---|---|
-| **FN / FP asymmetry** | false negatives occur several times more often than false positives (about **6×** in draft2, **7.8×** in the 11 Nov 2026 slides). No recall/precision preference is applied in training, so this is a property of the data, not of the objective |
+| **FN / FP asymmetry** | false negatives occur several times more often than false positives (about **6×** in draft2, **7.8×** in the 11 Nov 2026 slides; `findings.md` 3.4 has the latest). No recall/precision preference is applied in training, so this is a property of the data, not of the objective |
 | **theoretical relabeling** | restating the task as *knows the answer* / *doesn't know*, rather than *answered correctly* / *incorrectly*. The two label sets correlate strongly but not symmetrically |
 | **the asymmetry itself** | someone who knows will almost certainly choose correctly; someone who doesn't still has at least a 1-in-4 chance of choosing correctly by luck. So under the confidence reading, FN and FP are not equally serious errors |
 | **empirical guess rate** | the share of correct answers in Study 2's **no-knowledge** regime, where the participant could not have known |
