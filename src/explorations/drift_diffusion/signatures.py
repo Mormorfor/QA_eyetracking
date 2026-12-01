@@ -274,12 +274,13 @@ def plot_gaze_bias(trials: pd.DataFrame, *, dataset_key: str, n_bins: int = 8, s
     return tab
 
 
-def plot_first_last(trials: pd.DataFrame, *, dataset_key: str, save: Optional[bool] = None) -> pd.DataFrame:
-    """For each kind of answer: how often it is chosen at all, how often it is chosen when it
-    was the first answer looked at, and when it was the last one before the decision."""
+def first_last_table(trials: pd.DataFrame, conds) -> pd.DataFrame:
+    """For each group or regime in `conds` and each kind of answer: how often it is chosen at
+    all, when it was the first answer looked at, and when it was the last one before the
+    decision, as means over participants."""
     tr = usable(trials)
     rows = []
-    for cond in CONDITION_ORDER[dataset_key]:
+    for cond in conds:
         d = tr[tr[CONDITION] == cond]
         for label in LABELS:
             base = d.assign(v=(d["chosen"] == label).astype(float))
@@ -288,7 +289,13 @@ def plot_first_last(trials: pd.DataFrame, *, dataset_key: str, save: Optional[bo
             for what, x in [("chosen at all", base), ("chosen | looked at first", first), ("chosen | looked at last", last)]:
                 m = _participant_mean(x.assign(_k=0), ["_k"], "v").drop(columns="_k")
                 rows.append(m.assign(**{CONDITION: cond, "label": label, "what": what}))
-    tab = pd.concat(rows, ignore_index=True)
+    return pd.concat(rows, ignore_index=True)
+
+
+def plot_first_last(trials: pd.DataFrame, *, dataset_key: str, save: Optional[bool] = None) -> pd.DataFrame:
+    """For each kind of answer: how often it is chosen at all, how often it is chosen when it
+    was the first answer looked at, and when it was the last one before the decision."""
+    tab = first_last_table(trials, CONDITION_ORDER[dataset_key])
 
     whats = ["chosen at all", "chosen | looked at first", "chosen | looked at last"]
     shades = ["#bbbbbb", "#8fb0d9", "#4c72b0"]

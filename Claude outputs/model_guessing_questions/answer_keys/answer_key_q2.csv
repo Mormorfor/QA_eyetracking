@@ -1,0 +1,163 @@
+﻿row,text_id,article_batch,article_id,article_title,paragraph_id,onestopqa_question_id,correct,A_is_original,B_is_original,C_is_original,D_is_original
+1,1_1_1_2,1,1,Google Introduces its Driverless Car,1,2,B,C,A,B,D
+2,1_1_2_2,1,1,Google Introduces its Driverless Car,2,2,D,B,C,D,A
+3,1_1_3_2,1,1,Google Introduces its Driverless Car,3,2,D,D,B,C,A
+4,1_1_4_2,1,1,Google Introduces its Driverless Car,4,2,B,D,A,C,B
+5,1_1_5_2,1,1,Google Introduces its Driverless Car,5,2,B,B,A,D,C
+6,1_1_6_2,1,1,Google Introduces its Driverless Car,6,2,C,C,B,A,D
+7,1_1_7_2,1,1,Google Introduces its Driverless Car,7,2,D,C,B,D,A
+8,1_2_1_2,1,2,Love Hormone Helps Autistic Children Bond with Others,1,2,C,B,C,A,D
+9,1_2_2_2,1,2,Love Hormone Helps Autistic Children Bond with Others,2,2,C,C,D,A,B
+10,1_2_3_2,1,2,Love Hormone Helps Autistic Children Bond with Others,3,2,D,D,C,B,A
+11,1_2_4_2,1,2,Love Hormone Helps Autistic Children Bond with Others,4,2,B,C,A,D,B
+12,1_2_5_2,1,2,Love Hormone Helps Autistic Children Bond with Others,5,2,B,C,A,B,D
+13,1_2_6_2,1,2,Love Hormone Helps Autistic Children Bond with Others,6,2,B,C,A,B,D
+14,1_3_1_2,1,3,Spain's Robin Hood,1,2,B,B,A,C,D
+15,1_3_2_2,1,3,Spain's Robin Hood,2,2,C,B,D,A,C
+16,1_3_3_2,1,3,Spain's Robin Hood,3,2,D,C,B,D,A
+17,1_3_4_2,1,3,Spain's Robin Hood,4,2,A,A,B,C,D
+18,1_3_5_2,1,3,Spain's Robin Hood,5,2,B,B,A,C,D
+19,1_4_1_2,1,4,Will Drones Soon Be Delivering Packages to Your Doorstep,1,2,D,D,C,B,A
+20,1_4_2_2,1,4,Will Drones Soon Be Delivering Packages to Your Doorstep,2,2,B,D,A,C,B
+21,1_4_3_2,1,4,Will Drones Soon Be Delivering Packages to Your Doorstep,3,2,D,D,B,C,A
+22,1_4_4_2,1,4,Will Drones Soon Be Delivering Packages to Your Doorstep,4,2,D,C,D,B,A
+23,1_4_5_2,1,4,Will Drones Soon Be Delivering Packages to Your Doorstep,5,2,D,C,D,B,A
+24,1_5_1_2,1,5,Philip Pullman Illegal Downloading Is Moral Squalor,1,2,A,A,C,B,D
+25,1_5_2_2,1,5,Philip Pullman Illegal Downloading Is Moral Squalor,2,2,A,A,C,D,B
+26,1_5_3_2,1,5,Philip Pullman Illegal Downloading Is Moral Squalor,3,2,A,A,C,D,B
+27,1_5_4_2,1,5,Philip Pullman Illegal Downloading Is Moral Squalor,4,2,D,B,D,C,A
+28,1_5_5_2,1,5,Philip Pullman Illegal Downloading Is Moral Squalor,5,2,B,B,A,C,D
+29,1_6_1_2,1,6,Swarthy Blue-Eyed Caveman Revealed,1,2,C,C,B,A,D
+30,1_6_2_2,1,6,Swarthy Blue-Eyed Caveman Revealed,2,2,C,B,C,A,D
+31,1_6_3_2,1,6,Swarthy Blue-Eyed Caveman Revealed,3,2,B,C,A,D,B
+32,1_6_4_2,1,6,Swarthy Blue-Eyed Caveman Revealed,4,2,A,A,D,C,B
+33,1_7_1_2,1,7,Inky the Octopus Escapes from Aquarium,1,2,B,D,A,B,C
+34,1_7_2_2,1,7,Inky the Octopus Escapes from Aquarium,2,2,A,A,C,B,D
+35,1_7_3_2,1,7,Inky the Octopus Escapes from Aquarium,3,2,C,D,B,A,C
+36,1_7_4_2,1,7,Inky the Octopus Escapes from Aquarium,4,2,B,C,A,D,B
+37,1_8_1_2,1,8,Autumn-Born Children Better at Sports Says Study,1,2,A,A,D,C,B
+38,1_8_2_2,1,8,Autumn-Born Children Better at Sports Says Study,2,2,A,A,C,D,B
+39,1_8_3_2,1,8,Autumn-Born Children Better at Sports Says Study,3,2,A,A,D,B,C
+40,1_8_4_2,1,8,Autumn-Born Children Better at Sports Says Study,4,2,C,D,B,A,C
+41,1_8_5_2,1,8,Autumn-Born Children Better at Sports Says Study,5,2,B,C,A,B,D
+42,1_9_1_2,1,9,Why You Should Start Work at 10AM,1,2,A,A,B,D,C
+43,1_9_2_2,1,9,Why You Should Start Work at 10AM,2,2,A,A,B,C,D
+44,1_9_3_2,1,9,Why You Should Start Work at 10AM,3,2,D,C,B,D,A
+45,1_9_4_2,1,9,Why You Should Start Work at 10AM,4,2,C,D,C,A,B
+46,1_9_5_2,1,9,Why You Should Start Work at 10AM,5,2,A,A,C,D,B
+47,1_9_6_2,1,9,Why You Should Start Work at 10AM,6,2,B,C,A,D,B
+48,1_10_1_2,1,10,The Greek Island Where Time Is Running Out,1,2,D,C,D,B,A
+49,1_10_2_2,1,10,The Greek Island Where Time Is Running Out,2,2,A,A,C,B,D
+50,1_10_3_2,1,10,The Greek Island Where Time Is Running Out,3,2,B,D,A,B,C
+51,1_10_4_2,1,10,The Greek Island Where Time Is Running Out,4,2,C,D,C,A,B
+52,1_10_5_2,1,10,The Greek Island Where Time Is Running Out,5,2,D,C,B,D,A
+53,1_10_6_2,1,10,The Greek Island Where Time Is Running Out,6,2,A,A,B,D,C
+54,1_10_7_2,1,10,The Greek Island Where Time Is Running Out,7,2,D,B,C,D,A
+55,2_1_1_2,2,1,The Secrets of the Mystery Shopper,1,2,A,A,D,C,B
+56,2_1_2_2,2,1,The Secrets of the Mystery Shopper,2,2,C,C,D,A,B
+57,2_1_3_2,2,1,The Secrets of the Mystery Shopper,3,2,C,C,D,A,B
+58,2_1_4_2,2,1,The Secrets of the Mystery Shopper,4,2,C,D,C,A,B
+59,2_1_5_2,2,1,The Secrets of the Mystery Shopper,5,2,B,B,A,C,D
+60,2_1_6_2,2,1,The Secrets of the Mystery Shopper,6,2,C,B,D,A,C
+61,2_2_1_2,2,2,On the Trail of the Wolf,1,2,D,C,D,B,A
+62,2_2_2_2,2,2,On the Trail of the Wolf,2,2,C,D,B,A,C
+63,2_2_3_2,2,2,On the Trail of the Wolf,3,2,B,C,A,D,B
+64,2_2_4_2,2,2,On the Trail of the Wolf,4,2,A,A,C,B,D
+65,2_2_5_2,2,2,On the Trail of the Wolf,5,2,C,C,B,A,D
+66,2_2_6_2,2,2,On the Trail of the Wolf,6,2,A,A,D,C,B
+67,2_3_1_2,2,3,Why is Sweden Closing its Prisons?,1,2,A,A,C,B,D
+68,2_3_2_2,2,3,Why is Sweden Closing its Prisons?,2,2,C,B,D,A,C
+69,2_3_3_2,2,3,Why is Sweden Closing its Prisons?,3,2,A,A,D,C,B
+70,2_3_4_2,2,3,Why is Sweden Closing its Prisons?,4,2,B,B,A,D,C
+71,2_4_1_2,2,4,Four New Elements Find a Place on Periodic Table,1,2,B,D,A,C,B
+72,2_4_2_2,2,4,Four New Elements Find a Place on Periodic Table,2,2,D,D,C,B,A
+73,2_4_3_2,2,4,Four New Elements Find a Place on Periodic Table,3,2,B,B,A,C,D
+74,2_4_4_2,2,4,Four New Elements Find a Place on Periodic Table,4,2,B,D,A,B,C
+75,2_4_5_2,2,4,Four New Elements Find a Place on Periodic Table,5,2,B,D,A,B,C
+76,2_4_6_2,2,4,Four New Elements Find a Place on Periodic Table,6,2,A,A,B,C,D
+77,2_4_7_2,2,4,Four New Elements Find a Place on Periodic Table,7,2,D,D,B,C,A
+78,2_5_1_2,2,5,A New Form of Lie Detector Test,1,2,D,D,B,C,A
+79,2_5_2_2,2,5,A New Form of Lie Detector Test,2,2,A,A,D,B,C
+80,2_5_3_2,2,5,A New Form of Lie Detector Test,3,2,A,A,C,D,B
+81,2_5_4_2,2,5,A New Form of Lie Detector Test,4,2,B,C,A,B,D
+82,2_5_5_2,2,5,A New Form of Lie Detector Test,5,2,C,D,B,A,C
+83,2_6_1_2,2,6,Vienna Named World's Top City for Quality of Life,1,2,B,C,A,D,B
+84,2_6_2_2,2,6,Vienna Named World's Top City for Quality of Life,2,2,A,A,B,D,C
+85,2_6_3_2,2,6,Vienna Named World's Top City for Quality of Life,3,2,B,B,A,D,C
+86,2_6_4_2,2,6,Vienna Named World's Top City for Quality of Life,4,2,C,B,D,A,C
+87,2_7_1_2,2,7,Wealth Therapy for the Rich,1,2,C,C,D,A,B
+88,2_7_2_2,2,7,Wealth Therapy for the Rich,2,2,A,A,B,C,D
+89,2_7_3_2,2,7,Wealth Therapy for the Rich,3,2,D,D,C,B,A
+90,2_7_4_2,2,7,Wealth Therapy for the Rich,4,2,C,C,B,A,D
+91,2_7_5_2,2,7,Wealth Therapy for the Rich,5,2,B,D,A,B,C
+92,2_7_6_2,2,7,Wealth Therapy for the Rich,6,2,A,A,B,C,D
+93,2_8_1_2,2,8,Rwandan Women Whip up Popular Ice Cream Business,1,2,D,B,D,C,A
+94,2_8_2_2,2,8,Rwandan Women Whip up Popular Ice Cream Business,2,2,B,B,A,D,C
+95,2_8_3_2,2,8,Rwandan Women Whip up Popular Ice Cream Business,3,2,B,B,A,D,C
+96,2_8_4_2,2,8,Rwandan Women Whip up Popular Ice Cream Business,4,2,A,A,D,C,B
+97,2_8_5_2,2,8,Rwandan Women Whip up Popular Ice Cream Business,5,2,B,D,A,C,B
+98,2_8_6_2,2,8,Rwandan Women Whip up Popular Ice Cream Business,6,2,B,B,A,C,D
+99,2_9_1_2,2,9,Bolivians Demand the Right to Chew Coca Leaves,1,2,C,C,D,A,B
+100,2_9_2_2,2,9,Bolivians Demand the Right to Chew Coca Leaves,2,2,C,C,D,A,B
+101,2_9_3_2,2,9,Bolivians Demand the Right to Chew Coca Leaves,3,2,D,B,C,D,A
+102,2_9_4_2,2,9,Bolivians Demand the Right to Chew Coca Leaves,4,2,A,A,B,D,C
+103,2_9_5_2,2,9,Bolivians Demand the Right to Chew Coca Leaves,5,2,C,B,D,A,C
+104,2_9_6_2,2,9,Bolivians Demand the Right to Chew Coca Leaves,6,2,D,C,D,B,A
+105,2_10_1_2,2,10,Insects Could be the Planets Next Food Source,1,2,D,D,C,B,A
+106,2_10_2_2,2,10,Insects Could be the Planets Next Food Source,2,2,D,C,D,B,A
+107,2_10_3_2,2,10,Insects Could be the Planets Next Food Source,3,2,C,B,D,A,C
+108,2_10_4_2,2,10,Insects Could be the Planets Next Food Source,4,2,B,D,A,B,C
+109,3_1_1_2,3,1,Morocco Poised to Become a Solar Superpower,1,2,A,A,C,B,D
+110,3_1_2_2,3,1,Morocco Poised to Become a Solar Superpower,2,2,D,B,D,C,A
+111,3_1_3_2,3,1,Morocco Poised to Become a Solar Superpower,3,2,A,A,C,B,D
+112,3_1_4_2,3,1,Morocco Poised to Become a Solar Superpower,4,2,D,B,D,C,A
+113,3_1_5_2,3,1,Morocco Poised to Become a Solar Superpower,5,2,A,A,B,C,D
+114,3_2_1_2,3,2,Nepal's Tiger Population on the Rise,1,2,B,B,A,C,D
+115,3_2_2_2,3,2,Nepal's Tiger Population on the Rise,2,2,A,A,C,D,B
+116,3_2_3_2,3,2,Nepal's Tiger Population on the Rise,3,2,B,C,A,D,B
+117,3_2_4_2,3,2,Nepal's Tiger Population on the Rise,4,2,B,C,A,B,D
+118,3_2_5_2,3,2,Nepal's Tiger Population on the Rise,5,2,D,C,B,D,A
+119,3_3_1_2,3,3,Bright Future for Astrotourism,1,2,A,A,B,D,C
+120,3_3_2_2,3,3,Bright Future for Astrotourism,2,2,C,B,C,A,D
+121,3_3_3_2,3,3,Bright Future for Astrotourism,3,2,D,B,D,C,A
+122,3_3_4_2,3,3,Bright Future for Astrotourism,4,2,C,B,D,A,C
+123,3_3_5_2,3,3,Bright Future for Astrotourism,5,2,D,C,B,D,A
+124,3_4_1_2,3,4,Japan Calls Time on Long Hours Work Culture,1,2,C,B,C,A,D
+125,3_4_2_2,3,4,Japan Calls Time on Long Hours Work Culture,2,2,A,A,C,D,B
+126,3_4_3_2,3,4,Japan Calls Time on Long Hours Work Culture,3,2,C,D,B,A,C
+127,3_4_4_2,3,4,Japan Calls Time on Long Hours Work Culture,4,2,C,D,B,A,C
+128,3_4_5_2,3,4,Japan Calls Time on Long Hours Work Culture,5,2,D,B,D,C,A
+129,3_5_1_2,3,5,John Lewis Christmas Advertisement 2015: Raising Awareness for Age UK,1,2,A,A,B,D,C
+130,3_5_2_2,3,5,John Lewis Christmas Advertisement 2015: Raising Awareness for Age UK,2,2,C,B,D,A,C
+131,3_5_3_2,3,5,John Lewis Christmas Advertisement 2015: Raising Awareness for Age UK,3,2,A,A,C,B,D
+132,3_5_4_2,3,5,John Lewis Christmas Advertisement 2015: Raising Awareness for Age UK,4,2,D,B,C,D,A
+133,3_6_1_2,3,6,Can the US Electric Bike Market Get a Jump Start?,1,2,D,D,C,B,A
+134,3_6_2_2,3,6,Can the US Electric Bike Market Get a Jump Start?,2,2,C,C,D,A,B
+135,3_6_3_2,3,6,Can the US Electric Bike Market Get a Jump Start?,3,2,C,C,B,A,D
+136,3_6_4_2,3,6,Can the US Electric Bike Market Get a Jump Start?,4,2,C,B,D,A,C
+137,3_6_5_2,3,6,Can the US Electric Bike Market Get a Jump Start?,5,2,B,D,A,C,B
+138,3_6_6_2,3,6,Can the US Electric Bike Market Get a Jump Start?,6,2,D,D,B,C,A
+139,3_6_7_2,3,6,Can the US Electric Bike Market Get a Jump Start?,7,2,A,A,C,B,D
+140,3_7_1_2,3,7,Man Falls Just Short in Patriot Game to be 100% French,1,2,C,C,D,A,B
+141,3_7_2_2,3,7,Man Falls Just Short in Patriot Game to be 100% French,2,2,B,B,A,C,D
+142,3_7_3_2,3,7,Man Falls Just Short in Patriot Game to be 100% French,3,2,A,A,B,C,D
+143,3_7_4_2,3,7,Man Falls Just Short in Patriot Game to be 100% French,4,2,C,C,B,A,D
+144,3_7_5_2,3,7,Man Falls Just Short in Patriot Game to be 100% French,5,2,D,C,D,B,A
+145,3_7_6_2,3,7,Man Falls Just Short in Patriot Game to be 100% French,6,2,D,B,C,D,A
+146,3_7_7_2,3,7,Man Falls Just Short in Patriot Game to be 100% French,7,2,C,B,D,A,C
+147,3_8_1_2,3,8,Hundreds Hurt after Meteorite Falls to Earth,1,2,A,A,D,C,B
+148,3_8_2_2,3,8,Hundreds Hurt after Meteorite Falls to Earth,2,2,A,A,D,C,B
+149,3_8_3_2,3,8,Hundreds Hurt after Meteorite Falls to Earth,3,2,B,D,A,B,C
+150,3_8_4_2,3,8,Hundreds Hurt after Meteorite Falls to Earth,4,2,C,C,B,A,D
+151,3_8_5_2,3,8,Hundreds Hurt after Meteorite Falls to Earth,5,2,B,C,A,D,B
+152,3_8_6_2,3,8,Hundreds Hurt after Meteorite Falls to Earth,6,2,C,D,C,A,B
+153,3_9_1_2,3,9,Bangladeshi Organization Delivers a Lesson on Ending Child Labor,1,2,B,B,A,C,D
+154,3_9_2_2,3,9,Bangladeshi Organization Delivers a Lesson on Ending Child Labor,2,2,D,C,D,B,A
+155,3_9_3_2,3,9,Bangladeshi Organization Delivers a Lesson on Ending Child Labor,3,2,A,A,D,C,B
+156,3_9_4_2,3,9,Bangladeshi Organization Delivers a Lesson on Ending Child Labor,4,2,C,B,C,A,D
+157,3_10_1_2,3,10,101-Year-Old Bottle Message,1,2,D,C,D,B,A
+158,3_10_2_2,3,10,101-Year-Old Bottle Message,2,2,D,C,D,B,A
+159,3_10_3_2,3,10,101-Year-Old Bottle Message,3,2,D,B,C,D,A
+160,3_10_4_2,3,10,101-Year-Old Bottle Message,4,2,B,C,A,D,B
+161,3_10_5_2,3,10,101-Year-Old Bottle Message,5,2,D,D,C,B,A
+162,3_10_6_2,3,10,101-Year-Old Bottle Message,6,2,A,A,D,C,B

@@ -1,0 +1,48 @@
+{
+ "code": "6c8eceb68b47e636",
+ "data": {
+  "no knowledge": "8bdcae32bc9d2a72"
+ },
+ "dataset": "knowqa",
+ "group": [
+  "no knowledge"
+ ],
+ "guess": null,
+ "layout": "3c8964f1a6fc69c2",
+ "n_reps": 20,
+ "seed": 0,
+ "spec": {
+  "cut_ms": 0.0,
+  "difficulty": false,
+  "fixed": {
+   "collapse": 0.0,
+   "eta": 0.0,
+   "gamma": 0.0,
+   "kappa": 0.0,
+   "pace_sd": 0.0,
+   "pd_mean": 0.0,
+   "pd_p": 0.0,
+   "r2": 0.75,
+   "r3": 0.6666666666666666,
+   "r4": 0.5,
+   "theta": 0.3
+  },
+  "free": [
+   "d",
+   "sigma"
+  ],
+  "gaze": "valued",
+  "objective": "choice",
+  "pace": null,
+  "per_person": null,
+  "post": false,
+  "read_gate": false,
+  "rule": "next",
+  "shared": false,
+  "values": "assumed"
+ },
+ "variant": "kr_eyes",
+ "visits": {
+  "no knowledge": "86bc26f8a88fac99"
+ }
+}

@@ -3,14 +3,18 @@
 Research code for two eye-tracking studies on multiple-choice reading comprehension,
 being prepared for publication and for public release alongside the paper.
 
-**One-line summary:** predict whether a participant will select the *correct* answer from
-their eye movements over the answer options, and interpret the model's probability as a
-proxy for their latent confidence.
+**Where it stands (Nov 2026):** the project set out to predict whether a participant will
+select the *correct* answer from their eye movements over the answer options, and to read the
+model's probability as their confidence. Study 2 did not support that reading: the model reads
+the choice being made rather than knowledge. The project is now exploring the answer screen as a
+value-based decision (gaze cascade, gaze-weighted diffusion models). See
+`docs/research-context.md`.
 
 The paper is Diana's to write. Claude's job is the code.
 **The live paper outline is the latest draft in
 `papers/correctness_prediction/Nature Comunications/`.** Older drafts in that folder and in
-its parent (`abstract.tex`, `paper.tex`) are retired ACM-era material.
+its parent (`abstract.tex`, `paper.tex`) are retired ACM-era material. The draft's framing
+predates Study 2's results and is expected to change.
 
 ***
 
@@ -37,7 +41,7 @@ writing or changing any analysis code.
 2. **No direct edits under** **`papers/`.** It is an Overleaf-synced repo with its own `.git`.
    The automatic figure mirroring done by `lib/plotting/output.py::save_output(to_paper=True)`
    is an established mechanism and stays. It is currently **switched off**
-   (`PAPER_MIRROR_ENABLED = False`) -- see `pitfalls.md` section 8.
+   (`PAPER_MIRROR_ENABLED = False`) -- see `pitfalls.md` section 9.
 3. **Never hand-edit data files** in `data/` or `data_raw/`. Writing outputs through code
    we've agreed on is fine; opening a CSV and changing values is not.
 4. **Discuss before moving any data file.** Moving them is allowed; doing it without
@@ -48,10 +52,10 @@ writing or changing any analysis code.
 * Conda env `QA_eyetracking_env`, **Python 3.11**
   (`C:/Users/deeth/miniconda3/envs/QA_eyetracking_env`)
 
-* **Run from the repo root.** All paths resolve through `data_paths.PROJECT_ROOT`.
-  Some `"../reports/..."` literals still survive in `src/viz/` and
-  `generate_column_options.py`; they predate this convention and are being migrated out
-  (`docs/todo.md` T5.3).
+* **Run from the repo root.** All paths resolve through `PROJECT_ROOT` in
+  `src/config/datasets.py`.
+  Any `"../reports/..."` path literals that survive predate this convention (T5.3 in
+  `docs/todo-low-priority.md`).
 
 ## Read these
 
@@ -59,35 +63,40 @@ writing or changing any analysis code.
 @docs/pitfalls.md
 
 `conventions.md` is how Diana wants Claude to work. `pitfalls.md` is what will bite you in
-this specific codebase.
+this specific codebase. Both are loaded with this file.
 
-## The rest of the docs, on demand
+## All the documentation
 
-| File                       | Contents                                                                                                       |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `docs/todo.md`             | the working list, tiered small → large, plus a "verify before trusting" section. `docs/todo-quick.md` is its one-line-per-item index |
-| `docs/done_before_restructure.md` | ✅ **start here for history.** Plain-language account of everything fixed 2026-09-20 → 10-06, grouped by what kind of problem it was. Re-verified against the code 2026-10-06 |
-| `docs/todo_after_restructure.md`  | everything still open and why it is waiting — by stage, by Diana's manual check, or hers rather than Claude's. **One item needs a ruling**, flagged at the top |
-| `docs/restructure-map.md`  | ✅ **AGREED 2026-09-05** — the target structure top to bottom, where every current file goes, and the staged order. **Read before touching layout, and follow it.** Still revisable, but it is the plan of record, not a suggestion. |
-| `docs/findings.md`         | ⚠️ **UNVERIFIED** — a map of what results exist and where they came from, assembled by Claude from saved figures and stdout. **Not checked by Diana; do not quote from it.** Useful before recomputing anything, so you know what a figure folder holds. To be regenerated properly after the restructure. |
-| `docs/research-context.md` | the science: both studies, what's claimed, paper-section → code map                                            |
-| `docs/data-pipeline.md`    | four datasets, four stages, build order                                                                        |
-| `docs/glossary.md`         | columns, grains, areas, metrics, contrasts, CV regimes                                                         |
-| `docs/decisions/`          | dated notes on choices made during the cleanup                                                                 |
+**In `docs/`** — `docs/README.md` is its index:
 
-Two files this index used to promise were never written, because the restructure map absorbed
-them. Recorded so nobody goes looking:
+| File | Contents |
+| --- | --- |
+| `docs/conventions.md` | how Diana wants Claude to work. Loaded above |
+| `docs/pitfalls.md` | what will bite you in this codebase. Loaded above |
+| `docs/README.md` | index of `docs/`, and what changed when it was restructured on 18 Nov 2026 |
+| `docs/research-context.md` | the science: both studies, what Study 2 showed, and the directions now being explored. Rewritten 18 Nov 2026, **not yet reviewed by Diana** |
+| `docs/findings.md` | ⚠️ **UNVERIFIED** — the results, their latest numbers and where they are saved. **Not checked by Diana; do not quote from it.** Its change log is where every change that moves a result is recorded |
+| `docs/glossary.md` | columns, grains, areas, metrics, contrasts, CV regimes, and (§14) the decision-making terms |
+| `docs/data-pipeline.md` | four datasets, four stages, build order |
+| `docs/code-walkthrough.md` | a guided route through `src/` |
+| `docs/todo-low-priority.md` | items left open from the cleanup, one line each. Low priority: a new main todo is to come |
+| `docs/archive/` | not maintained: the restructure record, the old todo lists, the decision notes, and the old versions of rewritten docs. **T-numbers** in code comments (T3.21, T5.5 …) refer to `docs/archive/restructure/todo.md` |
 
-* **outputs conventions** — `reports/` and `papers/` layout and the mirroring mechanism:
-  `restructure-map.md` §9, plus `todo.md` T4.0 for the standing "persist the numbers, not just
-  the figure" rule.
-* **live / parked / future-directions** — `restructure-map.md` §3, where the split is
-  structural (`analyses/` vs `explorations/`) rather than a list, plus `research-context.md` §7.
+**Next to the code:**
+
+| Where | What |
+| --- | --- |
+| `src/analyses/<analysis>/overview.ipynb` | a walkthrough of each analysis; all eight analysis folders have one |
+| `src/explorations/<folder>/__init__.py` | what each exploration is and what state it is in. Most also have an `overview.ipynb` |
+| `configs/README.md` | the feature-set files behind the paper's models: hand-written inputs, not results |
+| `notebooks/experiment/README.md`, `notebooks/presentations/README.md` | what those notebooks are |
+| `src/vendor/cv_folds/README.md`, `src/vendor/julia_integration/README.md` | the vendored code |
 
 ## Layout
 
-The restructure is **done** — stages 0 through G, finished 2026-10-07. `docs/restructure-map.md`
-is the record of what the shape is and why; `README.md` is the reader-facing version.
+The layout below is settled. How and why it got this shape: the restructure, finished
+2026-10-07, recorded in `docs/archive/restructure/restructure-map.md`. There is no root
+`README.md` yet (T5.5 in `docs/todo-low-priority.md`).
 
 ```
 src/
@@ -100,10 +109,14 @@ src/
   explorations/ kept and organised, explicitly NOT backing the paper
   experiment/   how the Study 2 materials and design were generated
   vendor/       third-party code, kept as received — replace wholesale, do not patch
-scripts/        build_dataset.py · run_analysis.py · make_paper_figures.py
+scripts/        build_dataset.py · build_pilot.py · run_analysis.py · make_paper_figures.py
 notebooks/      experiment/ · presentations/ (each has a README)
+configs/        feature_sets/ — the hand-written feature lists behind the paper's models
+data_raw/       raw data: eye-tracker reports (OneStop's are links to data held outside the
+                repo) and the Prolific guesses (guess.tsv)
 data/           datasets/{l1_onestop,knowqa,pilots/*}/{interim,features}/ · cv_folds/ · stimuli/
-reports/        <analysis>/{figures,tables}/ — mirrors analyses/
+reports/        <analysis>/{figures,tables}/ — mirrors analyses/; explorations/ · _cache/
+docs/           the documentation; docs/README.md indexes it
 papers/         Overleaf-synced; read-only from here
 archive/        superseded work, kept deliberately
 ```

@@ -1,0 +1,47 @@
+{
+ "code": "ff5311def0383459",
+ "data": {
+  "gatherers": "045a4406b448216d"
+ },
+ "dataset": "l1",
+ "group": [
+  "gatherers"
+ ],
+ "guess": null,
+ "layout": "77dad07c9c696267",
+ "n_reps": 2,
+ "seed": 0,
+ "spec": {
+  "cut_ms": 0.0,
+  "difficulty": true,
+  "fixed": {
+   "collapse": 0.0,
+   "eta": 0.0,
+   "gamma": 0.0,
+   "kappa": 0.0,
+   "pd_mean": 0.0,
+   "pd_p": 0.0,
+   "r2": 0.75,
+   "r3": 0.6666666666666666,
+   "r4": 0.5,
+   "theta": 0.3
+  },
+  "free": [
+   "d",
+   "sigma",
+   "gamma"
+  ],
+  "gaze": "generated",
+  "objective": "choice",
+  "per_person": null,
+  "post": false,
+  "read_gate": false,
+  "rule": "next",
+  "shared": false,
+  "values": "assumed"
+ },
+ "variant": "difficulty",
+ "visits": {
+  "gatherers": "80d098f856406057"
+ }
+}

@@ -4,6 +4,9 @@ What the project's words mean: the tables, the columns, and the terms that mean 
 specific here. Column names are defined in `src/config/columns.py`; the constant is what the code
 uses, the column is what appears in the files.
 
+> **18 Nov 2026 (Claude, not reviewed):** added a note to §12 and both FN/FP ratios to its first
+> row, and §14 for the decision-making terms the project now uses. Nothing else changed.
+
 ---
 
 ## 1. Grain: what one row is
@@ -420,9 +423,13 @@ them, is only a quick check that a run worked.
 
 Terms used in the paper's error-analysis section.
 
+> **Since Study 2 (Nov 2026), the *knows / doesn't know* reading in this section is in doubt:**
+> the model separates lucky guesses from wrong ones, so it reads the choice rather than
+> knowledge (`research-context.md` §3). The terms stay because the code and the draft use them.
+
 | Term | Meaning |
 |---|---|
-| **FN / FP asymmetry** | false negatives occur ~**6×** more often than false positives. No recall/precision preference is applied in training, so this is a property of the data, not of the objective |
+| **FN / FP asymmetry** | false negatives occur several times more often than false positives (about **6×** in draft2, **7.8×** in the 11 Nov 2026 slides). No recall/precision preference is applied in training, so this is a property of the data, not of the objective |
 | **theoretical relabeling** | restating the task as *knows the answer* / *doesn't know*, rather than *answered correctly* / *incorrectly*. The two label sets correlate strongly but not symmetrically |
 | **the asymmetry itself** | someone who knows will almost certainly choose correctly; someone who doesn't still has at least a 1-in-4 chance of choosing correctly by luck. So under the confidence reading, FN and FP are not equally serious errors |
 | **empirical guess rate** | the share of correct answers in Study 2's **no-knowledge** regime, where the participant could not have known |
@@ -444,3 +451,31 @@ Terms used in the paper's error-analysis section.
 | **EyeBench** | the lab's paragraph-feature code, kept as received in `src/vendor/eyebench/` |
 | **matching / preference matching** | whether the chosen answer is the one the participant's gaze favoured on a given measurement (`features/preference.py`) |
 | **zero-fixation trials** | trials with no fixation on any word. They stay in the model table, with every reading time 0. Study 1 has 9, from 6 participants, listed in `l1_onestop/interim/strange_trials.csv`. Study 2 has 1, the second pilot 10 (one participant, ten trials in a row) and the first pilot none; no file lists those. Whether they belong in the model table is an open question, and the code does not decide it |
+
+---
+
+## 14. Decision-making terms
+
+Added 18 Nov 2026, for the direction the project is now exploring (`research-context.md` §4).
+Most come from research on value-based choice. **Not reviewed by Diana.**
+
+| Term | Meaning |
+|---|---|
+| **value-based choice** | choosing between options by how much each is wanted (foods, sums of money). Here an answer's "value" stands for how plausible it seems to the reader, so knowledge would show as a higher value for the correct answer |
+| **gaze cascade** | in the last second or so before a choice, the share of gaze on the option about to be chosen climbs steeply (Shimojo et al. 2003). Seen in both studies, on right and wrong choices alike |
+| **drift-diffusion model (DDM)** | a choice as noisy evidence building up until it reaches a threshold. With two outcomes it predicts both the choice and the response time |
+| **drift rate** | how fast evidence builds up: higher for an easier choice, or for a better-known answer |
+| **threshold** (bound) | how much evidence is needed before choosing. Higher means slower and more careful |
+| **EZ-diffusion** | a quick, closed-form DDM fit from accuracy and the mean and variance of response time (Wagenmakers et al. 2007). Fitted per participant, right versus wrong, in `explorations/drift_diffusion/ez.py` |
+| **aDDM** (attentional DDM) | a DDM in which the option being looked at builds up evidence faster (Krajbich, Armel & Rangel 2010; three options: Krajbich & Rangel 2011) |
+| **gaze bias** | how much an option's evidence is discounted while it is not being looked at: θ in the aDDM, γ in GLAM. No discount means gaze does not shape the choice |
+| **GLAM** | the Gaze-weighted Linear Accumulator Model (Thomas et al. 2019): a race between all the options, each one's evidence scaled by its share of the gaze. Fitted per group or knowledge regime, with and without gaze, in `explorations/drift_diffusion/glam.py` |
+| **the decision** (in the drift-diffusion code) | the final selection press. Only gaze before it enters a model (`explorations/drift_diffusion/data.py` says why) |
+| **answer-hidden features** | features that describe the four answers without saying which one is correct: by screen position, by whether the participant selected it, or summarised over all four (`explorations/answer_hidden/`). The paper's features, by contrast, are built around the correct answer |
+| **selected version** | answer-hidden features rebuilt around the answer the participant selected |
+| **no-eye-tracker set** | answering time, button presses and the time from select to confirm: what a study gets without an eye tracker |
+| **lucky guess** | a right answer under no knowledge |
+| **knowledge detection** | predicting the knowledge regime itself rather than correctness (`explorations/knowledge_detection/`) |
+| **within-person AUC** | AUC computed within each participant and then averaged, so differences between people cannot drive it |
+| **top-answer pull** (position bias) | guessers choosing the top answer, where the reading of the answers starts (`explorations/position_bias/`) |
+| **guessability** | how often a question is answered correctly without the paragraph. Counted from Prolific guessing data, OneStop's no-passage condition and KnowQA's no-knowledge trials (`explorations/guessability/`) |

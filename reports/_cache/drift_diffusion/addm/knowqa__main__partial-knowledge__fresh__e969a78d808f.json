@@ -1,0 +1,65 @@
+{
+ "code": "ff5311def0383459",
+ "data": {
+  "partial knowledge": "89662c35273054c1"
+ },
+ "dataset": "knowqa",
+ "fitted": {
+  "collapse": 0.0,
+  "d": 0.2811893066366283,
+  "eta": 0.0,
+  "gamma": 0.0,
+  "kappa": 0.0,
+  "pd_mean": 0.0,
+  "pd_p": 0.0,
+  "r2": 0.75,
+  "r3": 0.6666666666666666,
+  "r4": 0.5,
+  "sigma": 0.07332528031751863,
+  "theta": 0.3
+ },
+ "fresh_code": "432b242d23544f40",
+ "fresh_seeds": [
+  500000,
+  900000
+ ],
+ "group": [
+  "partial knowledge"
+ ],
+ "guess": null,
+ "layout": "3c8964f1a6fc69c2",
+ "n_reps": 20,
+ "seed": 0,
+ "spec": {
+  "cut_ms": 0.0,
+  "difficulty": false,
+  "fixed": {
+   "collapse": 0.0,
+   "eta": 0.0,
+   "gamma": 0.0,
+   "kappa": 0.0,
+   "pd_mean": 0.0,
+   "pd_p": 0.0,
+   "r2": 0.75,
+   "r3": 0.6666666666666666,
+   "r4": 0.5,
+   "theta": 0.3
+  },
+  "free": [
+   "d",
+   "sigma"
+  ],
+  "gaze": "generated",
+  "objective": "choice",
+  "per_person": null,
+  "post": false,
+  "read_gate": false,
+  "rule": "next",
+  "shared": false,
+  "values": "assumed"
+ },
+ "variant": "main",
+ "visits": {
+  "partial knowledge": "b5b6a438d5de0927"
+ }
+}

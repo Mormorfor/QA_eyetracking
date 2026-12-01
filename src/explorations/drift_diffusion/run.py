@@ -12,12 +12,13 @@ from __future__ import annotations
 import sys
 from typing import Optional
 
-from src.explorations.drift_diffusion import ez, glam, signatures
-from src.explorations.drift_diffusion.data import load_fixations, load_trials
+from src.explorations.drift_diffusion import addm, ez, glam, signatures
+from src.explorations.drift_diffusion.data import load_fixations, load_layout, load_trials, usable
 
 
 def run(dataset_key: str, save: Optional[bool] = True) -> dict:
-    """The model-free figures, the EZ fits and the GLAM fits for one study."""
+    """The model-free figures, the EZ fits, the GLAM fits (pooled and per person) and the aDDM
+    fits with their variations, for one study."""
     print(f"\n=== {dataset_key} ===")
     fix = load_fixations(dataset_key)
     trials = load_trials(dataset_key, fix)
@@ -37,6 +38,20 @@ def run(dataset_key: str, save: Optional[bool] = True) -> dict:
     out["glam"] = glam.fit_all(trials, dataset_key)
     out["glam_check"] = glam.plot_glam_check(trials, out["glam"], dataset_key=dataset_key, save=save)
     out["glam_parameters"] = glam.plot_glam_parameters(out["glam"], dataset_key=dataset_key, save=save)
+
+    print("GLAM fits per person:")
+    out["glam_people"] = glam.fit_people(trials, out["glam"], dataset_key)
+    out["glam_people_check"] = glam.plot_glam_check(trials, out["glam_people"], dataset_key=dataset_key, save=save)
+    out["glam_people_parameters"] = glam.plot_people(out["glam_people"], dataset_key=dataset_key, save=save)
+
+    print("aDDM fits:")
+    layout = load_layout(dataset_key)
+    res = addm.run_variants(fix, trials, layout, dataset_key)
+    addm.plot_eyes(res["visits"], usable(trials), res["habits"], layout=layout, dataset_key=dataset_key, save=save)
+    for name, sim in res["sims"].items():
+        addm.plot_check(res["data"], sim, dataset_key=dataset_key, variant=name, save=save)
+    addm.plot_variants(res["summary"], res["fits"], dataset_key=dataset_key, save=save)
+    out["addm"] = res
     return out
 
 

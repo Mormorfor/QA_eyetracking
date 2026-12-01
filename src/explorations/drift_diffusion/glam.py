@@ -32,6 +32,15 @@ the aDDM. People differ a lot in speed, so a pooled `sigma` and `v` describe nob
 particular; the comparison that means something is with and without gaze (`gamma` free, and
 fixed at 1) on the same trials. There is no non-decision time: the whole time to the final
 selection press is treated as the decision. Fitted and checked on the same trials.
+
+**And one fit per person** (`fit_people`), as the GLAM paper fits its participants: each
+person's own `v`, `gamma`, `sigma` and `tau`; on Study 2, per person and regime. A person has
+too few wrong answers to fit the worths, so each model keeps the worths of its own pooled fit,
+as the paper takes its values from ratings. The paper also lets `gamma` go below 0 and mixes
+in 5% random responses; neither is done here, so per person and pooled differ only in being
+per person. Where the pooled worths come out about equal (Study 2's no knowledge), `gamma`
+acts only through `tau * (1 - gamma)` and cannot be told apart from `tau`; that combination,
+the gaze sensitivity, is the one to compare there.
 """
 
 from __future__ import annotations
@@ -47,7 +56,9 @@ from scipy.special import expit, log_ndtr
 from src.config import columns as Con
 from src.lib.plotting.output import save_output
 from src.explorations.drift_diffusion.data import CONDITION, CONDITION_ORDER, GAZE_COLS, LABELS, usable
-from src.explorations.drift_diffusion.signatures import ANALYSIS, LABEL_COLOURS, answers_long, gaze_bias_table
+from src.explorations.drift_diffusion.signatures import (
+    ANALYSIS, CONDITION_COLOURS, LABEL_COLOURS, answers_long, gaze_bias_table,
+)
 
 PARAMS = ["v", "gamma", "sigma", "tau", "r_B", "r_C", "r_D"]
 BOUNDS = {
@@ -111,10 +122,13 @@ def _arrays(trials: pd.DataFrame):
     return g, choice, rt
 
 
-def fit_glam(trials: pd.DataFrame, fixed: Dict[str, float], n_starts: int = 8, seed: int = 0) -> Dict[str, float]:
+def fit_glam(trials: pd.DataFrame, fixed: Dict[str, float], n_starts: int = 8, seed: int = 0,
+             verbose: bool = True) -> dict:
     """Maximum-likelihood fit on the usable trials of `trials`, with the parameters in `fixed`
-    held at their values. Several random starts; the best is kept, and the fit stops with
-    an error unless the best start converged."""
+    held at their values. Several random starts; the lowest value reached by a start that
+    converged is kept, and the fit stops with an error if none converged, or if one that did not
+    got lower still. Parameters that end at a limit are named in `at_bound`, and printed if
+    `verbose`."""
     g, choice, rt = _arrays(trials)
     free = [k for k in PARAMS if k not in fixed]
     rng = np.random.default_rng(seed)
@@ -124,21 +138,28 @@ def fit_glam(trials: pd.DataFrame, fixed: Dict[str, float], n_starts: int = 8, s
         # A non-finite value is a parameter region the optimizer must leave, not data.
         return -ll if np.isfinite(ll) else np.inf
 
-    best = None
+    results = []
     for _ in range(n_starts):
         x0 = [rng.uniform(*{"v": (0.1, 1.0), "sigma": (0.1, 1.0), "tau": (0.5, 10.0)}.get(k, BOUNDS[k])) for k in free]
         if not np.isfinite(nll(x0)):
             continue
-        res = minimize(nll, x0, method="L-BFGS-B", bounds=[BOUNDS[k] for k in free])
-        if best is None or res.fun < best.fun:
-            best = res
-    if best is None or not best.success:
-        raise RuntimeError(f"GLAM fit did not converge: {None if best is None else best.message}")
+        results.append(minimize(nll, x0, method="L-BFGS-B", bounds=[BOUNDS[k] for k in free]))
+    best = min((r for r in results if r.success), key=lambda r: r.fun, default=None)
+    lowest = min(results, key=lambda r: r.fun, default=None)
+    # Where the likelihood is flat in a parameter the data do not pin down -- tau, for a person
+    # with no wrong answers -- the line search can stop without converging at the optimum
+    # itself. Such a start counts only if no converged start comes within 0.001 of it.
+    if best is None or lowest.fun < best.fun - 1e-3:
+        raise RuntimeError(
+            f"GLAM fit did not converge: the lowest value came from a start that stopped with "
+            f"'{None if lowest is None else lowest.message}', and no converged start came within 0.001 of it"
+        )
     params = {**fixed, **dict(zip(free, best.x))}
     at_bound = [k for k in free if np.isclose(params[k], BOUNDS[k][0]) or np.isclose(params[k], BOUNDS[k][1])]
-    if at_bound:
+    if at_bound and verbose:
         print(f"  GLAM: at a bound: {', '.join(at_bound)}")
-    return {**params, "loglik": -best.fun, "n_free": len(free), "n_trials": len(rt), "aic": 2 * best.fun + 2 * len(free)}
+    return {**params, "loglik": -best.fun, "n_free": len(free), "n_trials": len(rt), "aic": 2 * best.fun + 2 * len(free),
+            "at_bound": ", ".join(at_bound)}
 
 
 def fit_all(trials: pd.DataFrame, dataset_key: str) -> pd.DataFrame:
@@ -150,6 +171,37 @@ def fit_all(trials: pd.DataFrame, dataset_key: str) -> pd.DataFrame:
             fit = fit_glam(d, fixed)
             rows.append({CONDITION: cond, "model": model, **fit})
             print(f"  {cond} / {model}: " + ", ".join(f"{k} {fit[k]:.3g}" for k in [*PARAMS, "loglik", "aic"]))
+    return pd.DataFrame(rows)
+
+
+def fit_people(trials: pd.DataFrame, pooled: pd.DataFrame, dataset_key: str) -> pd.DataFrame:
+    """Both models fitted to each person on their own -- on Study 2, each person in each
+    regime -- with the worths held at the pooled fit (`fit_all`) of the same model and group
+    or regime. One row per person, group or regime, and model."""
+    rows = []
+    for cond in CONDITION_ORDER[dataset_key]:
+        d = usable(trials[trials[CONDITION] == cond])
+        for model, fixed in MODELS.items():
+            fit_row = pooled[(pooled[CONDITION] == cond) & (pooled["model"] == model)].iloc[0]
+            worths = fit_row[["r_B", "r_C", "r_D"]].to_dict()
+            for pid, dp in d.groupby(Con.PARTICIPANT_ID):
+                try:
+                    fit = fit_glam(dp, {**worths, **fixed}, verbose=False)
+                except RuntimeError as e:
+                    raise RuntimeError(f"{cond} / {model} / participant {pid}: {e}") from e
+                rows.append({Con.PARTICIPANT_ID: pid, CONDITION: cond, "model": model, **fit})
+        out = pd.DataFrame(rows)
+        g = out[(out[CONDITION] == cond) & (out["model"] == "gaze")].set_index(Con.PARTICIPANT_ID)
+        n = out[(out[CONDITION] == cond) & (out["model"] == "no gaze")].set_index(Con.PARTICIPANT_ID)
+        bounds = g["at_bound"].str.split(", ").explode()
+        bounds = bounds[bounds != ""].value_counts()
+        pooled_sigma = pooled[(pooled[CONDITION] == cond) & (pooled["model"] == "gaze")]["sigma"].iloc[0]
+        print(
+            f"  {cond}: {len(g)} people | gaze model better (lower AIC) for {int((n['aic'] > g['aic']).sum())} | "
+            f"gamma at 0: {int(np.isclose(g['gamma'], 0).sum())}, at 1: {int(np.isclose(g['gamma'], 1).sum())} | "
+            f"at a bound: {', '.join(f'{k} {v}' for k, v in bounds.items()) or 'none'} | "
+            f"median sigma {g['sigma'].median():.3g} (pooled {pooled_sigma:.3g})"
+        )
     return pd.DataFrame(rows)
 
 
@@ -170,22 +222,41 @@ def wald_sample(rng: np.random.Generator, mu: np.ndarray, sigma: float) -> np.nd
 
 def simulate(trials: pd.DataFrame, p: Dict[str, float], n_draws: int = 20, seed: int = 1) -> pd.DataFrame:
     """`n_draws` simulated choices and decision times for every usable trial, each with that
-    trial's own gaze shares."""
+    trial's own gaze shares. `v`, `gamma`, `sigma` and `tau` are single values, or a column with
+    one per usable trial (per-person fits; see `_model_params`)."""
     g, _, _ = _arrays(trials)
     mu = drift_rates(g, p)
+    sigma = np.repeat(np.broadcast_to(p["sigma"], (len(g), 1)), n_draws, axis=0)
     rng = np.random.default_rng(seed)
-    t = wald_sample(rng, np.repeat(mu, n_draws, axis=0), p["sigma"])
+    t = wald_sample(rng, np.repeat(mu, n_draws, axis=0), sigma)
     tr = usable(trials).loc[lambda d: d.index.repeat(n_draws)].reset_index(drop=True)
     tr["sim_choice"] = np.array(LABELS)[t.argmin(axis=1)]
     tr["sim_rt_s"] = t.min(axis=1)
     return tr
 
 
+def _model_params(d: pd.DataFrame, fits: pd.DataFrame, cond: str, model: str) -> dict:
+    """The parameters to simulate `d` with: the pooled fit's, or, for per-person fits, each
+    usable trial's own person's, as a column."""
+    f = fits[(fits[CONDITION] == cond) & (fits["model"] == model)]
+    if Con.PARTICIPANT_ID not in f.columns:
+        return f.iloc[0][PARAMS].to_dict()
+    worths = f[["r_B", "r_C", "r_D"]].drop_duplicates()
+    assert len(worths) == 1, f"{cond} / {model}: the per-person fits do not share one set of worths"
+    per = f.set_index(Con.PARTICIPANT_ID)
+    pid = usable(d)[Con.PARTICIPANT_ID]
+    assert pid.isin(per.index).all(), f"{cond} / {model}: a participant has no per-person fit"
+    return {**worths.iloc[0].to_dict(), **{k: pid.map(per[k]).to_numpy()[:, None] for k in ["v", "gamma", "sigma", "tau"]}}
+
+
 def plot_glam_check(trials: pd.DataFrame, fits: pd.DataFrame, *, dataset_key: str, n_bins: int = 8,
                     save: Optional[bool] = None) -> Dict[str, pd.DataFrame]:
     """The fitted models against the data, per group or regime. Top: choice against gaze
     (points: data; solid: the gaze model; dashed: without gaze). Bottom: decision-time
-    quantiles, the models' against the data's, for correct and wrong answers."""
+    quantiles, the models' against the data's, for correct and wrong answers. `fits` is
+    `fit_all`'s pooled fits or `fit_people`'s; with the second, every trial is simulated with
+    its own person's parameters."""
+    per_person = Con.PARTICIPANT_ID in fits.columns
     conds = CONDITION_ORDER[dataset_key]
     qs = [0.1, 0.3, 0.5, 0.7, 0.9]
     bias_rows, rt_rows = [], []
@@ -202,8 +273,7 @@ def plot_glam_check(trials: pd.DataFrame, fits: pd.DataFrame, *, dataset_key: st
         rt_ax = axes[1, col]
         obs_q = usable(d).groupby(Con.IS_CORRECT_COLUMN)["decision_ms"].quantile(qs).div(1000)
         for model, ls in [("gaze", "-"), ("no gaze", "--")]:
-            p = fits[(fits[CONDITION] == cond) & (fits["model"] == model)].iloc[0][PARAMS].to_dict()
-            sim = simulate(d, p)
+            sim = simulate(d, _model_params(d, fits, cond, model))
             long = answers_long(d).sort_values(["label"], kind="stable")
             # Each trial-answer row's simulated choice rate, over the draws.
             rate = sim.assign(_trial=np.repeat(np.arange(len(usable(d))), len(sim) // len(usable(d))))
@@ -231,10 +301,11 @@ def plot_glam_check(trials: pd.DataFrame, fits: pd.DataFrame, *, dataset_key: st
     axes[0, 0].set_ylabel("P(answer chosen)")
     axes[0, 0].legend(frameon=False, fontsize=8, title="points: data\nsolid: gaze model\ndashed: no gaze", title_fontsize=8)
     axes[1, 0].legend(frameon=False, fontsize=8)
-    fig.suptitle(f"{dataset_key}: GLAM fitted, against the data")
+    fig.suptitle(f"{dataset_key}: GLAM fitted{' per person' if per_person else ''}, against the data")
     fig.tight_layout()
     tables = {"fits": fits, "gaze_bias": pd.concat(bias_rows, ignore_index=True), "rt_quantiles": pd.concat(rt_rows, ignore_index=True)}
-    save_output(fig, analysis=ANALYSIS, plot="glam_check", tables=tables, save=save, dataset=dataset_key)
+    save_output(fig, analysis=ANALYSIS, plot="glam_check_per_person" if per_person else "glam_check", tables=tables,
+                save=save, dataset=dataset_key)
     return tables
 
 
@@ -267,3 +338,75 @@ def plot_glam_parameters(fits: pd.DataFrame, *, dataset_key: str, save: Optional
     fig.tight_layout()
     save_output(fig, analysis=ANALYSIS, plot="glam_parameters", tables={"parameters": tab}, save=save, dataset=dataset_key)
     return tab
+
+
+def _gamma_identified(fits: pd.DataFrame) -> pd.Series:
+    """False where every wrong answer is worth about as much as A, as under Study 2's no
+    knowledge: gamma then acts only through tau * (1 - gamma) and cannot be told apart from tau."""
+    return (fits[["r_B", "r_C", "r_D"]] - 1).abs().max(axis=1) > 0.1
+
+
+def plot_people(people: pd.DataFrame, *, dataset_key: str, save: Optional[bool] = None) -> Dict[str, pd.DataFrame]:
+    """The per-person fits (`fit_people`), one point per person: the gaze model's gamma, where it
+    can be told apart from tau; its gaze sensitivity tau * (1 - gamma), how strongly a shift in
+    looking moves the race; and how much better it fits that person than the model without gaze
+    (AIC difference; above 0 favours gaze). On Study 2 a person's regimes are joined. Hollow
+    points are fits with a parameter at its limit; the black bar is the median."""
+    conds = CONDITION_ORDER[dataset_key]
+    key = [Con.PARTICIPANT_ID, CONDITION]
+    g = people[people["model"] == "gaze"].set_index(key)
+    n = people[people["model"] == "no gaze"].set_index(key)
+    tab = g[["n_trials", "v", "gamma", "sigma", "tau", "r_B", "r_C", "r_D", "at_bound"]].copy()
+    tab["gamma_identified"] = _gamma_identified(tab)
+    tab["gaze_sensitivity"] = tab["tau"] * (1 - tab["gamma"])
+    tab["aic_no_gaze_minus_gaze"] = n["aic"] - g["aic"]
+    tab = tab.reset_index()
+    summary = tab.assign(gamma_shown=tab["gamma"].where(tab["gamma_identified"])).groupby(CONDITION).agg(
+        n_people=(Con.PARTICIPANT_ID, "size"),
+        n_gaze_better=("aic_no_gaze_minus_gaze", lambda s: int((s > 0).sum())),
+        median_gamma=("gamma_shown", "median"),
+        n_gamma_0=("gamma", lambda s: int(np.isclose(s, 0).sum())),
+        n_gamma_1=("gamma", lambda s: int(np.isclose(s, 1).sum())),
+        median_gaze_sensitivity=("gaze_sensitivity", "median"),
+        median_sigma=("sigma", "median"),
+    ).reindex(conds).reset_index()
+
+    panels = [
+        ("gamma", "gaze discount gamma (1: gaze does nothing)"),
+        ("gaze_sensitivity", "gaze sensitivity tau * (1 - gamma)"),
+        ("aic_no_gaze_minus_gaze", "AIC without gaze minus with gaze"),
+    ]
+    rng = np.random.default_rng(0)
+    fig, axes = plt.subplots(1, 3, figsize=(13, 4.2))
+    for ax, (col, title) in zip(axes, panels):
+        shown = tab[tab["gamma_identified"]] if col == "gamma" else tab
+        if dataset_key == "knowqa":
+            wide = shown.pivot(index=Con.PARTICIPANT_ID, columns=CONDITION, values=col).reindex(columns=conds)
+            for _, row in wide.iterrows():
+                ax.plot(range(len(conds)), row.to_numpy(), color="#bbbbbb", lw=1, zorder=1)
+        for i, cond in enumerate(conds):
+            d = shown[shown[CONDITION] == cond]
+            if d.empty:
+                ax.text(i, 0.5, "cannot be told\napart from tau", ha="center", va="center", color="grey",
+                        fontsize=8, transform=ax.get_xaxis_transform())
+                continue
+            x = i + (np.zeros(len(d)) if dataset_key == "knowqa" else rng.uniform(-0.15, 0.15, len(d)))
+            edge = (d["at_bound"] != "").to_numpy()
+            colour = CONDITION_COLOURS[cond]
+            ax.scatter(x[~edge], d[col][~edge], s=18, color=colour, alpha=0.7, zorder=2)
+            ax.scatter(x[edge], d[col][edge], s=18, facecolors="none", edgecolors=colour, zorder=2)
+            ax.hlines(d[col].median(), i - 0.25, i + 0.25, color="k", lw=2, zorder=3)
+        ax.set_xlim(-0.5, len(conds) - 0.5)
+        ax.set_xticks(range(len(conds)), conds)
+        ax.set_title(title)
+    axes[0].axhline(1, color="k", lw=0.8, ls=":")
+    axes[2].axhline(0, color="k", lw=0.8, ls=":")
+    counts = summary.set_index(CONDITION)
+    axes[2].set_xticks(range(len(conds)), [f"{c}\n{counts.at[c, 'n_gaze_better']} of {counts.at[c, 'n_people']}" for c in conds])
+    axes[2].set_xlabel("under each: the people the gaze model fits better")
+    per = "person" if dataset_key == "l1" else "person and regime"
+    fig.suptitle(f"{dataset_key}: GLAM, one fit per {per} (black bar: median; hollow: a parameter at its limit)")
+    fig.tight_layout()
+    tables = {"people": tab, "summary": summary}
+    save_output(fig, analysis=ANALYSIS, plot="glam_per_person", tables=tables, save=save, dataset=dataset_key)
+    return tables

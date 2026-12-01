@@ -1,0 +1,46 @@
+{
+ "code": "45ca739298dab1b0",
+ "data": {
+  "partial knowledge": "89662c35273054c1"
+ },
+ "dataset": "knowqa",
+ "group": [
+  "partial knowledge"
+ ],
+ "guess": null,
+ "layout": "69fa128dabe887d2",
+ "n_reps": 20,
+ "seed": 0,
+ "spec": {
+  "cut_ms": 0.0,
+  "difficulty": false,
+  "fixed": {
+   "collapse": 0.0,
+   "eta": 0.0,
+   "gamma": 0.0,
+   "pd_mean": 0.0,
+   "pd_p": 0.0,
+   "r2": 0.75,
+   "r3": 0.6666666666666666,
+   "r4": 0.5,
+   "theta": 0.3
+  },
+  "free": [
+   "d",
+   "sigma",
+   "collapse"
+  ],
+  "gaze": "generated",
+  "objective": "choice",
+  "per_person": null,
+  "post": false,
+  "read_gate": false,
+  "rule": "next",
+  "shared": false,
+  "values": "assumed"
+ },
+ "variant": "collapse",
+ "visits": {
+  "partial knowledge": "61f29d35ef38d7cf"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "code": "6c8eceb68b47e636",
+ "data": {
+  "hunters": "a5bcdd42ece7ef7f"
+ },
+ "dataset": "l1",
+ "fitted": "1c5c4c1eaeb072ca",
+ "fresh_code": "432b242d23544f40",
+ "fresh_seeds": [
+  500000,
+  900000
+ ],
+ "group": [
+  "hunters"
+ ],
+ "group_fit": {
+  "collapse": 0.0,
+  "d": 0.1475703643446605,
+  "eta": 0.10547642983536405,
+  "gamma": 2.23553006423708,
+  "kappa": 3.3556630716493467,
+  "pace_sd": 0.35994290578683397,
+  "pd_mean": 0.3163959279420351,
+  "pd_p": 0.3953678059817193,
+  "r2": 0.0857724745629267,
+  "r3": 0.7415832768697883,
+  "r4": 0.9807757373405117,
+  "sigma": 0.053244907701708914,
+  "theta": 1.0
+ },
+ "guess": "6c9e520cad9df326",
+ "layout": "77dad07c9c696267",
+ "n_reps": 2,
+ "n_reps_person": 30,
+ "seed": 0,
+ "spec": {
+  "cut_ms": 0.0,
+  "difficulty": true,
+  "fixed": {
+   "collapse": 0.0,
+   "eta": 0.0,
+   "gamma": 0.0,
+   "kappa": 0.0,
+   "pace_sd": 0.0,
+   "pd_mean": 0.0,
+   "pd_p": 0.0,
+   "r2": 0.75,
+   "r3": 0.6666666666666666,
+   "r4": 0.5,
+   "theta": 1.0
+  },
+  "free": [
+   "d",
+   "sigma",
+   "eta",
+   "kappa",
+   "pd_mean",
+   "pd_p",
+   "gamma",
+   "pace_sd",
+   "r2",
+   "r3",
+   "r4"
+  ],
+  "gaze": "active",
+  "objective": "full",
+  "pace": "trial",
+  "per_person": "pace_trial",
+  "post": true,
+  "read_gate": true,
+  "rule": "next",
+  "shared": false,
+  "values": "guess"
+ },
+ "variant": "pace_trial_per_person",
+ "visits": {
+  "hunters": "72352abb7864a8c8"
+ }
+}

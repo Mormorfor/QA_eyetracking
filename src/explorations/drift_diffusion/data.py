@@ -226,3 +226,41 @@ def load_trials(dataset_key: str, fixations: pd.DataFrame | None = None, *, verb
 def usable(trials: pd.DataFrame) -> pd.DataFrame:
     """The trials the models can use (`excluded` empty)."""
     return trials[trials["excluded"] == ""]
+
+
+# Where each answer sat on screen, as the word table names it, and the short names used here.
+POSITIONS = {"answer_0(top)": "top", "answer_1(left)": "left", "answer_2(right)": "right", "answer_3(bottom)": "bottom"}
+
+
+def load_layout(dataset_key: str) -> pd.DataFrame:
+    """Where each answer sat on screen in every analysed trial: one row per trial and letter,
+    with `label` (A-D), `position` (top, left, right, bottom), `words` (how many words the answer
+    has) and `question_words` (how many the trial's question has, the same on its four rows). The
+    letters are shuffled over the four places from trial to trial."""
+    ds = dataset(dataset_key)
+    trials = pd.read_csv(ds.trials, usecols=KEYS, dtype={Con.PARTICIPANT_ID: str})
+    words = pd.read_csv(
+        ds.interest_areas,
+        usecols=[*KEYS, Con.AREA_LABEL_COLUMN, Con.AREA_SCREEN_LOCATION],
+        dtype={Con.PARTICIPANT_ID: str},
+    )
+    # One interest area per word, so an area's rows count its words.
+    n_words = words.groupby([*KEYS, Con.AREA_LABEL_COLUMN]).size()
+    q_words = n_words.xs(Con.QUESTION_AREA, level=Con.AREA_LABEL_COLUMN)
+    words = words[words[Con.AREA_LABEL_COLUMN].isin(Con.ANSWER_AREAS)]
+    lay = words.drop_duplicates([*KEYS, Con.AREA_LABEL_COLUMN, Con.AREA_SCREEN_LOCATION])
+    assert not lay.duplicated([*KEYS, Con.AREA_LABEL_COLUMN]).any(), f"{dataset_key}: an answer sits in two places in one trial"
+    assert not lay.duplicated([*KEYS, Con.AREA_SCREEN_LOCATION]).any(), f"{dataset_key}: two answers share a place in one trial"
+    lay = lay.merge(trials, on=KEYS, how="inner")
+    assert (lay.groupby(KEYS).size() == 4).all(), f"{dataset_key}: a trial without all four answers placed"
+    assert_full_coverage(trials, lay.drop_duplicates(KEYS), KEYS, "answer layout")
+    out = pd.DataFrame({
+        **{k: lay[k].to_numpy() for k in KEYS},
+        "label": lay[Con.AREA_LABEL_COLUMN].str.removeprefix(Con.ANSWER_PREFIX).to_numpy(),
+        "position": lay[Con.AREA_SCREEN_LOCATION].map(POSITIONS).to_numpy(),
+        "words": n_words.reindex(pd.MultiIndex.from_frame(lay[[*KEYS, Con.AREA_LABEL_COLUMN]])).to_numpy(),
+        "question_words": q_words.reindex(pd.MultiIndex.from_frame(lay[KEYS])).to_numpy(),
+    })
+    assert out["position"].notna().all(), f"{dataset_key}: a screen place not in POSITIONS"
+    assert (out[["words", "question_words"]] > 0).all().all(), f"{dataset_key}: an answer or question with no words"
+    return out

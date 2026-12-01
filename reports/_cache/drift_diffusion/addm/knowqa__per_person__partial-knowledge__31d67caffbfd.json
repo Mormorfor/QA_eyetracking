@@ -1,0 +1,59 @@
+{
+ "code": "9e9a82079c1198bd",
+ "data": {
+  "partial knowledge": "89662c35273054c1"
+ },
+ "dataset": "knowqa",
+ "group": [
+  "partial knowledge"
+ ],
+ "group_fit": {
+  "collapse": 0.0,
+  "d": 0.26225296679445814,
+  "eta": 0.0,
+  "gamma": 0.0,
+  "pd_mean": 0.0,
+  "pd_p": 0.0,
+  "r2": 0.75,
+  "r3": 0.6666666666666666,
+  "r4": 0.5,
+  "sigma": 0.09709467897685195,
+  "theta": 0.3
+ },
+ "guess": null,
+ "layout": "69fa128dabe887d2",
+ "n_reps": 20,
+ "n_reps_person": 30,
+ "seed": 0,
+ "spec": {
+  "cut_ms": 0.0,
+  "difficulty": false,
+  "fixed": {
+   "collapse": 0.0,
+   "eta": 0.0,
+   "gamma": 0.0,
+   "pd_mean": 0.0,
+   "pd_p": 0.0,
+   "r2": 0.75,
+   "r3": 0.6666666666666666,
+   "r4": 0.5,
+   "theta": 0.3
+  },
+  "free": [
+   "d",
+   "sigma"
+  ],
+  "gaze": "generated",
+  "objective": "choice",
+  "per_person": "main",
+  "post": false,
+  "read_gate": false,
+  "rule": "next",
+  "shared": false,
+  "values": "assumed"
+ },
+ "variant": "per_person",
+ "visits": {
+  "partial knowledge": "61f29d35ef38d7cf"
+ }
+}

@@ -59,9 +59,8 @@ Introduce them only when their intended scientific meaning is clear.
 > the alternative is a *plausible-looking wrong number*. Defensive code that keeps a run alive
 > is the thing to avoid; a check that stops a run and says why is the thing to add.
 
-Correcting the codebase to meet these principles is a **significant part of the planned
-restructure** — see `docs/todo.md` T3 and T6. Much of the existing T3 list is already
-instances of exactly these violations.
+Bringing the codebase in line with these principles was a large part of the restructure,
+finished 2026-10-07. The fixes are T3 in `docs/archive/restructure/todo.md`.
 
 ### Register of accepted deviations
 
@@ -71,7 +70,7 @@ was argued for, is visible in the code, and can be revisited on the stated trigg
 gets added without Diana's ruling.
 
 > **1. The model imputes missing pupil and first-fixation-duration features with `0`.**
-> Decided 2026-09-05 (`todo.md` **T3.14**), implemented 2026-09-23.
+> Decided 2026-09-05 (**T3.14** in `docs/archive/restructure/todo.md`), implemented 2026-09-23.
 >
 > *The deviation:* this is "never silently replace a problematic value". A z-scored pupil of
 > `0` asserts *this area had exactly this participant's mean dilation*, and a first-fixation
@@ -99,7 +98,7 @@ gets added without Diana's ruling.
 > *Revisit when:* a question-area feature enters the model (that area is unfixated on ~30% of
 > trials, so the fill would become a result about itself), or a reviewer challenges it — the
 > duration case is the weak one, since a zero-length fixation does not exist. Fallback options
-> are tabulated in `todo.md` T3.14.
+> are tabulated in T3.14 of `docs/archive/restructure/todo.md`.
 
 ---
 
@@ -170,10 +169,10 @@ it were established. Guesses that look like facts are worse than an open questio
 
 ### Don't log speculative improvements
 
-`docs/todo.md` is work that is going to happen, not a catalogue of everything that could be
+The todo list is work that is going to happen, not a catalogue of everything that could be
 done. If you notice an optional improvement — a feature that might carry more signal, a
 refactor that isn't needed, an analysis worth trying — **say it in conversation and let Diana
-decide**. Only write it into `todo.md` if she says yes.
+decide**. Only write it into the todo if she says yes.
 
 An unfiltered todo list is worse than a short one: it buries the items that matter and makes
 the whole file feel optional.
@@ -181,7 +180,7 @@ the whole file feel optional.
 ### Say when something is unverified
 
 Distinguish "I ran this and it does X" from "I read the code and believe it does X". The
-second is a hypothesis. Mark it as one. `docs/todo.md` uses ✅ / ⚠️ for exactly this.
+second is a hypothesis. Mark it as one: ✅ for run and confirmed, ⚠️ for read from the code only.
 
 ### Propose before multi-file changes
 
@@ -201,13 +200,11 @@ log at the end of `docs/findings.md`: what changed, old → new, why, and — mo
 must be understood at the time rather than rediscovered months later when the paper is being
 defended.
 
-Fixes that move numbers are collected in `todo.md` T3.
-
 ---
 
 ## Saving figures and numbers — one path, and the numbers are not optional
 
-Established 2026-09-20 (`todo.md` T1.3). **Everything written under `reports/` goes through
+Established 2026-09-20 (T1.3 in `docs/archive/restructure/todo.md`). **Everything written under `reports/` goes through
 `lib/plotting/output.py::save_output`, and nothing else writes there.** A new plotting function
 that calls `fig.savefig` directly is a bug, not a shortcut.
 
@@ -247,7 +244,8 @@ Four rules follow, and the first is the one that matters:
    This exists because the names had grown to within **one character** of Windows' 260-char path
    limit, which meant the repo only checked out from a root of ≤ 60 characters — a release
    blocker, since a public reader clones wherever they like. Now ≤ 101. Added 2026-09-27;
-   the measurements and the alternatives considered are in `restructure-map.md` §9.
+   the measurements and the alternatives considered are in
+   `docs/archive/restructure/restructure-map.md` §9.
 
 ### A sweep writes one table, not one table per figure
 
@@ -271,7 +269,7 @@ with collect_tables("attention_allocation", plots=["area_bars"]):
 - Calling a plot function *outside* a collector still writes its own table, which is right —
   a single figure asked for on its own should carry its numbers next to it.
 
-This is what makes T4.0's "`findings.md` regenerates from saved CSVs" realistic: a groupby over
+This is what makes rebuilding the results ledger from saved CSVs realistic (old T4.0): a groupby over
 one long table, rather than a glob over several hundred.
 
 ### Every model's outputs go in that model's folder
@@ -301,7 +299,7 @@ reports/correctness_prediction/knowledge_regimes/figures/glmm/...
 - Old files saved before this rule sit at the old paths until removed; nothing moves them.
 
 Overleaf mirroring is a single switch (`to_paper`, gated by `PAPER_MIRROR_ENABLED`) and is
-currently **off** — see `pitfalls.md` §8.
+currently **off** — see `pitfalls.md` §9.
 
 ---
 
@@ -320,14 +318,16 @@ The repo will be **public, alongside the paper**. That means:
 Abandoned analyses stay in the repo as **future directions**, organized and labelled rather
 than removed. `answer_loc/`, `clusters/`, the older `stats/mixed_*.py` strands and the
 Julia/R model backends are all in this category. If something genuinely has to go, it goes to
-`archive/` and gets a line in `docs/status.md` saying why.
+`archive/` (or `docs/archive/` for documents) and gets a line in `docs/archive/README.md`
+saying why.
 
 ---
 
 ## Notes to future Claude
 
-- `docs/findings.md` is the results ledger. **Read it before recomputing anything** — many
-  numbers exist only inside saved PNGs, and regenerating blind risks overwriting a figure
-  whose numbers nothing else records.
+- `docs/findings.md` lists the results, their latest numbers and where they are saved — **not
+  verified by Diana**. Read it before recomputing anything. The older, fuller ledger, including
+  numbers that exist only in notebook output or saved PNGs, is
+  `docs/archive/superseded-2026-11/findings-ledger.md`.
 - `docs/pitfalls.md` is the list of things that have actually gone wrong here. Read it before
   touching feature generation or statistics.

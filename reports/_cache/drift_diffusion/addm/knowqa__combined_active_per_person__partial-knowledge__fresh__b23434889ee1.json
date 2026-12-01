@@ -1,0 +1,75 @@
+{
+ "code": "6ae1891dc1043f68",
+ "data": {
+  "partial knowledge": "89662c35273054c1"
+ },
+ "dataset": "knowqa",
+ "fitted": "059c8876a1761c59",
+ "fresh_code": "432b242d23544f40",
+ "fresh_seeds": [
+  500000,
+  900000
+ ],
+ "group": [
+  "partial knowledge"
+ ],
+ "group_fit": {
+  "collapse": 0.0,
+  "d": 0.10871411204558933,
+  "eta": 0.06634260478085899,
+  "gamma": 4.209152091832037,
+  "kappa": 2.2151719971584343,
+  "pd_mean": 0.09477227380998296,
+  "pd_p": 0.6645769393803969,
+  "r2": 0.10852625534325017,
+  "r3": 0.9547155842759176,
+  "r4": 0.7591513998189274,
+  "sigma": 0.10202706028165898,
+  "theta": 1.0
+ },
+ "guess": "6c9e520cad9df326",
+ "layout": "69fa128dabe887d2",
+ "n_reps": 20,
+ "n_reps_person": 30,
+ "seed": 0,
+ "spec": {
+  "cut_ms": 0.0,
+  "difficulty": true,
+  "fixed": {
+   "collapse": 0.0,
+   "eta": 0.0,
+   "gamma": 0.0,
+   "kappa": 0.0,
+   "pd_mean": 0.0,
+   "pd_p": 0.0,
+   "r2": 0.75,
+   "r3": 0.6666666666666666,
+   "r4": 0.5,
+   "theta": 1.0
+  },
+  "free": [
+   "d",
+   "sigma",
+   "eta",
+   "kappa",
+   "pd_mean",
+   "pd_p",
+   "gamma",
+   "r2",
+   "r3",
+   "r4"
+  ],
+  "gaze": "active",
+  "objective": "full",
+  "per_person": "combined_active",
+  "post": true,
+  "read_gate": true,
+  "rule": "next",
+  "shared": false,
+  "values": "guess"
+ },
+ "variant": "combined_active_per_person",
+ "visits": {
+  "partial knowledge": "61f29d35ef38d7cf"
+ }
+}

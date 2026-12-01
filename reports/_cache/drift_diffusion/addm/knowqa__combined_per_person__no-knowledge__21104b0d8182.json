@@ -1,0 +1,68 @@
+{
+ "code": "6ae1891dc1043f68",
+ "data": {
+  "no knowledge": "8bdcae32bc9d2a72"
+ },
+ "dataset": "knowqa",
+ "group": [
+  "no knowledge"
+ ],
+ "group_fit": {
+  "collapse": 0.0,
+  "d": 0.03200912283389309,
+  "eta": 0.01256138961795607,
+  "gamma": 2.935125456980493,
+  "kappa": 0.0,
+  "pd_mean": 0.2898788154049612,
+  "pd_p": 0.6510033339878,
+  "r2": 0.75,
+  "r3": 0.6666666666666666,
+  "r4": 0.5,
+  "sigma": 0.30396517182413785,
+  "theta": 1.0
+ },
+ "guess": "6c9e520cad9df326",
+ "layout": "69fa128dabe887d2",
+ "n_reps": 20,
+ "n_reps_person": 30,
+ "seed": 0,
+ "spec": {
+  "cut_ms": 0.0,
+  "difficulty": true,
+  "fixed": {
+   "collapse": 0.0,
+   "eta": 0.0,
+   "gamma": 0.0,
+   "kappa": 0.0,
+   "pd_mean": 0.0,
+   "pd_p": 0.0,
+   "r2": 0.75,
+   "r3": 0.6666666666666666,
+   "r4": 0.5,
+   "theta": 1.0
+  },
+  "free": [
+   "d",
+   "sigma",
+   "eta",
+   "pd_mean",
+   "pd_p",
+   "gamma",
+   "r2",
+   "r3",
+   "r4"
+  ],
+  "gaze": "generated",
+  "objective": "full",
+  "per_person": "combined",
+  "post": true,
+  "read_gate": true,
+  "rule": "next",
+  "shared": false,
+  "values": "guess"
+ },
+ "variant": "combined_per_person",
+ "visits": {
+  "no knowledge": "dcef60f9a1b4027f"
+ }
+}

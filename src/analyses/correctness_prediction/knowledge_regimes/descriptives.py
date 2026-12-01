@@ -362,7 +362,9 @@ def _with_family(out: pd.DataFrame, df: pd.DataFrame) -> pd.DataFrame:
 def _folder(frame: pd.DataFrame) -> Optional[str]:
     """Where a figure that may or may not include model output is saved: the model's
     folder when `frame` holds predictions, the top folder when it is data alone."""
-    shows_model = any(c in frame.columns for c in (PROB_COL, PRED_COL, "mean_pred_prob", "auc_model"))
+    shows_model = any(
+        c in frame.columns for c in (PROB_COL, PRED_COL, "mean_pred_prob", "auc_model")
+    )
     return model_folder(frame) if shows_model else None
 
 
@@ -1026,7 +1028,9 @@ def discrimination_bootstrap(
                 "n_boot_ok": len(diffs),
             }
         )
-    out = pd.DataFrame(rows).assign(model_bins=model_bins, n_boot=n_boot, ci=ci, seed=seed)
+    out = pd.DataFrame(rows).assign(
+        model_bins=model_bins, n_boot=n_boot, ci=ci, seed=seed
+    )
     return _with_family(out, df)
 
 
@@ -2666,6 +2670,8 @@ LEXTALE_SCORES: Dict[str, float] = {
     "4010": 95.0,
     "4011": 100,
     "4012": 96.25,
+    "4014": 76.25,
+    "4016": 93.75,
 }
 
 LEXTALE_COL = "lextale"
