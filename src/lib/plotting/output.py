@@ -103,6 +103,7 @@ ANALYSES: Dict[str, str] = {
     "explorations/drift_diffusion": "Drift-diffusion and gaze-weighted accumulator models of the answer choice",
     "explorations/position_bias": "Whether the answer's screen position, or when the scan reaches it, pulls the choice",
     "explorations/guessability": "How often each question's correct answer is guessed, from the Prolific guessing data",
+    "explorations/layout_features": "Answer position and length as features of the correctness model",
     "explorations/participant_clustering": "Participant clustering and similarity",
     "explorations/feature_search": "Feature selection and column-set generation",
     "explorations/text_answer_effects": "Mixed-effects models of paragraph parts against answer dwell",

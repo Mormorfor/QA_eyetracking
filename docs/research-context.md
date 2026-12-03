@@ -54,7 +54,8 @@ The numbers behind each point are in `findings.md`, which is also unverified.
   - **full knowledge:** the correct answer's content, reworded, before the answer screen.
 - A 1–5 **confidence** rating after every trial.
 - Every participant meets all three regimes; 54 counterbalanced lists (`src/experiment/`).
-- **Status:** collection ongoing. 13 participants and 1,885 trials in the 11 Nov slides.
+- **Status:** collection complete. 18 participants, each in three sessions (one per batch of
+  texts): 2,610 trials, 145 per person.
   Participants have mixed language backgrounds, so the two studies are not matched on that.
 
 ---

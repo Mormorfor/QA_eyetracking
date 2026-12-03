@@ -129,12 +129,12 @@ KNOW_QA_FIX_ANSWERS_PATH = KNOW_QA_CLEANED_DIR / "fixations_answers.csv"
 # row per answer. Not eye-tracked. Read by src/explorations/guessability/.
 #
 # The pilot batches are an earlier version of the OneStop questions, answered
-# once before reading the paragraph and once after. They sit outside the repo,
-# two levels above it.
+# once before reading the paragraph and once after. Both sit outside the repo,
+# in a folder that data_raw/old_prolific links to.
 # ---------------------------------------------------------------------------
 
-GUESS_PATH = PROJECT_ROOT / "data_raw" / "guess.tsv"
-GUESS_PILOT_DIR = PROJECT_ROOT.parents[1] / "onestop_pilot_batches"
+GUESS_PATH = PROJECT_ROOT / "data_raw" / "old_prolific" / "guess.tsv"
+GUESS_PILOT_DIR = PROJECT_ROOT / "data_raw" / "old_prolific" / "onestop_pilot_batches"
 GUESS_PILOT_FILES = ["batch1.csv", "batch2.csv", "batch3.csv"]
 
 # ---------------------------------------------------------------------------

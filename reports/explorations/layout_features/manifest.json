@@ -1,0 +1,66 @@
+{
+  "accuracy_by_feature": {
+    "plot": "accuracy_by_feature",
+    "facets": {},
+    "produced_by": "src.explorations.layout_features.plots.save_tables_only",
+    "figure": null,
+    "subdir": null,
+    "tables": [
+      "accuracy_by_feature"
+    ],
+    "source": null,
+    "saved_at": "2026-12-02T14:33:05"
+  },
+  "coefficients": {
+    "plot": "coefficients",
+    "facets": {},
+    "produced_by": "src.explorations.layout_features.plots.save_tables_only",
+    "figure": null,
+    "subdir": "logreg",
+    "tables": [
+      "coefficients",
+      "feature_sets"
+    ],
+    "source": null,
+    "saved_at": "2026-12-02T14:33:05"
+  },
+  "gaze_by_layout": {
+    "plot": "gaze_by_layout",
+    "facets": {},
+    "produced_by": "src.explorations.layout_features.plots.plot_gaze_by_layout",
+    "figure": "gaze_by_layout.png",
+    "subdir": null,
+    "tables": [
+      "gaze_by_layout"
+    ],
+    "source": null,
+    "saved_at": "2026-12-02T14:33:05"
+  },
+  "scores": {
+    "plot": "scores",
+    "facets": {},
+    "produced_by": "src.explorations.layout_features.plots.plot_scores",
+    "figure": "scores.png",
+    "subdir": "logreg",
+    "tables": [
+      "fold_differences",
+      "scores",
+      "study2_auc"
+    ],
+    "source": null,
+    "saved_at": "2026-12-02T14:33:04"
+  },
+  "within_study2": {
+    "plot": "within_study2",
+    "facets": {},
+    "produced_by": "src.explorations.layout_features.plots.plot_within_study2",
+    "figure": "within_study2.png",
+    "subdir": "logreg",
+    "tables": [
+      "within_study2",
+      "within_study2_differences"
+    ],
+    "source": null,
+    "saved_at": "2026-12-02T14:33:04"
+  }
+}
