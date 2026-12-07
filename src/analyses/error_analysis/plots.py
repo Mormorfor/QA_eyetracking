@@ -48,7 +48,7 @@ from src.analyses.error_analysis.compute import (
     GUESS_RATES,
     MODE_LABELS,
     REGIME_TITLES,
-    TEST_REGIMES,
+    VAL_REGIMES,
     balance_point,
     build_trial_prediction_table,
     confusion_summary,
@@ -63,7 +63,7 @@ ANALYSIS = "error_analysis"
 
 # What the single-panel figures use unless told otherwise: a reader the model has
 # not seen, on an item it has not seen. The strict case the paper leads with.
-HEADLINE_REGIME = "test_unseen_subject_unseen_item"
+HEADLINE_REGIME = "val_unseen_subject_unseen_item"
 
 # Colours for the two ways of placing the lucky guesses. Separate from the
 # quadrant colours because nothing in those figures is a quadrant.
@@ -118,12 +118,12 @@ def plot_confusion_quadrants(
 def plot_confusion_quadrants_by_regime(
     preds: pd.DataFrame,
     *,
-    regimes: Sequence[str] = tuple(TEST_REGIMES),
+    regimes: Sequence[str] = tuple(VAL_REGIMES),
     save: Optional[bool] = None,
     to_paper=None,
     close: Optional[bool] = None,
 ) -> Tuple[plt.Figure, pd.DataFrame]:
-    """The same bar chart for every test regime, side by side.
+    """The same bar chart for every held-out regime, side by side.
 
     The y-axes are independent on purpose. Each regime pools only its own trials,
     so the counts differ several-fold and one axis would flatten two panels to
@@ -148,7 +148,7 @@ def plot_confusion_quadrants_by_regime(
         for lbl in ax.get_xticklabels():
             lbl.set_ha("right")
 
-    fig.suptitle("Confusion quadrants - general model, by test regime", fontsize=13)
+    fig.suptitle("Confusion quadrants - general model, by held-out regime", fontsize=13)
     plt.tight_layout()
 
     save_output(
@@ -344,14 +344,14 @@ def plot_guessing_scenarios(
 def plot_guessing_scenarios_by_regime(
     preds: pd.DataFrame,
     *,
-    regimes: Sequence[str] = tuple(TEST_REGIMES),
+    regimes: Sequence[str] = tuple(VAL_REGIMES),
     rates: Sequence[Tuple[str, float]] = tuple(GUESS_RATES),
     modes: Sequence[str] = tuple(GUESS_MODES),
     save: Optional[bool] = None,
     to_paper=None,
     close: Optional[bool] = None,
 ) -> Tuple[plt.Figure, pd.DataFrame]:
-    """The guessing correction for every test regime, on one shared y-axis.
+    """The guessing correction for every held-out regime, on one shared y-axis.
 
     Shared here, unlike the quadrant panels, because a ratio has no units and
     comparing regimes is the question.
@@ -392,7 +392,7 @@ def plot_guessing_scenarios_by_regime(
         _annotate_clamped(ax, bool(sub["clamped"].any()))
 
     axes[0].set_ylabel("FN / FP")
-    fig.suptitle("Does guessing explain the imbalance? By test regime", fontsize=13)
+    fig.suptitle("Does guessing explain the imbalance? By held-out regime", fontsize=13)
     plt.tight_layout()
 
     save_output(
@@ -508,7 +508,7 @@ def run_error_analysis(
     preds: pd.DataFrame,
     *,
     regime: str = HEADLINE_REGIME,
-    regimes: Sequence[str] = tuple(TEST_REGIMES),
+    regimes: Sequence[str] = tuple(VAL_REGIMES),
     save: Optional[bool] = None,
     verbose: bool = True,
 ):

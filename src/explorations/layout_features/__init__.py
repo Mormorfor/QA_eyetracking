@@ -15,6 +15,8 @@ weights on them come down to the same two things, the correct answer at the top 
 length against the others'.
 
 * `data.py` -- the features, per trial, joined onto the tables the model is scored on.
+  Position and length are built with every other feature (`features/layout.py`) and read
+  from the model table; only "reached first" is built here.
 * `run.py` -- every feature set scored on Study 1 and Study 2 by the paper's own comparison,
   paired by fold, and within Study 2; and two tables without a model.
 * `plots.py` -- the figures.

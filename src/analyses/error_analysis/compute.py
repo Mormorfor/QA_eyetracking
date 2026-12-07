@@ -64,19 +64,19 @@ from src.modeling.confusion import (
     label_quadrants,
 )
 
-# The three held-out regimes the paper reports. `train_train` is the training
-# set, and the three `val_*` regimes are the validation half, whose trials would
-# count the same reader twice here, so none of the four belong.
-TEST_REGIMES: List[str] = [
-    "test_seen_subject_unseen_item",
-    "test_unseen_subject_seen_item",
-    "test_unseen_subject_unseen_item",
+# The three kinds of held-out trial, in the validation half: the test half is scored
+# only when asked for (`docs/conventions.md`). `train_train` is the training set and
+# does not belong.
+VAL_REGIMES: List[str] = [
+    "val_seen_subject_unseen_item",
+    "val_unseen_subject_seen_item",
+    "val_unseen_subject_unseen_item",
 ]
 
 REGIME_TITLES: Dict[str, str] = {
-    "test_seen_subject_unseen_item": "Seen subject, new item",
-    "test_unseen_subject_seen_item": "New subject, seen item",
-    "test_unseen_subject_unseen_item": 'New subject, new item ("both")',
+    "val_seen_subject_unseen_item": "Seen subject, new item",
+    "val_unseen_subject_seen_item": "New subject, seen item",
+    "val_unseen_subject_unseen_item": 'New subject, new item ("both")',
 }
 
 # The guessing chances to try, and how to write each one.
@@ -156,6 +156,8 @@ def run_crossval_predictions(
         n_folds=n_folds,
         df_participant_col=Con.PARTICIPANT_ID,
         df_text_col=Con.TEXT_ID_COLUMN,
+        # The validation half only (`VAL_REGIMES`).
+        eval_split="val",
         feature_cols_by_model={model_name: cols},
         trial_df=trial_df,
         keep_cols=None,
@@ -325,7 +327,7 @@ def guessing_scenarios(
 def quadrants_by_regime(
     preds: pd.DataFrame,
     *,
-    regimes: Sequence[str] = tuple(TEST_REGIMES),
+    regimes: Sequence[str] = tuple(VAL_REGIMES),
 ) -> pd.DataFrame:
     """Quadrant counts and shares for every regime, in one table.
 
@@ -346,7 +348,7 @@ def quadrants_by_regime(
 def guessing_scenarios_by_regime(
     preds: pd.DataFrame,
     *,
-    regimes: Sequence[str] = tuple(TEST_REGIMES),
+    regimes: Sequence[str] = tuple(VAL_REGIMES),
     rates: Sequence[Tuple[str, float]] = tuple(GUESS_RATES),
     modes: Sequence[str] = tuple(GUESS_MODES),
 ) -> pd.DataFrame:

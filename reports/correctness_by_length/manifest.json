@@ -1,4 +1,193 @@
 {
+  "corr_by_alt_run_cont__group-all_P__minn-5": {
+    "plot": "correctness_by_alt_run_continuous",
+    "facets": {
+      "group": "all_participants",
+      "minn": 5
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_alt_run_continuous",
+    "figure": "corr_by_alt_run_cont__group-all_P__minn-5.png",
+    "subdir": "corr_by_alt_run_cont",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:14:18"
+  },
+  "corr_by_alt_run_cont__group-gatherers__minn-5": {
+    "plot": "correctness_by_alt_run_continuous",
+    "facets": {
+      "group": "gatherers",
+      "minn": 5
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_alt_run_continuous",
+    "figure": "corr_by_alt_run_cont__group-gatherers__minn-5.png",
+    "subdir": "corr_by_alt_run_cont",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:14:18"
+  },
+  "corr_by_alt_run_cont__group-hunters__minn-5": {
+    "plot": "correctness_by_alt_run_continuous",
+    "facets": {
+      "group": "hunters",
+      "minn": 5
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_alt_run_continuous",
+    "figure": "corr_by_alt_run_cont__group-hunters__minn-5.png",
+    "subdir": "corr_by_alt_run_cont",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:14:17"
+  },
+  "corr_by_alt_run_thresh__group-all_P__threshold-2": {
+    "plot": "correctness_by_alt_run_threshold",
+    "facets": {
+      "group": "all_participants",
+      "threshold": 2
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_alt_run_threshold",
+    "figure": "corr_by_alt_run_thresh__group-all_P__threshold-2.png",
+    "subdir": "corr_by_alt_run_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:14:13"
+  },
+  "corr_by_alt_run_thresh__group-all_P__threshold-3": {
+    "plot": "correctness_by_alt_run_threshold",
+    "facets": {
+      "group": "all_participants",
+      "threshold": 3
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_alt_run_threshold",
+    "figure": "corr_by_alt_run_thresh__group-all_P__threshold-3.png",
+    "subdir": "corr_by_alt_run_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:14:13"
+  },
+  "corr_by_alt_run_thresh__group-all_P__threshold-4": {
+    "plot": "correctness_by_alt_run_threshold",
+    "facets": {
+      "group": "all_participants",
+      "threshold": 4
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_alt_run_threshold",
+    "figure": "corr_by_alt_run_thresh__group-all_P__threshold-4.png",
+    "subdir": "corr_by_alt_run_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:14:14"
+  },
+  "corr_by_alt_run_thresh__group-gatherers__threshold-2": {
+    "plot": "correctness_by_alt_run_threshold",
+    "facets": {
+      "group": "gatherers",
+      "threshold": 2
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_alt_run_threshold",
+    "figure": "corr_by_alt_run_thresh__group-gatherers__threshold-2.png",
+    "subdir": "corr_by_alt_run_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:14:12"
+  },
+  "corr_by_alt_run_thresh__group-gatherers__threshold-3": {
+    "plot": "correctness_by_alt_run_threshold",
+    "facets": {
+      "group": "gatherers",
+      "threshold": 3
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_alt_run_threshold",
+    "figure": "corr_by_alt_run_thresh__group-gatherers__threshold-3.png",
+    "subdir": "corr_by_alt_run_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:14:12"
+  },
+  "corr_by_alt_run_thresh__group-gatherers__threshold-4": {
+    "plot": "correctness_by_alt_run_threshold",
+    "facets": {
+      "group": "gatherers",
+      "threshold": 4
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_alt_run_threshold",
+    "figure": "corr_by_alt_run_thresh__group-gatherers__threshold-4.png",
+    "subdir": "corr_by_alt_run_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:14:13"
+  },
+  "corr_by_alt_run_thresh__group-hunters__threshold-2": {
+    "plot": "correctness_by_alt_run_threshold",
+    "facets": {
+      "group": "hunters",
+      "threshold": 2
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_alt_run_threshold",
+    "figure": "corr_by_alt_run_thresh__group-hunters__threshold-2.png",
+    "subdir": "corr_by_alt_run_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:14:11"
+  },
+  "corr_by_alt_run_thresh__group-hunters__threshold-3": {
+    "plot": "correctness_by_alt_run_threshold",
+    "facets": {
+      "group": "hunters",
+      "threshold": 3
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_alt_run_threshold",
+    "figure": "corr_by_alt_run_thresh__group-hunters__threshold-3.png",
+    "subdir": "corr_by_alt_run_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:14:11"
+  },
+  "corr_by_alt_run_thresh__group-hunters__threshold-4": {
+    "plot": "correctness_by_alt_run_threshold",
+    "facets": {
+      "group": "hunters",
+      "threshold": 4
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_alt_run_threshold",
+    "figure": "corr_by_alt_run_thresh__group-hunters__threshold-4.png",
+    "subdir": "corr_by_alt_run_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:14:12"
+  },
   "corr_by_back_forth__group-all_P__pattern-xyx": {
     "plot": "correctness_by_back_and_forth",
     "facets": {

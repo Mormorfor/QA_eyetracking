@@ -15,6 +15,9 @@ trial. `build_trial_level_model_df` puts together, for each trial:
     reading times        RT_*, TFD_*, TimeSinceOffset_* per answer area, plus
                          comparisons
     answering            ANSWER_PRESS_NUMBER, total_answering_RT(_normalized)
+    answer layout        where each answer sat and how long it is
+                         (at_left__answer_B, log2_words_rel__correct, ...;
+                         see features/layout.py)
 
 `save_model_ready` builds it and saves it as `features/model_ready.csv`;
 `load_model_ready` reads it back.
@@ -40,6 +43,7 @@ from src.config.datasets import (
     dataset as _dataset,
 )
 from src.config.screens import screen
+from src.features.layout import build_trial_level_layout_features
 from src.features.sequences import (
     DERIVED_COLS,
     compute_trial_mean_dwell_per_word,
@@ -665,6 +669,13 @@ def build_trial_level_model_df(
 
         assert_full_coverage(out, total_rt_df, TRIAL_ID_COLS, "total answering RT")
         out = out.merge(total_rt_df, on=list(TRIAL_ID_COLS), how="left")
+
+    layout_df = build_trial_level_layout_features(df)
+    assert_full_coverage(out, layout_df, TRIAL_ID_COLS, "answer layout features")
+    # A name already on the table would be renamed `_x` / `_y` by the join.
+    clash = (set(out.columns) & set(layout_df.columns)) - set(TRIAL_ID_COLS)
+    assert not clash, f"answer layout columns already on the trial table: {sorted(clash)}"
+    out = out.merge(layout_df, on=list(TRIAL_ID_COLS), how="left")
 
     return out
 

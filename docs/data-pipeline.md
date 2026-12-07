@@ -177,6 +177,8 @@ the same function as the answer screen's, and that one table gives the paragraph
 6. the same, before the last selection press
 7. the three reading-time measures for each answer area, plus comparisons
 8. `ANSWER_PRESS_NUMBER` and `total_answering_RT` (and its per-word version)
+9. the answer layout: where each answer sat on screen and how long it is, from the area table's
+   `n_words` and `screen_position` (`features/layout.py`, `glossary.md` §4)
 
 Every block is joined on `(participant_id, TRIAL_INDEX)`. Before each join,
 `checks.assert_full_coverage` stops the run unless every trial has exactly one row in the

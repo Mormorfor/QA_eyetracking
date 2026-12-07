@@ -126,6 +126,30 @@ D as equals. See `research-context.md` §2.
 | `CORRECT_ANSWER_POSITION_COLUMN` | `correct_answer_position` | the position of the correct answer |
 | `IS_CORRECT_COLUMN` | `is_correct` | 1 if they chose the correct answer, else 0: what the model predicts. A trial with no recorded choice stops the run rather than counting as wrong |
 
+### The layout: where each answer sat, and how long it is
+
+Made by `features/layout.py`. These describe the screen, not the gaze. Two columns in the area
+table, one value per trial and area:
+
+| Column | Meaning |
+|---|---|
+| `n_words` | how many words the area showed on screen. The reading times divide by the same count |
+| `screen_position` | where the area sat: `question`, `top`, `left`, `right` or `bottom` |
+
+And 28 columns in the model table, one row per trial. A length is `log2` of the word count, so
+one unit is a doubling; a *relative* length (`log2_words_rel`) is that minus the mean over the
+four answers on the trial. A position is a 0/1 column.
+
+| Columns | Meaning |
+|---|---|
+| `at_left__answer_A` .. `at_bottom__answer_D` | where each answer sat. Top has no column: it is the one left when the other three are 0 |
+| `log2_words__answer_A` .. `__answer_D` | each answer's length |
+| `at_top__correct`, `log2_words_rel__correct` | the correct answer at the top; its relative length |
+| `at_top__selected` .. `at_bottom__selected`, `log2_words__selected`, `log2_words_rel__selected` | the same for the chosen answer |
+| `log2_words__top` .. `__bottom` | the length of the answer at each position |
+
+None of these is in a saved feature set.
+
 ---
 
 ## 5. The two experiments' conditions
@@ -421,8 +445,10 @@ are made in `src/vendor/cv_folds/create_merge_folds_csv.ipynb`.
 The logistic regression has no settings searched on the `val_*` regimes. The summary tables
 (`modeling/evaluate.py`) read each regime name as a `split` (`val` or `test`) and a `novelty`
 (`new_item`, `new_subject` or `both`).
-`eval_split` (`modeling/crossval.py`) picks which splits to evaluate — both by default — and
-`summary_by_novelty_df` gives one result per novelty: the paper's numbers. The three novelties
+`eval_split` (`modeling/crossval.py`) picks which splits to evaluate. The default is `val`:
+anything being tried out is scored on the validation half only (`conventions.md`). `both` pools
+the two halves. Either way `summary_by_novelty_df` gives one result per novelty, and its
+`splits_pooled` says which halves went into it. The three novelties
 ask different questions and differ a lot in size, so `summary_overall_df`, which averages over
 them, is only a quick check that a run worked.
 

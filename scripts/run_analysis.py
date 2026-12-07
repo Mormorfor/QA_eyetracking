@@ -38,6 +38,7 @@ matplotlib.use("Agg")
 RUNNERS: dict[str, list[tuple]] = {
     "attention_allocation": [
         ("src.analyses.attention_allocation.plots", "run_all_area_barplots"),
+        ("src.analyses.attention_allocation.plots", "run_all_area_bar_grids"),
         ("src.analyses.attention_allocation.plots", "run_all_area_metric_plots"),
         ("src.analyses.attention_allocation.stats", "run_all_area_mixed_models"),
     ],
@@ -55,6 +56,8 @@ RUNNERS: dict[str, list[tuple]] = {
         ("src.analyses.correctness_by_length.plots", "run_all_back_and_forth_pattern_plots"),
         ("src.analyses.correctness_by_length.plots", "run_all_back_and_forth_pattern_plots",
          {"use_xyxy": True}),
+        ("src.analyses.correctness_by_length.plots", "run_all_correctness_alt_run_threshold_plots"),
+        ("src.analyses.correctness_by_length.plots", "run_all_correctness_alt_run_continuous_plots"),
         ("src.analyses.correctness_by_length.plots", "run_all_matching_correctness_plots"),
     ],
     "last_visitation": [

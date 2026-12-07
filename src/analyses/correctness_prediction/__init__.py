@@ -5,6 +5,8 @@ picks the correct answer.
   draw its figures.
 * `comparison.py` -- any set of models scored side by side: Study 1 by
   cross-validation, Study 2 by one fit on all of Study 1.
+* `model_pairs.py` -- whether one model in a comparison scores higher than another,
+  for every pair, by resampling participants.
 * `plots/` -- those figures, the cross-validation figures, and the comparisons of
   runs and models.
 * `report.py` -- collect saved runs and compare them.

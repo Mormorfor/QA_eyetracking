@@ -62,6 +62,25 @@ Introduce them only when their intended scientific meaning is clear.
 Bringing the codebase in line with these principles was a large part of the restructure,
 finished 2026-10-07. The fixes are T3 in `docs/archive/restructure/todo.md`.
 
+### Try things out on validation data, never on test data
+
+When we try something out (a new feature, a model variation, a different setting, a new
+exclusion), score it on validation data only. For the stored folds that is the `val` half:
+`eval_split="val"` in `modeling/crossval.py`, `test_split="val"` in `modeling/folds.py`.
+**Test scores are looked at only when Diana asks for them, in so many words, for that
+particular thing.**
+
+Why: nothing here is tuned by a search, but every choice made after seeing a score is fitted
+a little to the data behind that score. Choices made on test scores make the test score better
+than it would be on new data, and nothing in the number shows it.
+
+- Run, print and save validation scores only. Do not also run the test half "to have it", and
+  do not show test numbers beside validation numbers.
+- If an analysis has no validation data (it scores every held-out trial, or it scores a model
+  on Study 2), say so before running it and ask what to score it on. Do not run it on the test
+  data to see.
+- If it is unclear which data counts as test in an analysis, ask.
+
 ### Register of accepted deviations
 
 Deviations from the rules above that have been **examined, decided on, and kept**. The point

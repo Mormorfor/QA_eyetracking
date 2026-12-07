@@ -2,7 +2,8 @@
 
 Each test splits trials into two groups and asks whether accuracy differs:
 
-    correctness_by_seq_len_threshold_test           at most N visits vs more
+    correctness_by_seq_len_threshold_test           at most N visits vs more; also
+                                                    used for the longest back-and-forth
     correctness_by_sequence_pattern_test            ends in a back-and-forth vs not
     correctness_by_trial_mean_dwell_threshold_test  mean dwell per word: at most N ms vs more
     correctness_by_pref_group_test                  chose the gaze-preferred answer vs not
@@ -66,7 +67,8 @@ def correctness_by_seq_len_threshold_test(
     Takes the one-row-per-trial frame from
     `compute.build_trial_df_for_seq_len_threshold` and splits it on the same
     `seq_len` column the bars are drawn from, so the test and the figure use the
-    same two groups.
+    same two groups. The longest back-and-forth uses it too, with the frame from
+    `compute.build_trial_df_for_alt_run_threshold` and `seq_len_col="alt_run"`.
 
     Returns the 2x2 table (rows: short, long; columns: correct, incorrect), the
     odds ratio (short over long), the p-value, counts and accuracy per group, and

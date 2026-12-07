@@ -39,7 +39,7 @@ def group_vise_train_test_split(
     df: pd.DataFrame,
     *,
     test_regimes: Sequence[str],
-    test_split: str = "test",
+    test_split: str = "val",
     fold: Optional[int] = None,
     sources: Sequence[str] = ("hunters", "gatherers"),
     n_folds: int = 10,
@@ -69,7 +69,9 @@ def group_vise_train_test_split(
         Any subset of {"new_item", "new_subject", "both"}. "new_item_and_subject"
         is accepted as an alias for "both".
     test_split : str
-        "test", "val", or "both".
+        "val" (the default), "test", or "both". Anything being tried out is
+        scored on "val"; "test" only when Diana asks for it
+        (`docs/conventions.md`).
     fold : int, optional
         Fold index in [0, n_folds). If None, picked uniformly at random.
     sources : Sequence[str]
@@ -223,6 +225,12 @@ def iter_leave_one_trial_out_for_participant(
 # test `new_subject`. `eval_split` chooses which halves to score. Pooling them
 # matters most for `both`, the smallest novelty (per fold and group, 78-120
 # trials in each half).
+#
+# The default is the validation half: anything being tried out is scored there,
+# and on the test half only when Diana asks for it (`docs/conventions.md`). The
+# paper's own runs pass "both". Over all ten folds the two halves hold the same
+# trials (each fold's test half is the next fold's validation half), so this keeps
+# test scores out of view; it does not keep test trials out of the choices.
 
 NOVELTY_BY_CELL: Dict[str, str] = {
     "seen_subject_unseen_item": "new_item",
@@ -243,7 +251,7 @@ def parse_regime(regime: str) -> Tuple[str, str]:
     return "train", NOVELTY_BY_CELL.get(regime, regime)
 
 
-def eval_regimes_for_split(eval_split: str = "both") -> List[str]:
+def eval_regimes_for_split(eval_split: str = "val") -> List[str]:
     """The evaluation regimes belonging to `eval_split`, in reporting order."""
     if eval_split not in EVAL_SPLITS:
         raise ValueError(f"eval_split must be one of {EVAL_SPLITS}, got {eval_split!r}")

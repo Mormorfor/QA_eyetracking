@@ -1,11 +1,14 @@
 """Figures: accuracy against simple measures of how a trial's answers were read.
 
-Seven families of figures, each saved with the numbers behind it under
+Nine families of figures, each saved with the numbers behind it under
 reports/correctness_by_length/, one subfolder per family:
 
     correctness_by_seq_len_threshold            bars: at most N visits vs more
     correctness_by_seq_len_continuous           line: accuracy at each number of visits
     correctness_by_back_and_forth               bars: ends in a back-and-forth vs not
+    correctness_by_alt_run_threshold            bars: longest back-and-forth between two
+                                                answers, at most N visits vs longer
+    correctness_by_alt_run_continuous           line: accuracy at each length of it
     correctness_by_trial_mean_dwell_threshold   bars: mean dwell per word, low vs high
     correctness_by_trial_mean_dwell_continuous  line: accuracy by mean dwell per word
     correctness_by_total_answering_rt           line: accuracy by time to answer
@@ -26,6 +29,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from src.config import columns as Con
 from src.analyses.correctness_by_length.compute import (
+    ALT_RUN_COL,
+    compute_alt_run_by_value_summary,
+    compute_alt_run_threshold_summary,
     compute_seq_len_threshold_summary,
     compute_back_and_forth_pattern_summary,
     compute_trial_mean_dwell_threshold_summary,
@@ -433,6 +439,221 @@ def run_all_back_and_forth_pattern_plots(
                 print(f"p={test_res.get('p_value')}")
 
         return {"fig": fig, "summary": summary, "test": test_res}
+
+    groups = split_participant_groups(all_participants, split=split_groups)
+
+    return {name: _run_for_group(df, name) for name, df in groups.items()}
+
+
+# ------------------------------------------
+# Longest back-and-forth between two answers
+# ------------------------------------------
+
+
+def plot_correctness_by_alt_run_threshold(
+    df: pd.DataFrame,
+    threshold: int,
+    alt_run_col: str = ALT_RUN_COL,
+    correct_col: str = Con.IS_CORRECT_COLUMN,
+    figsize: Tuple[int, int] = (6, 4),
+    save: Optional[bool] = None,
+    h_or_g: str = "hunters",
+    to_paper=None,
+    title: Optional[str] = None,
+    add_significance: bool = True,
+) -> Tuple[plt.Figure, pd.DataFrame, Optional[Dict]]:
+    """Bar chart: accuracy of trials whose longest back-and-forth between two
+    answers is at most `threshold` visits vs longer.
+
+    The back-and-forth is the stored feature `longest_alt_answer_run`, taken over
+    the whole sequence of visits, not only its end: A B A counts 3, and a visit
+    to the question breaks it. With `threshold=2` the bars compare no
+    back-and-forth with any. Bars show 95% Wilson intervals and n; with
+    `add_significance`, a bracket carries the Fisher test's stars. Saves the
+    figure, the summary and the Fisher result. Returns
+    (fig, summary, Fisher result or None).
+    """
+    summary_df, test_res = compute_alt_run_threshold_summary(
+        df=df,
+        threshold=int(threshold),
+        alt_run_col=alt_run_col,
+        correct_col=correct_col,
+        add_significance=add_significance,
+    )
+
+    order = [f"≤ {threshold}", f"> {threshold}"]
+    fig, ax = barplot_accuracy(summary_df, order=order, figsize=figsize)
+    add_wilson_errorbars_and_ns(ax, summary_df)
+
+    default_title = f"{h_or_g}: Correctness by back-and-forth (threshold={threshold})"
+    ax.set_title(title or default_title)
+    ax.set_xlabel("Longest back-and-forth between two answers (visits)")
+    ax.set_ylabel("Correctness rate")
+
+    if add_significance and test_res is not None:
+        stars = p_to_stars(test_res.get("p_value"))
+        add_significance_bracket(ax, stars, x1=0, x2=1)
+
+    fig.tight_layout()
+
+    save_output(
+        fig,
+        analysis=ANALYSIS,
+        plot="correctness_by_alt_run_threshold",
+        tables=correctness_tables(summary_df, test_res),
+        save=save,
+        to_paper=to_paper,
+        subdir="correctness_by_alt_run_threshold",
+        group=h_or_g,
+        threshold=threshold,
+    )
+
+    return fig, summary_df, test_res
+
+
+def run_all_correctness_alt_run_threshold_plots(
+    all_participants: pd.DataFrame,
+    split_groups: bool = True,
+    thresholds: Tuple[int, ...] = (2, 3, 4),
+    save: Optional[bool] = None,
+    to_paper=None,
+    print_summaries: bool = False,
+    alt_run_col: str = ALT_RUN_COL,
+    correct_col: str = Con.IS_CORRECT_COLUMN,
+    add_significance: bool = True,
+) -> Dict[str, Dict[int, Dict[str, object]]]:
+    """Draw `plot_correctness_by_alt_run_threshold` for each threshold and each
+    group: hunters, gatherers and all participants, or only all participants if
+    `split_groups=False`.
+
+    Returns results[group][threshold] = {"fig", "summary", "test"}.
+    """
+
+    def _run_for_group(
+        df: pd.DataFrame, group_name: str
+    ) -> Dict[int, Dict[str, object]]:
+        group_results: Dict[int, Dict[str, object]] = {}
+
+        for t in thresholds:
+            fig, summary, test_res = plot_correctness_by_alt_run_threshold(
+                df=df,
+                threshold=int(t),
+                alt_run_col=alt_run_col,
+                correct_col=correct_col,
+                h_or_g=group_name,
+                save=save,
+                to_paper=to_paper,
+                add_significance=add_significance,
+            )
+
+            if print_summaries:
+                print(f"\n=== {group_name.upper()} — longest back-and-forth, threshold: {t} ===")
+                print(summary)
+                if test_res is not None and test_res.get("p_value") is not None:
+                    print(f"p={test_res.get('p_value')}")
+
+            group_results[int(t)] = {"fig": fig, "summary": summary, "test": test_res}
+
+        return group_results
+
+    groups = split_participant_groups(all_participants, split=split_groups)
+
+    return {name: _run_for_group(df, name) for name, df in groups.items()}
+
+
+def plot_correctness_by_alt_run_continuous(
+    df: pd.DataFrame,
+    alt_run_col: str = ALT_RUN_COL,
+    correct_col: str = Con.IS_CORRECT_COLUMN,
+    figsize: Tuple[int, int] = (7, 4),
+    save: Optional[bool] = None,
+    h_or_g: str = "hunters",
+    to_paper=None,
+    title: Optional[str] = None,
+    min_n_per_value: int = 5,
+    show_ci: bool = True,
+) -> Tuple[plt.Figure, pd.DataFrame]:
+    """Line plot: accuracy at each length of the longest back-and-forth between two
+    answers, with a 95% Wilson band.
+
+    Lengths with fewer than `min_n_per_value` trials are not drawn, but they stay
+    in the returned and saved table, with `plotted` False, so no trial is dropped
+    from the numbers. Saves the figure and the table (alt_run, n, k_correct,
+    accuracy, ci_low, ci_high, plotted). Returns (fig, table).
+    """
+    summary = compute_alt_run_by_value_summary(df, alt_run_col, correct_col)
+    summary["plotted"] = summary["n"] >= int(min_n_per_value)
+    shown = summary[summary["plotted"]]
+
+    fig, ax = plt.subplots(figsize=figsize)
+    ax.plot(shown["alt_run"], shown["accuracy"], marker="o")
+
+    if show_ci and len(shown) > 0:
+        ax.fill_between(
+            shown["alt_run"].to_numpy(dtype=float),
+            shown["ci_low"].to_numpy(dtype=float),
+            shown["ci_high"].to_numpy(dtype=float),
+            alpha=0.2,
+        )
+
+    ax.set_xticks(shown["alt_run"].to_numpy())
+    ax.set_title(title or f"{h_or_g}: Correctness by longest back-and-forth")
+    ax.set_xlabel("Longest back-and-forth between two answers (visits)")
+    ax.set_ylabel("Correctness rate")
+    ax.set_ylim(0, 1)
+    ax.grid(True, alpha=0.3)
+    fig.tight_layout()
+
+    save_output(
+        fig,
+        analysis=ANALYSIS,
+        plot="correctness_by_alt_run_continuous",
+        tables={"summary": summary},
+        save=save,
+        to_paper=to_paper,
+        subdir="correctness_by_alt_run_continuous",
+        group=h_or_g,
+        minn=min_n_per_value,
+    )
+
+    return fig, summary
+
+
+def run_all_correctness_alt_run_continuous_plots(
+    all_participants: pd.DataFrame,
+    split_groups: bool = True,
+    save: Optional[bool] = None,
+    to_paper=None,
+    print_summaries: bool = False,
+    alt_run_col: str = ALT_RUN_COL,
+    correct_col: str = Con.IS_CORRECT_COLUMN,
+    min_n_per_value: int = 5,
+    show_ci: bool = True,
+) -> Dict[str, Dict[str, object]]:
+    """Draw `plot_correctness_by_alt_run_continuous` for each group: hunters,
+    gatherers and all participants, or only all participants if
+    `split_groups=False`.
+
+    Returns results[group] = {"fig", "summary"}.
+    """
+
+    def _run_for_group(df: pd.DataFrame, group_name: str) -> Dict[str, object]:
+        fig, summary = plot_correctness_by_alt_run_continuous(
+            df=df,
+            alt_run_col=alt_run_col,
+            correct_col=correct_col,
+            h_or_g=group_name,
+            save=save,
+            to_paper=to_paper,
+            min_n_per_value=min_n_per_value,
+            show_ci=show_ci,
+        )
+
+        if print_summaries:
+            print(f"\n=== {group_name.upper()} — longest back-and-forth, by length ===")
+            print(summary)
+
+        return {"fig": fig, "summary": summary}
 
     groups = split_participant_groups(all_participants, split=split_groups)
 

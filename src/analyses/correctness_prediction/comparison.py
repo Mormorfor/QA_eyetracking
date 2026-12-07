@@ -7,6 +7,7 @@ columns -- and scores every one twice:
   of participants reading one set of paragraphs, then scores three kinds of held-out
   trials: a new paragraph (`new_item`), a new participant (`new_subject`), or both.
   `average` is the plain mean of the three. Each has an interval across the ten folds.
+  By default only the validation half of the held-out trials is scored (`eval_split`).
 * **Study 2 (KnowQA)**, by one fit on every L1 trial, scored on every KnowQA trial: each
   knowledge regime on its own, and all of them together (`all`). One fit and one test
   set, so there is no interval.
@@ -26,7 +27,8 @@ from the ready-made trial table, where the opening-scan features are worked out 
 of a person's trials, held-out ones included (`pitfalls.md` §3). The saved feature sets do
 not use them.
 
-`plots/model_comparison.py` draws the result.
+`plots/model_comparison.py` draws the result. `model_pairs.py` tests whether one model
+scores higher than another, from the trial predictions the comparison also returns.
 """
 
 from __future__ import annotations
@@ -42,7 +44,7 @@ from src.features.build import load_model_ready
 import src.modeling.feature_sets as FS
 from src.modeling.crossval import run_cross_validation_on_combined_folds
 from src.modeling.evaluate import AVERAGE_NOVELTY, summarize_cv_results_by_novelty
-from src.modeling.folds import NOVELTY_BY_CELL
+from src.modeling.folds import NOVELTY_BY_CELL, parse_regime
 from src.modeling.models.logreg_model import TrialLevelLogRegModel
 from src.modeling.provenance import MODEL_FAMILY_COL
 from src.analyses.correctness_prediction.knowledge_regimes import descriptives as D
@@ -51,6 +53,7 @@ from src.analyses.correctness_prediction.knowledge_regimes import descriptives a
 # rather than "every file in the folder", because other code can save sets there too.
 PAPER_MODELS: List[str] = [
     "select_1_plus_last_confirm",
+    "extended_selection",
     "last_confirm_compact",
     "select_1",
     "correct_mean_wrong_RT",
@@ -76,7 +79,14 @@ PERSON_LEVEL_COLS = frozenset(
 
 SCORE_COLS = [
     "dataset", "test", "model", "n_features", "balanced_accuracy",
-    "ci_low", "ci_high", "n_folds", "n_scored", "note", MODEL_FAMILY_COL,
+    "ci_low", "ci_high", "n_folds", "n_scored", "splits_pooled", "note", MODEL_FAMILY_COL,
+]
+
+# One row per scored trial, per model and test. `fold` and `split` are Study 1's; they
+# are empty for Study 2, which has one test set.
+PREDICTION_COLS = [
+    "dataset", "test", "model", "fold", "split", Con.PARTICIPANT_ID, Con.TRIAL_ID,
+    Con.IS_CORRECT_COLUMN, D.PRED_COL, MODEL_FAMILY_COL,
 ]
 
 
@@ -128,6 +138,7 @@ def run_model_comparison(
     n_folds: int = 10,
     ci: float = 0.95,
     model_builder: Callable[[], Any] = TrialLevelLogRegModel,
+    eval_split: str = "val",
     verbose: bool = True,
 ) -> Dict[str, pd.DataFrame]:
     """Score every model in `models` on Study 1 and on Study 2.
@@ -139,18 +150,28 @@ def run_model_comparison(
     Study 2's with the regime attached (`descriptives.load_showcase_frame`). Both are
     loaded if not given.
 
-    Returns two tables:
+    Returns three tables:
 
     * `scores` -- one row per dataset, test and model: the balanced accuracy, its
       interval (Study 1 only), and `n_scored`, how many trials were scored. For Study 1
       that is summed over the folds, so a trial held out in several folds counts each
-      time. `note` says why a model has no score, and `model_family` which model class
-      made the scores.
+      time. `splits_pooled` says which halves of Study 1's held-out trials were scored
+      ("val", "test" or "test+val"). `note` says why a model has no score, and
+      `model_family` which model class made the scores.
     * `folds` -- Study 1's cross-validation rows, one per model, fold and held-out half:
       the scores the Study 1 rows are built from.
+    * `predictions` -- every scored trial's outcome (`is_correct`) and the model's
+      predicted label (`pred_is_correct`), one row per dataset, test, model and trial,
+      with the fold and half for Study 1. The tests that compare two models
+      (`model_pairs.py`) are built from it. Study 2's pooled test (`all`) has no rows
+      of its own: it is every regime's rows together.
 
     `model_builder` makes each unfitted model, for both studies; the default is the
     logistic regression.
+
+    `eval_split` is which half of Study 1's held-out trials is scored: "val" (the
+    default), "test" or "both" (`modeling/crossval.py`). Study 2 is scored in full
+    whatever it is.
 
     With the logistic regression, Study 1 takes about seven seconds per model, Study 2
     about one. The mixed model takes about two minutes per model.
@@ -185,6 +206,7 @@ def run_model_comparison(
         feature_cols_by_model={name: list(models[name]) for name in names},
         target_col=Con.IS_CORRECT_COLUMN,
         n_folds=n_folds,
+        eval_split=eval_split,
         trial_df=trial_df,
     )
     l1 = summarize_cv_results_by_novelty(cv_out, ci=ci)
@@ -198,14 +220,31 @@ def run_model_comparison(
         "ci_high": l1["ci_high"],
         "n_folds": l1["n_folds"],
         "n_scored": l1["total_n_eval"],
+        "splits_pooled": "+".join(sorted(cv_out.summary_df["split"].unique())),
         "note": "",
     })
+
+    l1_predictions = []
+    for name, by_fold in cv_out.per_fold_results.items():
+        for fold, by_regime in by_fold.items():
+            for regime, res in by_regime.items():
+                split, novelty = parse_regime(regime)
+                l1_predictions.append(pd.DataFrame({
+                    "dataset": "l1", "test": novelty, "model": name,
+                    "fold": fold, "split": split,
+                    Con.PARTICIPANT_ID: res.eval_df[Con.PARTICIPANT_ID].to_numpy(),
+                    Con.TRIAL_ID: res.eval_df[Con.TRIAL_ID].to_numpy(),
+                    Con.IS_CORRECT_COLUMN: res.y_true,
+                    D.PRED_COL: res.y_pred,
+                    MODEL_FAMILY_COL: res.model_family,
+                }))
 
     # --- Study 2 ------------------------------------------------------------------
     if knowqa_df is None:
         knowqa_df = D.load_showcase_frame(verbose=verbose)
 
     knowqa_rows: List[Dict[str, Any]] = []
+    knowqa_predictions: List[pd.DataFrame] = []
     for name in names:
         cols = list(models[name])
         reason = _why_not_on_knowqa(name, cols, knowqa_df)
@@ -220,6 +259,10 @@ def run_model_comparison(
         model = D.fit_l1_model(trial_df, feature_cols=cols, model_builder=model_builder, verbose=False)
         scored = D.attach_predictions(knowqa_df, model, feature_cols=cols, verbose=verbose)
         metrics = D.prediction_metrics_by_regime(scored).set_index(D.REGIME_COL)
+        knowqa_predictions.append(
+            scored.assign(dataset="knowqa", test=scored[D.REGIME_COL], model=name)
+            .reindex(columns=PREDICTION_COLS)
+        )
 
         # A regime with another label would be scored but never shown.
         if set(metrics.index) != set(TESTS["knowqa"]):
@@ -238,4 +281,9 @@ def run_model_comparison(
     # Which model made these scores, so a saved table and figure say so
     # (`modeling/provenance.py`). One builder makes every model here.
     scores[MODEL_FAMILY_COL] = model_builder().family
-    return {"scores": scores[SCORE_COLS], "folds": cv_out.summary_df}
+    predictions = pd.concat(l1_predictions + knowqa_predictions, ignore_index=True)
+    return {
+        "scores": scores[SCORE_COLS],
+        "folds": cv_out.summary_df,
+        "predictions": predictions[PREDICTION_COLS],
+    }

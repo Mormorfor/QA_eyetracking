@@ -36,9 +36,10 @@ def show_cv_results(
     validation half only; and one overall line.
 
     The overall line is a plain average over every fold and regime -- new item, new
-    participant and both together -- so it only checks that the run worked. Needs a
-    run that scored both halves (`eval_split="both"`, the default): the test-only and
-    validation-only tables stop with an error otherwise.
+    participant and both together -- so it only checks that the run worked. The
+    test-only and validation-only tables are shown only for a run that scored both
+    halves (`eval_split="both"`); otherwise they are None, and the by-regime table is
+    the one half that was scored.
 
     Returns the five tables in a dict.
     """
@@ -69,27 +70,32 @@ def show_cv_results(
     )
     display(by_regime)
 
-    print(f"\n3) Test-only regimes ({metric_col})")
-    test_only = summarize_cv_results_by_regime(
-        cv_out=cv_out,
-        model_name=model_name,
-        metric_col=metric_col,
-        test_only=True,
-        val_only=False,
-        ci=0.95,
-    )
-    display(test_only)
+    test_only = val_only = None
+    halves = sorted(summary_df["split"].unique())
+    if halves == ["test", "val"]:
+        print(f"\n3) Test-only regimes ({metric_col})")
+        test_only = summarize_cv_results_by_regime(
+            cv_out=cv_out,
+            model_name=model_name,
+            metric_col=metric_col,
+            test_only=True,
+            val_only=False,
+            ci=0.95,
+        )
+        display(test_only)
 
-    print(f"\n4) Validation-only regimes ({metric_col})")
-    val_only = summarize_cv_results_by_regime(
-        cv_out=cv_out,
-        model_name=model_name,
-        metric_col=metric_col,
-        test_only=False,
-        val_only=True,
-        ci=0.95,
-    )
-    display(val_only)
+        print(f"\n4) Validation-only regimes ({metric_col})")
+        val_only = summarize_cv_results_by_regime(
+            cv_out=cv_out,
+            model_name=model_name,
+            metric_col=metric_col,
+            test_only=False,
+            val_only=True,
+            ci=0.95,
+        )
+        display(val_only)
+    else:
+        print(f"\n3-4) Only the {halves[0]} half was scored, so table 2 is that half alone.")
 
     print(f"\n5) Overall mean across all fold-regime evaluations ({metric_col})")
     overall = pd.DataFrame([{

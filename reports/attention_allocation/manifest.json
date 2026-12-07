@@ -1919,6 +1919,678 @@
     "source": null,
     "saved_at": "2026-12-07T12:01:32"
   },
+  "area_bars_grid__group-all_P__metric-dwell_prop__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "area_dwell_proportion",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-dwell_prop__questions-included.png",
+    "subdir": "dwell_prop",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:21"
+  },
+  "area_bars_grid__group-all_P__metric-first_enc_pupil__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "first_encounter_avg_pupil_size",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-first_enc_pupil__questions-included.png",
+    "subdir": "first_enc_pupil",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:29"
+  },
+  "area_bars_grid__group-all_P__metric-first_enc_pupil_z__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "first_encounter_avg_pupil_size_z",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-first_enc_pupil_z__questions-included.png",
+    "subdir": "first_enc_pupil_z",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:24"
+  },
+  "area_bars_grid__group-all_P__metric-mean_avg_pupil__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "mean_avg_fix_pupil_size",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-mean_avg_pupil__questions-included.png",
+    "subdir": "mean_avg_pupil",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:26"
+  },
+  "area_bars_grid__group-all_P__metric-mean_avg_pupil_z__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "mean_avg_fix_pupil_size_z",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-mean_avg_pupil_z__questions-included.png",
+    "subdir": "mean_avg_pupil_z",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:22"
+  },
+  "area_bars_grid__group-all_P__metric-mean_dwell__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "mean_dwell_time",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-mean_dwell__questions-included.png",
+    "subdir": "mean_dwell",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:18"
+  },
+  "area_bars_grid__group-all_P__metric-mean_first_fix_dur__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "mean_first_fixation_duration",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-mean_first_fix_dur__questions-included.png",
+    "subdir": "mean_first_fix_dur",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:20"
+  },
+  "area_bars_grid__group-all_P__metric-mean_fix_count__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "mean_fixations_count",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-mean_fix_count__questions-included.png",
+    "subdir": "mean_fix_count",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:19"
+  },
+  "area_bars_grid__group-all_P__metric-mean_max_pupil__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "mean_max_fix_pupil_size",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-mean_max_pupil__questions-included.png",
+    "subdir": "mean_max_pupil",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:27"
+  },
+  "area_bars_grid__group-all_P__metric-mean_max_pupil_z__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "mean_max_fix_pupil_size_z",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-mean_max_pupil_z__questions-included.png",
+    "subdir": "mean_max_pupil_z",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:23"
+  },
+  "area_bars_grid__group-all_P__metric-mean_min_pupil__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "mean_min_fix_pupil_size",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-mean_min_pupil__questions-included.png",
+    "subdir": "mean_min_pupil",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:28"
+  },
+  "area_bars_grid__group-all_P__metric-mean_min_pupil_z__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "mean_min_fix_pupil_size_z",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-mean_min_pupil_z__questions-included.png",
+    "subdir": "mean_min_pupil_z",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:24"
+  },
+  "area_bars_grid__group-all_P__metric-n_lbl_visits__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "num_label_visits",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-n_lbl_visits__questions-included.png",
+    "subdir": "n_lbl_visits",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:25"
+  },
+  "area_bars_grid__group-all_P__metric-skip_rate__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "all_participants",
+      "metric": "skip_rate",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-all_P__metric-skip_rate__questions-included.png",
+    "subdir": "skip_rate",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:20"
+  },
+  "area_bars_grid__group-gatherers__metric-dwell_prop__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "area_dwell_proportion",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-dwell_prop__questions-included.png",
+    "subdir": "dwell_prop",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:11"
+  },
+  "area_bars_grid__group-gatherers__metric-first_enc_pupil__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "first_encounter_avg_pupil_size",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-first_enc_pupil__questions-included.png",
+    "subdir": "first_enc_pupil",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:17"
+  },
+  "area_bars_grid__group-gatherers__metric-first_enc_pupil_z__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "first_encounter_avg_pupil_size_z",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-first_enc_pupil_z__questions-included.png",
+    "subdir": "first_enc_pupil_z",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:14"
+  },
+  "area_bars_grid__group-gatherers__metric-mean_avg_pupil__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "mean_avg_fix_pupil_size",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-mean_avg_pupil__questions-included.png",
+    "subdir": "mean_avg_pupil",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:15"
+  },
+  "area_bars_grid__group-gatherers__metric-mean_avg_pupil_z__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "mean_avg_fix_pupil_size_z",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-mean_avg_pupil_z__questions-included.png",
+    "subdir": "mean_avg_pupil_z",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:11"
+  },
+  "area_bars_grid__group-gatherers__metric-mean_dwell__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "mean_dwell_time",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-mean_dwell__questions-included.png",
+    "subdir": "mean_dwell",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:08"
+  },
+  "area_bars_grid__group-gatherers__metric-mean_first_fix_dur__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "mean_first_fixation_duration",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-mean_first_fix_dur__questions-included.png",
+    "subdir": "mean_first_fix_dur",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:09"
+  },
+  "area_bars_grid__group-gatherers__metric-mean_fix_count__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "mean_fixations_count",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-mean_fix_count__questions-included.png",
+    "subdir": "mean_fix_count",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:09"
+  },
+  "area_bars_grid__group-gatherers__metric-mean_max_pupil__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "mean_max_fix_pupil_size",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-mean_max_pupil__questions-included.png",
+    "subdir": "mean_max_pupil",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:16"
+  },
+  "area_bars_grid__group-gatherers__metric-mean_max_pupil_z__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "mean_max_fix_pupil_size_z",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-mean_max_pupil_z__questions-included.png",
+    "subdir": "mean_max_pupil_z",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:12"
+  },
+  "area_bars_grid__group-gatherers__metric-mean_min_pupil__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "mean_min_fix_pupil_size",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-mean_min_pupil__questions-included.png",
+    "subdir": "mean_min_pupil",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:17"
+  },
+  "area_bars_grid__group-gatherers__metric-mean_min_pupil_z__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "mean_min_fix_pupil_size_z",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-mean_min_pupil_z__questions-included.png",
+    "subdir": "mean_min_pupil_z",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:13"
+  },
+  "area_bars_grid__group-gatherers__metric-n_lbl_visits__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "num_label_visits",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-n_lbl_visits__questions-included.png",
+    "subdir": "n_lbl_visits",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:14"
+  },
+  "area_bars_grid__group-gatherers__metric-skip_rate__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "gatherers",
+      "metric": "skip_rate",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-gatherers__metric-skip_rate__questions-included.png",
+    "subdir": "skip_rate",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:10"
+  },
+  "area_bars_grid__group-hunters__metric-dwell_prop__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "area_dwell_proportion",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-dwell_prop__questions-included.png",
+    "subdir": "dwell_prop",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:31:59"
+  },
+  "area_bars_grid__group-hunters__metric-first_enc_pupil__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "first_encounter_avg_pupil_size",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-first_enc_pupil__questions-included.png",
+    "subdir": "first_enc_pupil",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:07"
+  },
+  "area_bars_grid__group-hunters__metric-first_enc_pupil_z__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "first_encounter_avg_pupil_size_z",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-first_enc_pupil_z__questions-included.png",
+    "subdir": "first_enc_pupil_z",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:03"
+  },
+  "area_bars_grid__group-hunters__metric-mean_avg_pupil__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "mean_avg_fix_pupil_size",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-mean_avg_pupil__questions-included.png",
+    "subdir": "mean_avg_pupil",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:04"
+  },
+  "area_bars_grid__group-hunters__metric-mean_avg_pupil_z__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "mean_avg_fix_pupil_size_z",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-mean_avg_pupil_z__questions-included.png",
+    "subdir": "mean_avg_pupil_z",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:00"
+  },
+  "area_bars_grid__group-hunters__metric-mean_dwell__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "mean_dwell_time",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-mean_dwell__questions-included.png",
+    "subdir": "mean_dwell",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:31:55"
+  },
+  "area_bars_grid__group-hunters__metric-mean_first_fix_dur__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "mean_first_fixation_duration",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-mean_first_fix_dur__questions-included.png",
+    "subdir": "mean_first_fix_dur",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:31:57"
+  },
+  "area_bars_grid__group-hunters__metric-mean_fix_count__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "mean_fixations_count",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-mean_fix_count__questions-included.png",
+    "subdir": "mean_fix_count",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:31:56"
+  },
+  "area_bars_grid__group-hunters__metric-mean_max_pupil__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "mean_max_fix_pupil_size",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-mean_max_pupil__questions-included.png",
+    "subdir": "mean_max_pupil",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:05"
+  },
+  "area_bars_grid__group-hunters__metric-mean_max_pupil_z__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "mean_max_fix_pupil_size_z",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-mean_max_pupil_z__questions-included.png",
+    "subdir": "mean_max_pupil_z",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:01"
+  },
+  "area_bars_grid__group-hunters__metric-mean_min_pupil__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "mean_min_fix_pupil_size",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-mean_min_pupil__questions-included.png",
+    "subdir": "mean_min_pupil",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:06"
+  },
+  "area_bars_grid__group-hunters__metric-mean_min_pupil_z__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "mean_min_fix_pupil_size_z",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-mean_min_pupil_z__questions-included.png",
+    "subdir": "mean_min_pupil_z",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:02"
+  },
+  "area_bars_grid__group-hunters__metric-n_lbl_visits__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "num_label_visits",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-n_lbl_visits__questions-included.png",
+    "subdir": "n_lbl_visits",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:32:04"
+  },
+  "area_bars_grid__group-hunters__metric-skip_rate__questions-included": {
+    "plot": "area_bars_grid",
+    "facets": {
+      "group": "hunters",
+      "metric": "skip_rate",
+      "questions": "included"
+    },
+    "produced_by": "src.analyses.attention_allocation.plots.plot_area_bars_grid",
+    "figure": "area_bars_grid__group-hunters__metric-skip_rate__questions-included.png",
+    "subdir": "skip_rate",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T20:31:58"
+  },
   "area_lbl_by_loc__group-all_P__metric-dwell_prop__selected-A__questions-included": {
     "plot": "area_label_by_loc_heatmap",
     "facets": {

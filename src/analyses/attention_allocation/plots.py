@@ -8,6 +8,9 @@ so `answer_A` is always the correct one.
 
     area_bars                   the mean on each answer, with 95% intervals
                                 (`run_all_area_barplots`)
+    area_bars_grid              the same, the question included, as one 2x2 grid
+                                per measurement: a panel per chosen answer
+                                (`run_all_area_bar_grids`)
     area_label_by_loc_heatmap   the mean by answer and screen position
                                 (`run_all_area_metric_plots`)
     area_pairwise_significance  which pairs of answers differ, from the mixed
@@ -184,6 +187,208 @@ def run_all_area_barplots(
     # Up to 120 figures: 3 groups x 10 measurements x 4 chosen answers.
     with collect_tables("attention_allocation", plots=["area_bars"]):
         results = {name: _run_for_group(df, name) for name, df in groups.items()}
+
+    return results
+
+
+# ---------------------------------------------------------------------------
+# Bar grids: the mean on each area, one panel per chosen answer
+# ---------------------------------------------------------------------------
+
+_GRID_AREA_ORDER = ["question", "answer_A", "answer_B", "answer_C", "answer_D"]
+_GRID_AREA_DISPLAY = {
+    "question": "Question",
+    "answer_A": "Answer A",
+    "answer_B": "Answer B",
+    "answer_C": "Answer C",
+    "answer_D": "Answer D",
+}
+_CHOSEN_ANSWERS = ["A", "B", "C", "D"]
+
+# Every per-area measurement once: the model's list (pupil size z-scored) and
+# the plots' list (pupil size in mm) share the other six.
+ALL_AREA_METRICS = list(
+    dict.fromkeys(Con.AREA_METRIC_COLUMNS_MODELING + Con.AREA_METRIC_COLUMNS_VIZES)
+)
+
+
+def summarize_area_by_chosen(
+    df: pd.DataFrame,
+    stat_col: str,
+    include_question: bool = True,
+    trial_cols=(Con.TRIAL_ID, Con.PARTICIPANT_ID, Con.TEXT_ID_COLUMN),
+    area_col: str = Con.AREA_LABEL_COLUMN,
+    selected_col: str = Con.SELECTED_ANSWER_LABEL_COLUMN,
+) -> pd.DataFrame:
+    """One measurement's mean on each area, for the trials where each answer was
+    chosen, with a 95% interval.
+
+    `df` is reduced to one row per trial and area first. Returns one row per
+    chosen answer and area, with:
+
+        selected        the answer chosen (A-D)
+        area            the area measured
+        n_trials        trials where that answer was chosen
+        n               of those, trials where the area has a value
+        n_no_value      the rest: for first-fixation duration and pupil size, an
+                        area nobody looked at has no value and is left out
+                        (pitfalls.md §2), so n differs between areas
+        mean, sd
+        ci_low, ci_high mean ± 1.96 × sd / √n. Like any interval over trials, it
+                        treats every trial as independent, although trials from
+                        the same participant are alike
+
+    A chosen answer or area with no trials keeps its row, with n = 0 and no mean.
+    """
+    area_order = (
+        _GRID_AREA_ORDER if include_question
+        else [a for a in _GRID_AREA_ORDER if a != "question"]
+    )
+    per_area = df[list(trial_cols) + [area_col, selected_col, stat_col]].drop_duplicates(
+        subset=list(trial_cols) + [area_col]
+    )
+    per_area = per_area[per_area[area_col].isin(area_order)]
+
+    rows = []
+    for ans in _CHOSEN_ANSWERS:
+        chosen = per_area[per_area[selected_col] == ans]
+        n_trials = int(chosen[list(trial_cols)].drop_duplicates().shape[0])
+        for area in area_order:
+            values = chosen.loc[chosen[area_col] == area, stat_col]
+            n = int(values.notna().sum())
+            mean = values.mean() if n else np.nan
+            sd = values.std() if n > 1 else np.nan
+            half = 1.96 * sd / np.sqrt(n) if n > 1 else np.nan
+            rows.append(
+                dict(
+                    selected=ans,
+                    area=area,
+                    n_trials=n_trials,
+                    n=n,
+                    n_no_value=n_trials - n,
+                    mean=mean,
+                    sd=sd,
+                    ci_low=mean - half,
+                    ci_high=mean + half,
+                )
+            )
+    return pd.DataFrame(rows)
+
+
+def plot_area_bars_grid(
+    df: pd.DataFrame,
+    stat_col: str = Con.MEAN_DWELL_TIME,
+    include_question: bool = True,
+    figsize=(12, 9),
+    save: Optional[bool] = None,
+    to_paper=None,
+    h_or_g: str = "all_participants",
+    title: Optional[str] = None,
+):
+    """2x2 grid of bar charts for one measurement: one panel per chosen answer
+    (A-D), one bar per area with its mean and 95% interval.
+
+    The panels share one y-axis, so they can be compared directly. If people
+    look more at what they choose, the chosen answer's bar stands out in its
+    panel. `include_question=False` leaves the question's bar out. `h_or_g` only
+    goes into the file name.
+
+    The bars and intervals are drawn from the table that is saved with the
+    figure (`summarize_area_by_chosen`), so the two always agree. Saves under
+    reports/attention_allocation/, in a subfolder per measurement. Returns
+    (fig, summary).
+    """
+    summary = summarize_area_by_chosen(df, stat_col, include_question=include_question)
+    area_order = list(dict.fromkeys(summary["area"]))
+    x = np.arange(len(area_order))
+
+    fig, axes = plt.subplots(2, 2, figsize=figsize, sharey=True)
+    for ans, ax in zip(_CHOSEN_ANSWERS, axes.ravel()):
+        panel = summary[summary["selected"] == ans].set_index("area").loc[area_order]
+        means = panel["mean"].to_numpy(dtype=float)
+        ax.bar(x, means, color=sns.color_palette()[0])
+        ax.errorbar(
+            x,
+            means,
+            yerr=[means - panel["ci_low"].to_numpy(dtype=float),
+                  panel["ci_high"].to_numpy(dtype=float) - means],
+            fmt="none",
+            ecolor="black",
+            capsize=4,
+            lw=1,
+        )
+        ax.axhline(0, color="black", lw=0.8)
+        ax.set_xticks(x, labels=[_GRID_AREA_DISPLAY[a] for a in area_order], fontsize=11)
+        ax.set_title(f"Chose {ans}  (n = {int(panel['n_trials'].iloc[0]):,})", fontsize=14)
+        ax.set_xlabel("Area", fontsize=12)
+        ax.set_ylabel(stat_col if ans in ("A", "C") else "", fontsize=12)
+        sns.despine(ax=ax)
+
+    fig.suptitle(
+        title or f"{stat_col}: mean on each area, by the answer chosen",
+        y=1.02,
+        fontsize=18,
+    )
+    fig.tight_layout()
+
+    save_output(
+        fig,
+        analysis="attention_allocation",
+        plot="area_bars_grid",
+        tables={"summary": summary},
+        save=save,
+        to_paper=to_paper,
+        subdir=stat_col,
+        group=h_or_g,
+        metric=stat_col,
+        questions="included" if include_question else "removed",
+    )
+
+    return fig, summary
+
+
+def run_all_area_bar_grids(
+    all_participants: pd.DataFrame,
+    metrics=None,
+    include_question: bool = True,
+    save: Optional[bool] = None,
+    to_paper=None,
+    print_summaries: bool = False,
+    split_groups: bool = True,
+):
+    """Draw `plot_area_bars_grid` for every measurement and group.
+
+    Groups are hunters, gatherers and all participants (only all participants if
+    `split_groups=False`). `metrics` defaults to all 14 per-area measurements:
+    the model's ten, with pupil size z-scored, and pupil size in mm for the four
+    pupil measurements. The summaries are pooled into one long table instead of
+    one per figure. Each figure is closed once saved, as there are up to 42.
+
+    Returns results[group][metric] = summary.
+    """
+    if metrics is None:
+        metrics = ALL_AREA_METRICS
+
+    groups = split_participant_groups(all_participants, split=split_groups)
+
+    results = {}
+    with collect_tables("attention_allocation", plots=["area_bars_grid"]):
+        for group_name, df in groups.items():
+            results[group_name] = {}
+            for metric in metrics:
+                fig, summary = plot_area_bars_grid(
+                    df,
+                    stat_col=metric,
+                    include_question=include_question,
+                    save=save,
+                    to_paper=to_paper,
+                    h_or_g=group_name,
+                )
+                plt.close(fig)
+                if print_summaries:
+                    print(f"\n=== {group_name.upper()} — metric: {metric} ===")
+                    print(summary)
+                results[group_name][metric] = summary
 
     return results
 

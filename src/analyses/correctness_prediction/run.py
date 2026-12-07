@@ -113,7 +113,7 @@ def build_train_test_trial_dfs(
     df: pd.DataFrame,
     test_regimes: Sequence[str],
     *,
-    test_split: str = "test",
+    test_split: str = "val",
     fold: Optional[int] = None,
     sources: Sequence[str] = ("hunters", "gatherers"),
 
@@ -127,7 +127,7 @@ def build_train_test_trial_dfs(
     `df` is the word-level frame (`features/build.py::load_model_input`). The split is
     `modeling/folds.py::group_vise_train_test_split`, reading the fold files of the
     groups in `sources`: training is the fold's `train_train` trials, test is the
-    trials of `test_regimes` in `test_split` ("test", "val" or "both"). The fold is
+    trials of `test_regimes` in `test_split` ("val", the default, "test" or "both"). The fold is
     `fold`, or else one drawn with `random_state` -- fold 0 with the default 42.
 
     If the saved model-ready table exists, both tables are cut from it by
@@ -388,7 +388,7 @@ def run_full_features_correctness_bundle(
     df: pd.DataFrame,
     test_regimes: Sequence[str],
     *,
-    test_split: str = "test",
+    test_split: str = "val",
     fold: Optional[int] = None,
     sources: Sequence[str] = ("hunters", "gatherers"),
     feature_cols: Optional[Sequence[str]] = None,

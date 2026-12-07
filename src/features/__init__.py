@@ -12,6 +12,7 @@ look like -- that is `ingest/` -- and it never imports from `ingest/`.
     pupil.py          pupil size in mm, z-scored within its trial
     last_visited.py   which area was looked at last
     preference.py     did the person choose the answer their eyes favoured
+    layout.py         where each answer sat on screen, and how many words it has
     scope.py          splitting Study 1 into hunters and gatherers
     build.py          puts it all together into the final model table
     paragraph/        the same measurements for the paragraph screen

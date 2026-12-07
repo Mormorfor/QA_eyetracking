@@ -1,5 +1,5 @@
 """Per trial: where each answer sat on screen, how long it is, and whether the scan reached it
-first. Built as model features and joined onto the tables the correctness model is scored on.
+first. Joined onto the tables the correctness model is scored on.
 
 Three groups, each for its own question:
 
@@ -12,36 +12,35 @@ Three groups, each for its own question:
 * **Every answer**: where each kind of answer (A-D) sat and how long it is. Without the answer
   key: the length of the answer at each position, and where the chosen one sat.
 
-A position is a yes/no column (1 or 0) for left, right and bottom, so top is the reference;
-`at_top` is kept as its own column for the first two groups. A length is log2 of the word
-count, so one unit is a doubling. A *relative* length is the answer's log2 length minus the
-mean of the four answers' on that trial.
+**Position and length are built with every other feature**, by `features/layout.py`, and
+are in each dataset's `model_ready.csv`; that module says how they are defined. They are
+read from there. The tables with the answer key hidden leave them out, so they are copied
+across from the matching table with the key.
 
-**"Reached first" needs gaze before the decision**, the final selection press, as in
-`position_bias`. On a few Study 1 trials there is none (`position_bias.data` gives the
-reasons); there it has no value, and the build prints how many. The model fills it with 0 and
-warns, as it does every missing value (`conventions.md`, accepted deviations).
+**"Reached first" is built here.** It needs gaze before the decision, the final selection
+press, as in `position_bias`. On a few Study 1 trials there is none (`position_bias.data`
+gives the reasons); there it has no value, and the build prints how many. The model fills it
+with 0 and warns, as it does every missing value (`conventions.md`, accepted deviations).
 """
 
 from __future__ import annotations
 
 from typing import Dict
 
-import numpy as np
 import pandas as pd
 
 from src.checks import assert_full_coverage
 from src.config import columns as Con
 from src.explorations.answer_hidden.run import load_tables as load_answer_hidden_tables
 from src.explorations.drift_diffusion.data import KEYS, LABELS, load_fixations, load_trials
-from src.explorations.position_bias.data import POSITIONS, answers_table
+from src.explorations.position_bias.data import answers_table
+from src.features import layout as LY
 
 SEP = Con.DERIVED_SEP
 CORRECT_LABEL = LABELS[0]  # A is always the correct answer
-OTHER_POSITIONS = POSITIONS[1:]  # top is the reference
 
-SELECTED = "selected"
-CORRECT = "correct"
+SELECTED = LY.SELECTED_SUFFIX
+CORRECT = Con.CORRECT_SUFFIX
 
 # Guessing signs: the chosen answer.
 GUESS_SIGNS = [f"at_top{SEP}{SELECTED}", f"reached_first{SEP}{SELECTED}", f"log2_words_rel{SEP}{SELECTED}"]
@@ -52,53 +51,42 @@ CORRECT_FIRST = f"reached_first{SEP}{CORRECT}"
 CORRECT_LENGTH = f"log2_words_rel{SEP}{CORRECT}"
 
 # Every answer, by kind (needs the answer key).
-ALL_POSITIONS = [f"at_{p}{SEP}{Con.ANSWER_PREFIX}{k}" for k in LABELS for p in OTHER_POSITIONS]
+ALL_POSITIONS = [f"at_{p}{SEP}{Con.ANSWER_PREFIX}{k}" for k in LABELS for p in LY.OTHER_POSITIONS]
 ALL_LENGTHS = [f"log2_words{SEP}{Con.ANSWER_PREFIX}{k}" for k in LABELS]
 
 # Every answer, without the answer key: where the chosen one sat, the length of the answer at
 # each position, and the chosen one's length.
 SELECTED_LAYOUT = (
-    [f"at_{p}{SEP}{SELECTED}" for p in OTHER_POSITIONS]
-    + [f"log2_words{SEP}{p}" for p in POSITIONS]
+    [f"at_{p}{SEP}{SELECTED}" for p in LY.OTHER_POSITIONS]
+    + LY.BY_POSITION_COLS
     + [f"log2_words{SEP}{SELECTED}"]
 )
+
+# Built here; the rest come from the model table.
+REACHED_FIRST = [f"reached_first{SEP}{SELECTED}", CORRECT_FIRST]
 
 FEATURE_COLS = list(dict.fromkeys(
     GUESS_SIGNS + [CORRECT_TOP, CORRECT_FIRST, CORRECT_LENGTH] + ALL_POSITIONS + ALL_LENGTHS + SELECTED_LAYOUT
 ))
+LAYOUT_COLS = [c for c in FEATURE_COLS if c not in REACHED_FIRST]
+assert set(LAYOUT_COLS) <= set(LY.LAYOUT_MODEL_COLS), "a layout column the model table does not have"
 
 
-def trial_features(dataset_key: str, verbose: bool = True) -> pd.DataFrame:
-    """One row per trial: the trial ids and every column of `FEATURE_COLS`."""
+def reached_first(dataset_key: str, verbose: bool = True) -> pd.DataFrame:
+    """One row per trial: the trial ids and the two columns of `REACHED_FIRST`."""
     fix = load_fixations(dataset_key, verbose=verbose)
     trials = load_trials(dataset_key, fix, verbose=verbose)
     a = answers_table(dataset_key, fix, trials)
-
-    a["log2_words"] = np.log2(a["n_words"])
-    a["log2_words_rel"] = a["log2_words"] - a.groupby(KEYS)["log2_words"].transform("mean")
-    for p in POSITIONS:
-        a[f"at_{p}"] = (a["position"] == p).astype(float)
     # Missing where the trial has no gaze before the decision (`order` is missing there).
     a["reached_first"] = (a["order"] == 1).astype(float).where(a["order"].notna())
 
-    by_answer = a.set_index([*KEYS, "label"])
-    per_answer = ["at_top", "reached_first", "log2_words_rel"]
-    correct = by_answer.xs(CORRECT_LABEL, level="label")[per_answer].add_suffix(f"{SEP}{CORRECT}")
-    selected = a[a["is_chosen"] == 1].set_index(KEYS)[
-        [*per_answer, *(f"at_{p}" for p in OTHER_POSITIONS), "log2_words"]
-    ].add_suffix(f"{SEP}{SELECTED}")
-
-    by_kind = by_answer[[*(f"at_{p}" for p in OTHER_POSITIONS), "log2_words"]].unstack("label")
-    by_kind.columns = [f"{name}{SEP}{Con.ANSWER_PREFIX}{label}" for name, label in by_kind.columns]
-    by_position = a.set_index([*KEYS, "position"])["log2_words"].unstack("position")
-    by_position.columns = [f"log2_words{SEP}{p}" for p in by_position.columns]
-
-    out = correct.join([selected, by_kind, by_position], how="outer").reset_index()
+    correct = a[a["label"] == CORRECT_LABEL].set_index(KEYS)["reached_first"].rename(CORRECT_FIRST)
+    selected = a[a["is_chosen"] == 1].set_index(KEYS)["reached_first"].rename(REACHED_FIRST[0])
+    out = pd.concat([selected, correct], axis=1).reset_index()
     assert len(out) == len(trials), "not one row per trial"
-    out = out[[*KEYS, *FEATURE_COLS]]
 
     if verbose:
-        n_missing = out[FEATURE_COLS].isna().sum()
+        n_missing = out[REACHED_FIRST].isna().sum()
         n_missing = n_missing[n_missing > 0]
         detail = ", ".join(f"{c} {n}" for c, n in n_missing.items()) or "none"
         print(f"{dataset_key}: {len(out)} trials; missing values: {detail}")
@@ -107,15 +95,26 @@ def trial_features(dataset_key: str, verbose: bool = True) -> pd.DataFrame:
 
 def load_tables(verbose: bool = True, rebuild: bool = False) -> Dict[str, pd.DataFrame]:
     """The four trial tables of `explorations/answer_hidden` -- each study with the answer key
-    known (`l1`, `knowqa`) and hidden (`l1_hidden`, `knowqa_hidden`) -- with `FEATURE_COLS`
-    added. `rebuild` is passed on to `answer_hidden.run.load_tables`."""
+    known (`l1`, `knowqa`) and hidden (`l1_hidden`, `knowqa_hidden`) -- with every column of
+    `FEATURE_COLS`. `rebuild` is passed on to `answer_hidden.run.load_tables`."""
     tables = load_answer_hidden_tables(verbose=verbose, rebuild=rebuild)
-    features = {key: trial_features(key, verbose=verbose) for key in ("l1", "knowqa")}
+    for key in ("l1", "knowqa"):
+        missing = [c for c in LAYOUT_COLS if c not in tables[key].columns]
+        assert not missing, (
+            f"{key}: the model table has no layout columns {missing}; rebuild the dataset "
+            "(scripts/build_dataset.py)."
+        )
+    reached = {key: reached_first(key, verbose=verbose) for key in ("l1", "knowqa")}
     out = {}
     for name, table in tables.items():
-        f = features[name.removesuffix("_hidden")]
-        clash = sorted(set(FEATURE_COLS) & set(table.columns))
-        assert not clash, f"{name} already has columns named {clash}"
-        assert_full_coverage(table, f, KEYS, f"{name}: layout features")
-        out[name] = table.merge(f, on=KEYS, how="left", validate="one_to_one")
+        key = name.removesuffix("_hidden")
+        parts = [("reached first", reached[key])]
+        if name != key:
+            parts.append(("layout, from the table with the answer key", tables[key][[*KEYS, *LAYOUT_COLS]]))
+        for what, part in parts:
+            clash = sorted((set(part.columns) - set(KEYS)) & set(table.columns))
+            assert not clash, f"{name} already has columns named {clash}"
+            assert_full_coverage(table, part, KEYS, f"{name}: {what}")
+            table = table.merge(part, on=KEYS, how="left", validate="one_to_one")
+        out[name] = table
     return out

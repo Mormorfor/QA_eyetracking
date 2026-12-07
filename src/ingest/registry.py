@@ -38,6 +38,7 @@ from src.features.area_metrics import (
     create_skip_rate,
 )
 from src.features.last_visited import create_last_area_and_location_visited
+from src.features.layout import N_WORDS, SCREEN_POSITION, create_area_layout
 from src.features.pupil import (
     add_zscored_pupil_columns,
     create_first_encounter_pupil_size,
@@ -288,6 +289,20 @@ FUNCTION_REGISTRY = {
             C.AREA_SCREEN_LOCATION,
             C.TRIAL_ID,
             C.PARTICIPANT_ID,
+        ],
+        "default_kwargs": {
+            "join_columns": [C.TRIAL_ID, C.PARTICIPANT_ID, C.AREA_LABEL_COLUMN]
+        },
+        "kind": "area",
+    },
+    # Where each area sat on screen and how many words it showed: the layout,
+    # not the gaze.
+    "create_area_layout": {
+        "callable": create_area_layout,
+        "needs": [
+            C.AREA_SCREEN_LOCATION,
+            C.INTEREST_AREA_ID,
+            *[C.TRIAL_ID, C.PARTICIPANT_ID, C.AREA_LABEL_COLUMN],
         ],
         "default_kwargs": {
             "join_columns": [C.TRIAL_ID, C.PARTICIPANT_ID, C.AREA_LABEL_COLUMN]
@@ -875,6 +890,7 @@ _PRODUCES = {
         C.NUM_LABEL_VISITS: "area",
         C.NUM_LOC_VISITS: "area",
     },
+    "create_area_layout": {N_WORDS: "area", SCREEN_POSITION: "area"},
     # -- trial features: one value per trial
     "create_fixation_sequence_tags": {
         C.FIX_SEQUENCE_BY_LABEL: "trial",

@@ -627,7 +627,7 @@ def run_correctness_bundle_for_saved_column_sets(
     columns_folder: str | Path,
     test_regimes: Optional[Sequence[str]] = None,
     *,
-    test_split: str = "test",
+    test_split: str = "val",
     fold: Optional[int] = None,
     sources: Sequence[str] = ("hunters", "gatherers"),
     to_paper=None,

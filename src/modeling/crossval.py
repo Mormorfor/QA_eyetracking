@@ -46,6 +46,7 @@ from src.modeling.folds import (
     eval_regimes_for_split,
     load_combined_fold_assignment_csv,
     load_fold_assignment_csv,
+    parse_regime,
 )
 
 
@@ -97,7 +98,7 @@ def evaluate_one_fold_on_regimes(
     keep_cols: Optional[Sequence[str]] = None,
     train_regime: str = "train_train",
     eval_regimes: Optional[Sequence[str]] = None,
-    eval_split: str = "both",
+    eval_split: str = "val",
     coef_ci_method: str = "wald",
     coef_ci_cluster: str = "cluster",
     coef_ci: float = 0.95,
@@ -218,7 +219,7 @@ def run_cross_validation_on_predefined_folds(
     df_participant_col: str = Con.PARTICIPANT_ID,
     df_text_col: str = Con.TEXT_ID_COLUMN,
     eval_regimes: Optional[Sequence[str]] = None,
-    eval_split: str = "both",
+    eval_split: str = "val",
     feature_cols_by_model: Optional[Mapping[str, Sequence[str]]] = None,
     keep_cols: Optional[Sequence[str]] = None,
     coef_ci_method: str = "wald",
@@ -233,6 +234,11 @@ def run_cross_validation_on_predefined_folds(
     """
     Cross-validate on the fold files in one folder (one group's folds).
     The summary tables hold both accuracy and balanced accuracy.
+
+    ``eval_split`` is which half of the held-out trials is scored: ``"val"``
+    (the default), ``"test"`` or ``"both"``. Anything being tried out is scored
+    on ``"val"``; the test half only when Diana asks for it
+    (`docs/conventions.md`). The paper's own runs pass ``"both"``.
 
     ``trial_df`` is the ready-made trial table each fold and regime is cut
     from (e.g. ``load_model_ready()``). ``df`` is used to match trials to the
@@ -343,7 +349,7 @@ def run_cross_validation_on_combined_folds(
     df_participant_col: str = Con.PARTICIPANT_ID,
     df_text_col: str = Con.TEXT_ID_COLUMN,
     eval_regimes: Optional[Sequence[str]] = None,
-    eval_split: str = "both",
+    eval_split: str = "val",
     feature_cols_by_model: Optional[Mapping[str, Sequence[str]]] = None,
     keep_cols: Optional[Sequence[str]] = None,
     coef_ci_method: str = "wald",
@@ -508,7 +514,7 @@ def update_combined_cv_run(
     df_participant_col: str = Con.PARTICIPANT_ID,
     df_text_col: str = Con.TEXT_ID_COLUMN,
     eval_regimes: Optional[Sequence[str]] = None,
-    eval_split: str = "both",
+    eval_split: str = "val",
     keep_cols: Optional[Sequence[str]] = None,
     coef_ci_method: str = "wald",
     coef_ci_cluster: str = "cluster",
@@ -597,6 +603,18 @@ def update_combined_cv_run(
     if not frames:
         raise ValueError("Update produced an empty run (nothing kept, nothing added).")
     combined = pd.concat(frames, ignore_index=True)
+
+    # The summaries give one `splits_pooled` for the whole run, so every model in it
+    # must have been scored on the same halves. A saved run made with another
+    # `eval_split` would otherwise be mixed in under one label.
+    halves = combined.groupby("model")["regime"].agg(
+        lambda r: "+".join(sorted({parse_regime(x)[0] for x in r}))
+    )
+    if halves.nunique() > 1:
+        raise ValueError(
+            f"The models in this run were scored on different halves of the held-out "
+            f"trials: {halves.to_dict()}. Pass the `eval_split` the saved run was made with."
+        )
 
     (
         summary_df,

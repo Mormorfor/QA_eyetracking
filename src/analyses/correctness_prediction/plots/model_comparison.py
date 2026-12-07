@@ -10,6 +10,9 @@ is how far the model is above chance. Study 1's error bars are the interval acro
 ten folds; Study 2 is one fit and one test set, so it has none. A model that was not
 tested on the dataset is left out of the panels and named under the figure.
 
+`plot_model_pairs` is its companion: the same panels and models, with every pair of models
+compared by the test in `model_pairs.py`.
+
 Every figure saves its numbers beside it; see `conventions.md`.
 """
 
@@ -20,6 +23,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
 
 from src.lib.plotting.output import save_output
 from src.modeling.provenance import model_folder
@@ -32,6 +36,7 @@ from src.analyses.correctness_prediction.comparison import (
     TESTS,
     run_model_comparison,
 )
+from src.analyses.correctness_prediction.model_pairs import model_pairs
 
 ANALYSIS = "correctness_prediction"
 
@@ -72,6 +77,34 @@ def _panel_title(test: str, panel: pd.DataFrame, dataset: str) -> str:
     return f"{title}\n{int(counts[0])} trials"
 
 
+def _shown_models(
+    rows: pd.DataFrame, dataset: str, models: Optional[Sequence[str]],
+) -> Tuple[List[str], List[str]]:
+    """The models a figure of `dataset` shows, in order, and the ones it leaves out because
+    they were not tested there. `rows` is the dataset's `scores`. By default every model,
+    best first on the last panel (the average for Study 1, all regimes for Study 2)."""
+    available = list(dict.fromkeys(rows["model"]))
+    if models is None:
+        chosen = available
+    else:
+        unknown = [m for m in models if m not in available]
+        if unknown:
+            raise KeyError(f"not in this comparison: {unknown}; it has {available}")
+        chosen = list(models)
+    rows = rows[rows["model"].isin(chosen)]
+
+    # A model with no score on any test was not tested on this dataset.
+    has_score = rows.groupby("model")["balanced_accuracy"].apply(lambda s: s.notna().any())
+    shown = [m for m in chosen if has_score[m]]
+    untested = [m for m in chosen if not has_score[m]]
+    if not shown:
+        raise ValueError(f"none of {chosen} was tested on {dataset}")
+    if models is None:
+        last = rows[rows["test"] == TESTS[dataset][-1]].set_index("model")["balanced_accuracy"]
+        shown = sorted(shown, key=lambda m: -last[m])
+    return shown, untested
+
+
 def plot_model_comparison(
     comparison: Mapping[str, pd.DataFrame],
     *,
@@ -106,26 +139,8 @@ def plot_model_comparison(
     tests = TESTS[dataset]
     scores = comparison["scores"]
     rows = scores[scores["dataset"] == dataset]
-
-    available = list(dict.fromkeys(rows["model"]))
-    if models is None:
-        chosen = available
-    else:
-        unknown = [m for m in models if m not in available]
-        if unknown:
-            raise KeyError(f"not in this comparison: {unknown}; it has {available}")
-        chosen = list(models)
-    rows = rows[rows["model"].isin(chosen)]
-
-    # A model with no score on any test was not tested on this dataset.
-    has_score = rows.groupby("model")["balanced_accuracy"].apply(lambda s: s.notna().any())
-    shown = [m for m in chosen if has_score[m]]
-    untested = [m for m in chosen if not has_score[m]]
-    if not shown:
-        raise ValueError(f"none of {chosen} was tested on {dataset}")
-    if models is None:
-        last = rows[rows["test"] == tests[-1]].set_index("model")["balanced_accuracy"]
-        shown = sorted(shown, key=lambda m: -last[m])
+    shown, untested = _shown_models(rows, dataset, models)
+    rows = rows[rows["model"].isin(shown + untested)]
 
     n_features = rows.drop_duplicates("model").set_index("model")["n_features"]
     names = [
@@ -238,6 +253,162 @@ def plot_model_comparison(
     return fig, plotted
 
 
+# The pair matrix: blue where the row's model scores higher, red where the column's does,
+# light gray at no difference.
+PAIR_CMAP = LinearSegmentedColormap.from_list("model_pairs", ["#C44E52", "#EFEFEF", BAR_COLOR])
+# No level below 0.01: the smallest p the resamples can give is 1 / n_boot, which the
+# correction multiplies by the number of pairs (10,000 resamples, 28 pairs: 0.0028).
+STARS = ((0.01, "**"), (0.05, "*"))
+
+# What `splits_pooled` means, in words for the figure.
+SPLIT_WORDS = {
+    "val": "the validation half",
+    "test": "the test half",
+    "test+val": "both halves (validation and test)",
+}
+
+
+def _stars(p: float) -> str:
+    """Stars for a p-value: ** below 0.01, * below 0.05, else none."""
+    return next((s for cut, s in STARS if p < cut), "")
+
+
+def _signed(value: float) -> str:
+    """A difference with its sign to three decimals, and a plain 0.000 when it rounds
+    to zero, rather than "-0.000"."""
+    text = f"{value:+.3f}"
+    return "0.000" if text in ("+0.000", "-0.000") else text
+
+
+def plot_model_pairs(
+    comparison: Mapping[str, pd.DataFrame],
+    *,
+    dataset: str,
+    models: Optional[Sequence[str]] = None,
+    labels: Optional[Mapping[str, str]] = None,
+    title: Optional[str] = None,
+    n_boot: int = 10000,
+    ci: float = 0.95,
+    seed: int = 0,
+    save: Optional[bool] = None,
+    to_paper=None,
+    close: Optional[bool] = None,
+    **facets,
+) -> Tuple[plt.Figure, pd.DataFrame]:
+    """Is one model's score higher than another's? Every pair of models, on every test of
+    one dataset, as one matrix per test.
+
+    The companion of `plot_model_comparison`: same arguments, same panels, and the models
+    in the same order. The pairs are tested by `model_pairs.model_pairs`, which resamples
+    participants; `n_boot`, `ci` and `seed` are passed to it.
+
+    Each cell above the diagonal is the row's model's score minus the column's, coloured
+    blue where the row's model is higher and red where it is lower, with stars for the
+    p-value corrected for the number of pairs in that panel (Holm). The diagonal shows
+    each model's own score. Models are numbered down the side; the numbers along the top
+    are the same models.
+
+    Saved with the pair table, in the folder of the model class that made the scores, as
+    `model_comparison_pairs`. Returns the figure and the pair table.
+    """
+    if dataset not in TESTS:
+        raise KeyError(f"dataset must be one of {sorted(TESTS)}, got {dataset!r}")
+    tests = TESTS[dataset]
+    scores = comparison["scores"]
+    rows = scores[scores["dataset"] == dataset]
+    shown, untested = _shown_models(rows, dataset, models)
+    pairs = model_pairs(comparison, dataset=dataset, models=shown, n_boot=n_boot, ci=ci, seed=seed)
+
+    n_features = rows.drop_duplicates("model").set_index("model")["n_features"]
+    names = [
+        f"{i}  " + (labels[m] if labels and m in labels else f"{m}  ({int(n_features[m])})")
+        for i, m in enumerate(shown, start=1)
+    ]
+
+    k = len(shown)
+    order = {m: i for i, m in enumerate(shown)}
+    # One colour scale for every panel, even around 0.
+    limit = float(pairs["difference"].abs().max()) or 0.01
+
+    fig, axes = plt.subplots(
+        1, len(tests), layout="constrained",
+        figsize=(len(tests) * (0.48 * k + 0.5) + 3.2, 0.48 * k + 1.3),
+    )
+    axes = np.atleast_1d(axes)
+    for ax, test in zip(axes, tests):
+        panel = pairs[pairs["test"] == test]
+        matrix = np.full((k, k), np.nan)
+        for r in panel.itertuples():
+            matrix[order[r.model_a], order[r.model_b]] = r.difference
+        image = ax.imshow(
+            np.ma.masked_invalid(matrix), cmap=PAIR_CMAP, vmin=-limit, vmax=limit, aspect="equal",
+        )
+
+        for r in panel.itertuples():
+            i, j = order[r.model_a], order[r.model_b]
+            # White text on the strongest colours, dark text elsewhere.
+            ink = "white" if abs(r.difference) > 0.6 * limit else "#222222"
+            # The difference in the upper part of the cell, the stars large and bold below
+            # it, so the significant cells can be picked out at a glance.
+            ax.text(j, i - 0.17, _signed(r.difference),
+                    ha="center", va="center", fontsize=7, color=ink)
+            ax.text(j, i + 0.22, _stars(r.p_adj_holm),
+                    ha="center", va="center", fontsize=12, fontweight="bold", color=ink)
+        own = rows[rows["test"] == test].set_index("model")["balanced_accuracy"]
+        for m, i in order.items():
+            ax.text(i, i, f"{own[m]:.3f}", ha="center", va="center", fontsize=7,
+                    color="#555555", style="italic")
+
+        # A thin white line between cells.
+        ax.set_xticks(np.arange(k + 1) - 0.5, minor=True)
+        ax.set_yticks(np.arange(k + 1) - 0.5, minor=True)
+        ax.grid(which="minor", color="white", linewidth=2)
+        # Not cut at the panel's edge, where half a line would leave a strip of colour.
+        for tick in ax.xaxis.get_minor_ticks() + ax.yaxis.get_minor_ticks():
+            tick.gridline.set_clip_on(False)
+        ax.tick_params(which="both", length=0)
+        ax.spines[:].set_visible(False)
+        ax.set_xticks(range(k))
+        ax.set_xticklabels(range(1, k + 1), fontsize=8.5)
+        ax.xaxis.set_ticks_position("top")
+        ax.set_yticks(range(k))
+        ax.set_yticklabels(names if ax is axes[0] else [], fontsize=8.5)
+        ax.set_title(_panel_title(test, rows[rows["test"] == test], dataset), fontsize=10)
+
+    fig.colorbar(image, ax=axes, shrink=0.8, pad=0.01,
+                 label="row's score minus column's\n(balanced accuracy)")
+    fig.suptitle(title or f"{DATASET_TITLES[dataset]}: each pair of models", fontsize=12)
+
+    splits = pairs["splits_pooled"].iloc[0]
+    n_pairs = int(pairs["n_pairs"].iloc[0])
+    notes = [
+        f"Stars: p corrected for the {n_pairs} pairs in each panel (Holm), from {n_boot} "
+        f"resamples of participants. * p < 0.05, ** p < 0.01. The smallest p {n_boot} "
+        f"resamples can give is 1/{n_boot}, or {min(1.0, n_pairs / n_boot):.4g} after the "
+        f"correction. Diagonal: the model's own score.",
+    ]
+    if splits:
+        notes.append(f"Study 1 scores {SPLIT_WORDS[splits]} of the held-out trials.")
+    if untested:
+        notes.append(f"Not shown -- not tested on this dataset: {', '.join(untested)}")
+    fig.text(0.01, 0.0, "\n".join(notes), fontsize=8.5, color="#555555", va="top", ha="left")
+
+    subdir = model_folder(pairs, facets.pop("subdir", None))
+    save_output(
+        fig,
+        analysis=ANALYSIS,
+        plot="model_comparison_pairs",
+        tables={"pairs": pairs},
+        save=save,
+        to_paper=to_paper,
+        close=close,
+        subdir=subdir,
+        dataset=dataset,
+        **facets,
+    )
+    return fig, pairs
+
+
 def run_model_comparison_figures(
     word_df: pd.DataFrame,
     *,
@@ -247,12 +418,19 @@ def run_model_comparison_figures(
     verbose: bool = True,
 ) -> Dict[str, pd.DataFrame]:
     """The paper's model comparison: the sets in `PAPER_MODELS`, from
-    `configs/feature_sets/`, scored on Study 1 and Study 2, one figure each. Returns
-    the comparison. `model_builder` as in `run_model_comparison`: the logistic regression
-    by default."""
+    `configs/feature_sets/`, scored on Study 1 and Study 2, one figure each, and the
+    pair test for Study 1. Returns the comparison. `model_builder` as in
+    `run_model_comparison`: the logistic regression by default.
+
+    Study 1 scores only the validation half of the held-out trials (`docs/conventions.md`).
+    Study 2 has no validation half, so it gets the bars but no pair test.
+    """
     saved = load_feature_sets()
     models = {name: saved[name] for name in PAPER_MODELS}
-    comparison = run_model_comparison(word_df, models, model_builder=model_builder, verbose=verbose)
+    comparison = run_model_comparison(
+        word_df, models, model_builder=model_builder, eval_split="val", verbose=verbose,
+    )
     for dataset in TESTS:
         plot_model_comparison(comparison, dataset=dataset, save=save, to_paper=to_paper, close=True)
+    plot_model_pairs(comparison, dataset="l1", save=save, to_paper=to_paper, close=True)
     return comparison

@@ -221,6 +221,8 @@ ABBREVIATIONS: Dict[str, str] = {
     "correctness_by_seq_len_threshold": "corr_by_seq_len_thresh",
     "correctness_by_total_answering_rt": "corr_by_total_RT",
     "correctness_by_back_and_forth": "corr_by_back_forth",
+    "correctness_by_alt_run_threshold": "corr_by_alt_run_thresh",
+    "correctness_by_alt_run_continuous": "corr_by_alt_run_cont",
     "correctness_by_matching": "corr_by_matching",
     "area_pairwise_significance": "area_pairwise_sig",
     "area_label_by_loc_heatmap": "area_lbl_by_loc",
