@@ -1,13 +1,13 @@
 dataset,test,model,paper_model,answers,TP,TN,FP,FN,n,sensitivity,specificity,balanced_accuracy,model_family
-knowqa,full knowledge,select_1,select_1,known,501,14,2,123,640,0.8028846153846154,0.875,0.8389423076923077,logreg
-knowqa,full knowledge,select_1_plus_last_confirm,select_1_plus_last_confirm,known,490,15,1,134,640,0.7852564102564102,0.9375,0.8613782051282051,logreg
-knowqa,full knowledge,all_features,all_features,known,540,14,2,84,640,0.8653846153846154,0.875,0.8701923076923077,logreg
-knowqa,full knowledge,select_1_position,select_1,position,450,10,6,174,640,0.7211538461538461,0.625,0.6730769230769231,logreg
-knowqa,full knowledge,select_1_selected,select_1,selected,476,11,5,148,640,0.7628205128205128,0.6875,0.7251602564102564,logreg
-knowqa,full knowledge,select_1_spread,select_1,spread,463,10,6,161,640,0.7419871794871795,0.625,0.6834935897435898,logreg
-knowqa,full knowledge,select_1_plus_last_confirm_position,select_1_plus_last_confirm,position,450,10,6,174,640,0.7211538461538461,0.625,0.6730769230769231,logreg
-knowqa,full knowledge,select_1_plus_last_confirm_selected,select_1_plus_last_confirm,selected,479,9,7,145,640,0.7676282051282052,0.5625,0.6650641025641026,logreg
-knowqa,full knowledge,select_1_plus_last_confirm_spread,select_1_plus_last_confirm,spread,464,10,6,160,640,0.7435897435897436,0.625,0.6842948717948718,logreg
-knowqa,full knowledge,all_features_position,all_features,position,470,10,6,154,640,0.7532051282051282,0.625,0.6891025641025641,logreg
-knowqa,full knowledge,all_features_selected,all_features,selected,478,11,5,146,640,0.7660256410256411,0.6875,0.7267628205128205,logreg
-knowqa,full knowledge,all_features_spread,all_features,spread,472,10,6,152,640,0.7564102564102564,0.625,0.6907051282051282,logreg
+knowqa,full knowledge,select_1,select_1,known,682,23,5,160,870,0.8099762470308789,0.8214285714285714,0.8157024092297251,logreg
+knowqa,full knowledge,select_1_plus_last_confirm,select_1_plus_last_confirm,known,648,27,1,194,870,0.7695961995249406,0.9642857142857143,0.8669409569053275,logreg
+knowqa,full knowledge,all_features,all_features,known,725,26,2,117,870,0.8610451306413301,0.9285714285714286,0.8948082796063794,logreg
+knowqa,full knowledge,select_1_position,select_1,position,643,19,9,199,870,0.7636579572446556,0.6785714285714286,0.7211146929080421,logreg
+knowqa,full knowledge,select_1_selected,select_1,selected,665,20,8,177,870,0.7897862232779097,0.7142857142857143,0.752035968781812,logreg
+knowqa,full knowledge,select_1_spread,select_1,spread,662,19,9,180,870,0.7862232779097387,0.6785714285714286,0.7323973532405836,logreg
+knowqa,full knowledge,select_1_plus_last_confirm_position,select_1_plus_last_confirm,position,644,19,9,198,870,0.7648456057007126,0.6785714285714286,0.7217085171360706,logreg
+knowqa,full knowledge,select_1_plus_last_confirm_selected,select_1_plus_last_confirm,selected,667,19,9,175,870,0.7921615201900237,0.6785714285714286,0.7353664743807262,logreg
+knowqa,full knowledge,select_1_plus_last_confirm_spread,select_1_plus_last_confirm,spread,664,19,9,178,870,0.7885985748218527,0.6785714285714286,0.7335850016966406,logreg
+knowqa,full knowledge,all_features_position,all_features,position,644,19,9,198,870,0.7648456057007126,0.6785714285714286,0.7217085171360706,logreg
+knowqa,full knowledge,all_features_selected,all_features,selected,649,20,8,193,870,0.7707838479809976,0.7142857142857143,0.742534781133356,logreg
+knowqa,full knowledge,all_features_spread,all_features,spread,650,20,8,192,870,0.7719714964370546,0.7142857142857143,0.7431286053613845,logreg

@@ -1,37 +1,37 @@
 model,answers,test,model_family,outcome,n,mean_prob
-select_1_plus_last_confirm,known,no knowledge,logreg,was wrong,393,0.2034468116417186
-select_1_plus_last_confirm,known,no knowledge,logreg,was correct,232,0.6516201781406158
-select_1_plus_last_confirm,known,no knowledge,logreg,all,625,0.36980876528610923
-select_1_plus_last_confirm,known,partial knowledge,logreg,was wrong,124,0.22615855177757904
-select_1_plus_last_confirm,known,partial knowledge,logreg,was correct,496,0.6683717965767395
-select_1_plus_last_confirm,known,partial knowledge,logreg,all,620,0.5799291476169074
-select_1_plus_last_confirm,known,full knowledge,logreg,was wrong,16,0.18363349517288596
-select_1_plus_last_confirm,known,full knowledge,logreg,was correct,624,0.7483781778042342
-select_1_plus_last_confirm,known,full knowledge,logreg,all,640,0.7342595607384506
-select_1_plus_last_confirm_position,position,no knowledge,logreg,was wrong,393,0.36095470442192445
-select_1_plus_last_confirm_position,position,no knowledge,logreg,was correct,232,0.4071276416214112
-select_1_plus_last_confirm_position,position,no knowledge,logreg,all,625,0.3780940987103739
-select_1_plus_last_confirm_position,position,partial knowledge,logreg,was wrong,124,0.3618082673193184
-select_1_plus_last_confirm_position,position,partial knowledge,logreg,was correct,496,0.4714399546172736
-select_1_plus_last_confirm_position,position,partial knowledge,logreg,all,620,0.4495136171576825
-select_1_plus_last_confirm_position,position,full knowledge,logreg,was wrong,16,0.36835594110416864
-select_1_plus_last_confirm_position,position,full knowledge,logreg,was correct,624,0.5619528938966268
-select_1_plus_last_confirm_position,position,full knowledge,logreg,all,640,0.5571129700768154
-select_1_plus_last_confirm_selected,selected,no knowledge,logreg,was wrong,393,0.3569152871835304
-select_1_plus_last_confirm_selected,selected,no knowledge,logreg,was correct,232,0.40636669303382367
-select_1_plus_last_confirm_selected,selected,no knowledge,logreg,all,625,0.37527164903515925
-select_1_plus_last_confirm_selected,selected,partial knowledge,logreg,was wrong,124,0.36457364077891424
-select_1_plus_last_confirm_selected,selected,partial knowledge,logreg,was correct,496,0.48369770822035635
-select_1_plus_last_confirm_selected,selected,partial knowledge,logreg,all,620,0.4598728947320679
-select_1_plus_last_confirm_selected,selected,full knowledge,logreg,was wrong,16,0.36998109147095637
-select_1_plus_last_confirm_selected,selected,full knowledge,logreg,was correct,624,0.5635247355545666
-select_1_plus_last_confirm_selected,selected,full knowledge,logreg,all,640,0.5586861444524764
-select_1_plus_last_confirm_spread,spread,no knowledge,logreg,was wrong,393,0.351128811543628
-select_1_plus_last_confirm_spread,spread,no knowledge,logreg,was correct,232,0.4022267507843874
-select_1_plus_last_confirm_spread,spread,no knowledge,logreg,all,625,0.3700963665897979
-select_1_plus_last_confirm_spread,spread,partial knowledge,logreg,was wrong,124,0.3602488907316662
-select_1_plus_last_confirm_spread,spread,partial knowledge,logreg,was correct,496,0.4705519064100679
-select_1_plus_last_confirm_spread,spread,partial knowledge,logreg,all,620,0.44849130327438763
-select_1_plus_last_confirm_spread,spread,full knowledge,logreg,was wrong,16,0.3672254901871299
-select_1_plus_last_confirm_spread,spread,full knowledge,logreg,was correct,624,0.564691826317561
-select_1_plus_last_confirm_spread,spread,full knowledge,logreg,all,640,0.5597551679143002
+select_1_plus_last_confirm,known,no knowledge,logreg,was wrong,544,0.19785891025391744
+select_1_plus_last_confirm,known,no knowledge,logreg,was correct,326,0.6292213652785666
+select_1_plus_last_confirm,known,no knowledge,logreg,all,870,0.3594958761597056
+select_1_plus_last_confirm,known,partial knowledge,logreg,was wrong,177,0.23077338580442386
+select_1_plus_last_confirm,known,partial knowledge,logreg,was correct,693,0.6758360498709476
+select_1_plus_last_confirm,known,partial knowledge,logreg,all,870,0.5852888182160342
+select_1_plus_last_confirm,known,full knowledge,logreg,was wrong,28,0.19922719062301747
+select_1_plus_last_confirm,known,full knowledge,logreg,was correct,842,0.7419490451062866
+select_1_plus_last_confirm,known,full knowledge,logreg,all,870,0.7244821348470548
+select_1_plus_last_confirm_position,position,no knowledge,logreg,was wrong,544,0.3476171218260441
+select_1_plus_last_confirm_position,position,no knowledge,logreg,was correct,326,0.3847905520456524
+select_1_plus_last_confirm_position,position,no knowledge,logreg,all,870,0.3615464761382191
+select_1_plus_last_confirm_position,position,partial knowledge,logreg,was wrong,177,0.36933542014195725
+select_1_plus_last_confirm_position,position,partial knowledge,logreg,was correct,693,0.49250637135406766
+select_1_plus_last_confirm_position,position,partial knowledge,logreg,all,870,0.46744745369367274
+select_1_plus_last_confirm_position,position,full knowledge,logreg,was wrong,28,0.3925454371673077
+select_1_plus_last_confirm_position,position,full knowledge,logreg,was correct,842,0.5664774149835383
+select_1_plus_last_confirm_position,position,full knowledge,logreg,all,870,0.5608796042032458
+select_1_plus_last_confirm_selected,selected,no knowledge,logreg,was wrong,544,0.35154458314880266
+select_1_plus_last_confirm_selected,selected,no knowledge,logreg,was correct,326,0.39346400126031544
+select_1_plus_last_confirm_selected,selected,no knowledge,logreg,all,870,0.3672523191308178
+select_1_plus_last_confirm_selected,selected,partial knowledge,logreg,was wrong,177,0.374358239374685
+select_1_plus_last_confirm_selected,selected,partial knowledge,logreg,was correct,693,0.5017343344327239
+select_1_plus_last_confirm_selected,selected,partial knowledge,logreg,all,870,0.47581988750712284
+select_1_plus_last_confirm_selected,selected,full knowledge,logreg,was wrong,28,0.39258853426319335
+select_1_plus_last_confirm_selected,selected,full knowledge,logreg,was correct,842,0.5675606546995294
+select_1_plus_last_confirm_selected,selected,full knowledge,logreg,all,870,0.5619293680647968
+select_1_plus_last_confirm_spread,spread,no knowledge,logreg,was wrong,544,0.3429807627986886
+select_1_plus_last_confirm_spread,spread,no knowledge,logreg,was correct,326,0.38646687331719237
+select_1_plus_last_confirm_spread,spread,no knowledge,logreg,all,870,0.35927555823435775
+select_1_plus_last_confirm_spread,spread,partial knowledge,logreg,was wrong,177,0.36740081368469396
+select_1_plus_last_confirm_spread,spread,partial knowledge,logreg,was correct,693,0.49411277660336306
+select_1_plus_last_confirm_spread,spread,partial knowledge,logreg,all,870,0.46833344621646145
+select_1_plus_last_confirm_spread,spread,full knowledge,logreg,was wrong,28,0.38577980068346973
+select_1_plus_last_confirm_spread,spread,full knowledge,logreg,was correct,842,0.5696195573800812
+select_1_plus_last_confirm_spread,spread,full knowledge,logreg,all,870,0.5637028755553626

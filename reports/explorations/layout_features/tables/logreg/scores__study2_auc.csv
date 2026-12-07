@@ -1,61 +1,61 @@
 model,test,auc,n_trials,model_family
-paper,all,0.8922377509905943,2175,logreg
-paper,no knowledge,0.8514379074342009,723,logreg
-paper,partial knowledge,0.8578999951264682,720,logreg
-paper,full knowledge,0.9277848911651728,732,logreg
-paper+guessing_signs,all,0.896582371285402,2175,logreg
-paper+guessing_signs,no knowledge,0.8561848714905793,723,logreg
-paper+guessing_signs,partial knowledge,0.8618719235830206,720,logreg
-paper+guessing_signs,full knowledge,0.9309859154929577,732,logreg
-paper+correct_top,all,0.8982648672697611,2175,logreg
-paper+correct_top,no knowledge,0.8571927885162486,723,logreg
-paper+correct_top,partial knowledge,0.8691822213558166,720,logreg
-paper+correct_top,full knowledge,0.9311139564660692,732,logreg
-paper+correct_length,all,0.8943735078422484,2175,logreg
-paper+correct_length,no knowledge,0.8534781265748703,723,logreg
-paper+correct_length,partial knowledge,0.8639188069594034,720,logreg
-paper+correct_length,full knowledge,0.9388604353393085,732,logreg
-paper+correct_first,all,0.8966084807823659,2175,logreg
-paper+correct_first,no knowledge,0.8564287223838862,723,logreg
-paper+correct_first,partial knowledge,0.8657220137433599,720,logreg
-paper+correct_first,full knowledge,0.9252880921895007,732,logreg
-paper+correct_top_length,all,0.8997833956131868,2175,logreg
-paper+correct_top_length,no knowledge,0.8582901175361306,723,logreg
-paper+correct_top_length,partial knowledge,0.8723743847166041,720,logreg
-paper+correct_top_length,full knowledge,0.9403329065300896,732,logreg
-paper+all_positions,all,0.8983525951795601,2175,logreg
-paper+all_positions,no knowledge,0.857550436493099,723,logreg
-paper+all_positions,partial knowledge,0.8698035966665043,720,logreg
-paper+all_positions,full knowledge,0.9306658130601791,732,logreg
-paper+all_lengths,all,0.8938763830200542,2175,logreg
-paper+all_lengths,no knowledge,0.8529904247882562,723,logreg
-paper+all_lengths,partial knowledge,0.8629806520785614,720,logreg
-paper+all_lengths,full knowledge,0.9372599231754162,732,logreg
-paper+all_positions_lengths,all,0.8997833956131867,2175,logreg
-paper+all_positions_lengths,no knowledge,0.8588753596800677,723,logreg
-paper+all_positions_lengths,partial knowledge,0.8743603489448804,720,logreg
-paper+all_positions_lengths,full knowledge,0.9373239436619719,732,logreg
-guessing_signs_only,all,0.5492226680563882,2175,logreg
-guessing_signs_only,no knowledge,0.519699087997659,723,logreg
-guessing_signs_only,partial knowledge,0.5421804181490326,720,logreg
-guessing_signs_only,full knowledge,0.5841549295774648,732,logreg
-correct_top_length_only,all,0.5161132149563553,2175,logreg
-correct_top_length_only,no knowledge,0.5904849381431567,723,logreg
-correct_top_length_only,partial knowledge,0.4758942930942054,720,logreg
-correct_top_length_only,full knowledge,0.4289052496798976,732,logreg
-all_positions_lengths_only,all,0.5307084237592244,2175,logreg
-all_positions_lengths_only,no knowledge,0.5713751564709899,723,logreg
-all_positions_lengths_only,partial knowledge,0.5171365563623959,720,logreg
-all_positions_lengths_only,full knowledge,0.49558258642765685,732,logreg
-hidden,all,0.7646698819641862,2175,logreg
-hidden,no knowledge,0.5636369547900444,723,logreg
-hidden,partial knowledge,0.6982552755982261,720,logreg
-hidden,full knowledge,0.7836747759282969,732,logreg
-hidden+guessing_signs,all,0.7648307164654843,2175,logreg
-hidden+guessing_signs,no knowledge,0.5656934306569342,723,logreg
-hidden+guessing_signs,partial knowledge,0.7013012330035577,720,logreg
-hidden+guessing_signs,full knowledge,0.7782330345710627,732,logreg
-hidden+all_positions_lengths,all,0.7641445588852707,2175,logreg
-hidden+all_positions_lengths,no knowledge,0.5665306520572887,723,logreg
-hidden+all_positions_lengths,partial knowledge,0.7061260295336029,720,logreg
-hidden+all_positions_lengths,full knowledge,0.7716389244558259,732,logreg
+paper,all,0.8960986133042158,2610,logreg
+paper,no knowledge,0.8562342114760016,870,logreg
+paper,partial knowledge,0.8728854322074662,870,logreg
+paper,full knowledge,0.9319222938581609,870,logreg
+paper+guessing_signs,all,0.9005580788714165,2610,logreg
+paper+guessing_signs,no knowledge,0.8611286539155539,870,logreg
+paper+guessing_signs,partial knowledge,0.8768801819649277,870,logreg
+paper+guessing_signs,full knowledge,0.9354428232100441,870,logreg
+paper+correct_top,all,0.9021155917006305,2610,logreg
+paper+correct_top,no knowledge,0.8639987820281485,870,logreg
+paper+correct_top,partial knowledge,0.8831087305663576,870,logreg
+paper+correct_top,full knowledge,0.9308194774346793,870,logreg
+paper+correct_length,all,0.8990098924663299,2610,logreg
+paper+correct_length,no knowledge,0.8586983489714906,870,logreg
+paper+correct_length,partial knowledge,0.8789101670457602,870,logreg
+paper+correct_length,full knowledge,0.9431201221581269,870,logreg
+paper+correct_first,all,0.9008701553710519,2610,logreg
+paper+correct_first,no knowledge,0.8623691808011549,870,logreg
+paper+correct_first,partial knowledge,0.881339627102339,870,logreg
+paper+correct_first,full knowledge,0.9313284696301324,870,logreg
+paper+correct_top_length,all,0.9043094536222039,2610,logreg
+paper+correct_top_length,no knowledge,0.8658144622879825,870,logreg
+paper+correct_top_length,partial knowledge,0.8867610732017512,870,logreg
+paper+correct_top_length,full knowledge,0.941041737360027,870,logreg
+paper+all_positions,all,0.902258357731498,2610,logreg
+paper+all_positions,no knowledge,0.8644949927823892,870,logreg
+paper+all_positions,partial knowledge,0.8835734259463073,870,logreg
+paper+all_positions,full knowledge,0.9306073973532406,870,logreg
+paper+all_lengths,all,0.8984926346359,2610,logreg
+paper+all_lengths,no knowledge,0.8583769397329483,870,logreg
+paper+all_lengths,partial knowledge,0.8777361997700981,870,logreg
+paper+all_lengths,full knowledge,0.9418052256532066,870,logreg
+paper+all_positions_lengths,all,0.9042377118981497,2610,logreg
+paper+all_positions_lengths,no knowledge,0.8663557831107903,870,logreg
+paper+all_positions_lengths,partial knowledge,0.8879431930279388,870,logreg
+paper+all_positions_lengths,full knowledge,0.9388361045130641,870,logreg
+guessing_signs_only,all,0.557159859931458,2610,logreg
+guessing_signs_only,no knowledge,0.5276609301696139,870,logreg
+guessing_signs_only,partial knowledge,0.5405997016166508,870,logreg
+guessing_signs_only,full knowledge,0.6002502544960976,870,logreg
+correct_top_length_only,all,0.5123862086579347,2610,logreg
+correct_top_length_only,no knowledge,0.5863293937206784,870,logreg
+correct_top_length_only,partial knowledge,0.4671126111804078,870,logreg
+correct_top_length_only,full knowledge,0.45092466915507295,870,logreg
+all_positions_lengths_only,all,0.5283365461668755,2610,logreg
+all_positions_lengths_only,no knowledge,0.5740199837603752,870,logreg
+all_positions_lengths_only,partial knowledge,0.508694695135373,870,logreg
+all_positions_lengths_only,full knowledge,0.4932558534102477,870,logreg
+hidden,all,0.7684923261464865,2610,logreg
+hidden,no knowledge,0.5639999097798629,870,logreg
+hidden,partial knowledge,0.7103235747303545,870,logreg
+hidden,full knowledge,0.8013657957244655,870,logreg
+hidden+guessing_signs,all,0.7684801300533973,2610,logreg
+hidden+guessing_signs,no knowledge,0.5657704799711296,870,logreg
+hidden+guessing_signs,partial knowledge,0.7131362046616283,870,logreg
+hidden+guessing_signs,full knowledge,0.7969121140142519,870,logreg
+hidden+all_positions_lengths,all,0.7673839165098513,2610,logreg
+hidden+all_positions_lengths,no knowledge,0.5668643991338866,870,logreg
+hidden+all_positions_lengths,partial knowledge,0.7157613259308175,870,logreg
+hidden+all_positions_lengths,full knowledge,0.786180861893451,870,logreg

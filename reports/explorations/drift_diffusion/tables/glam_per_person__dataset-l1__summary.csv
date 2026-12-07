@@ -1,0 +1,3 @@
+condition,n_people,n_gaze_better,median_gamma,n_gamma_0,n_gamma_1,median_gaze_sensitivity,median_sigma
+hunters,180,139,0.38955984584158787,3,12,6.11343162842764,0.24890353824179332
+gatherers,180,146,0.3316836550026327,4,7,8.894757379445728,0.22828377559878016

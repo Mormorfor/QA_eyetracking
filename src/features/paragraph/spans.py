@@ -10,7 +10,8 @@ code (`area_metrics.py`, `reading_times.py`):
 
 The paragraph fixation report is read once (`fixations.load_fixations`) and
 used for the pupil baseline -- each trial's own, from its fixations on this
-screen -- the visit counts and the reading times.
+screen -- the first-encounter pupil size, the visit counts and the reading
+times.
 
 `save_paragraph_features` builds the table and saves it to
 `features/paragraph_spans.csv`. The answer-screen pipeline reads nothing from
@@ -35,7 +36,7 @@ from src.config.datasets import (
 from src.features import area_metrics as am
 from src.features.fixations import load_fixations, match_key_types
 from src.features.sequences import build_area_sequences
-from src.features.pupil import compute_trial_pupil_stats, prepare_screen_pupil
+from src.features.pupil import compute_trial_pupil_stats, add_zscored_pupil_columns
 from src.features.reading_times import build_screen_rt_tfd
 from src.features.build import build_area_metric_pivot
 
@@ -47,9 +48,6 @@ SPAN_COL = PARAGRAPH_SCREEN.area_col
 SPANS = PARAGRAPH_SCREEN.regions
 
 QUESTION_PREVIEW_COL = C.QUESTION_PREVIEW_COLUMN
-
-# The raw pupil columns both screens z-score (defined in config/screens.py).
-_PUPIL_RAW_COLS = PUPIL_RAW_COLS
 
 # The 14 columns of the paragraph word report this pipeline reads. The report is
 # 5.6 GB; reading all of it would need well over 12 GB of memory, so only these
@@ -63,7 +61,7 @@ IA_USECOLS = [
     C.IA_FIXATIONS_COUNT,
     C.IA_FIRST_FIXATION_DURATION,
     QUESTION_PREVIEW_COL,
-    *_PUPIL_RAW_COLS,
+    *PUPIL_RAW_COLS,  # the raw pupil columns both screens z-score
     # needed by reading_times.compute_reading_times for the span-based RT
     C.IA_FIRST_FIXATION_TIME,
     C.IA_LAST_FIXATION_TIME,
@@ -96,9 +94,10 @@ def prepare_paragraph_ia(
     pupil_stats: pd.DataFrame,
 ) -> pd.DataFrame:
     """Turn the paragraph word columns into numbers and add z-scored pupil
-    columns, using this screen's own per-trial baseline. See
-    `pupil.prepare_screen_pupil`."""
-    return prepare_screen_pupil(paragraph_ia, pupil_stats, _PUPIL_RAW_COLS)
+    columns, using this screen's own per-trial baseline, with the same function
+    as the answer screen (`pupil.add_zscored_pupil_columns`)."""
+    out = am.coerce_ia_columns(paragraph_ia)
+    return add_zscored_pupil_columns(out, pupil_stats, screen_label="paragraph screen")
 
 
 def span_visit_counts(
@@ -140,16 +139,21 @@ def span_visit_counts(
 def build_span_metrics(
     df: pd.DataFrame,
     fixations: pd.DataFrame,
+    pupil_stats: pd.DataFrame,
     verbose: bool = True,
 ) -> pd.DataFrame:
     """Every per-area measurement for the paragraph, one row per trial and part.
 
     Uses `area_metrics.build_area_metrics`, as the answer screen does, with this
-    screen's own visit counts.
+    screen's own visit counts, fixations and pupil baseline. No opening entry is
+    skipped for the first-encounter pupil size: this screen has no question.
     """
     return am.build_area_metrics(
         df,
         PARAGRAPH_SCREEN,
+        fixations=fixations,
+        pupil_stats=pupil_stats,
+        drop_leading_question=False,
         visit_counts=span_visit_counts(df, fixations, verbose=verbose),
         metric_cols=PARAGRAPH_METRIC_COLUMNS,
     )
@@ -233,7 +237,7 @@ def build_paragraph_features(
 
     prepared = prepare_paragraph_ia(paragraph_ia, pupil_stats)
 
-    span_metrics = build_span_metrics(prepared, fixations, verbose=verbose)
+    span_metrics = build_span_metrics(prepared, fixations, pupil_stats, verbose=verbose)
     features = build_area_metric_pivot(
         df=span_metrics, area_col=SPAN_COL, metric_cols=PARAGRAPH_METRIC_COLUMNS
     )

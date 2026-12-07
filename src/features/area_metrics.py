@@ -14,7 +14,7 @@ What is measured, per area:
     skip_rate                     share of words never looked at
     area_dwell_proportion         share of the trial's looking time
     mean_*_pupil_size(_z)         average pupil size during fixations
-    first_encounter_*_pupil_size  pupil size on the area's first fixated word
+    first_encounter_*_pupil_size  pupil size during the area's first fixation
                                   (see `first_encounter_pupil_size`)
 
 **Words nobody looked at are handled two ways, on purpose:**
@@ -67,7 +67,6 @@ def _group_cols(area_col: str) -> list[str]:
 def coerce_ia_columns(
     df: pd.DataFrame,
     *,
-    pupil: bool = False,
     inplace: bool = False,
 ) -> pd.DataFrame:
     """Turn the per-word measurement columns from report text into numbers.
@@ -81,9 +80,9 @@ def coerce_ia_columns(
       -- the report already writes 0 -- so nothing actually changes.)
     * first fixation duration -> NaN. A fixation of length zero does not exist,
       so "." cannot be read as a measurement.
-    * pupil columns -> NaN, for the same reason. Only when `pupil=True`: the
-      answer-screen pipeline has already converted and z-scored them by this
-      point, and must not convert them again.
+
+    The pupil columns are left alone: `pupil.add_zscored_pupil_columns` turns
+    them into numbers when it converts them to mm, on both screens.
 
     `inplace=True` changes the caller's frame instead of returning a copy; the
     answer-screen pipeline uses that so the numeric columns are what get saved.
@@ -100,15 +99,6 @@ def coerce_ia_columns(
         out[C.IA_FIRST_FIXATION_DURATION] = pd.to_numeric(
             out[C.IA_FIRST_FIXATION_DURATION], errors="coerce"
         )
-
-    if pupil:
-        for col in (
-            C.IA_MAX_FIX_PUPIL_SIZE,
-            C.IA_MIN_FIX_PUPIL_SIZE,
-            C.IA_AVERAGE_FIX_PUPIL_SIZE,
-        ):
-            if col in out.columns:
-                out[col] = pd.to_numeric(out[col], errors="coerce")
 
     return out
 
@@ -254,40 +244,64 @@ def first_encounter_pupil_size(
     df: pd.DataFrame,
     area_col: str,
     *,
+    fixations: pd.DataFrame,
+    pupil_stats: pd.DataFrame,
+    drop_leading_question: bool,
     include_raw: bool = True,
     include_z: bool = True,
 ) -> pd.DataFrame:
-    """Pupil size on the area's first word, by position, that was looked at.
+    """Pupil size during the first fixation in each area.
 
-    Takes the words of the area that were looked at, picks the one with the
-    lowest word number (`IA_ID`, i.e. first in reading order), and reports its
-    average pupil size over all its fixations.
+    The fixations are placed and put in time order exactly as for the fixation
+    sequence (`sequences.place_in_time_order`): each on the word it landed on,
+    else the word it landed nearest. So a fixation just outside an area that is
+    nearest one of its words counts as entering it, and an area can have a
+    value here while every one of its words counts as skipped.
 
-    Careful, the name suggests more than this does: it is the first word **by
-    position**, not the first word the participant looked at in time. On Study
-    1's answer screen the two are different words in about a third of areas.
+    With `drop_leading_question` (answer screen), a single opening entry on the
+    question is skipped as left over from the previous screen, as in the
+    sequence. The question's value is then its first look after that, and most
+    trials have none.
 
-    Words nobody looked at are left out (their first-fixation duration is NaN,
-    and `NaN > 0` is False).
+    The value is that one fixation's pupil size (`CURRENT_FIX_PUPIL`, its
+    average over the fixation), in mm and z-scored against the trial's own
+    baseline on this screen (`pupil_stats`, from
+    `pupil.compute_trial_pupil_stats`). An area with no fixation gets no row,
+    so it is NaN after the join. If the first fixation has no pupil reading,
+    the value is NaN: the next fixation is not used instead.
+
+    `df` is the screen's word table and `fixations` its fixation table
+    (`fixations.load_fixations`), including the pupil column.
     """
-    group = _group_cols(area_col)
-    mm_col = C.IA_AVERAGE_FIX_PUPIL_SIZE
-    z_col = f"{mm_col}_z"
+    from src.features.pupil import scale_pupil_area_to_mm, zscore_pupil_by_trial
+    from src.features.sequences import place_in_time_order
 
-    d = df[df[C.IA_FIRST_FIXATION_DURATION] > 0]
-    d = d.sort_values(list(TRIAL_ID_COLS) + [C.INTEREST_AREA_ID])
-    first = d.groupby(group, as_index=False).head(1)
+    group = _group_cols(area_col)
+    mm_col = C.FIRST_ENCOUNTER_AVG_PUPIL_SIZE
+    z_col = C.FIRST_ENCOUNTER_AVG_PUPIL_SIZE_Z
+
+    placed, _ = place_in_time_order(
+        df,
+        [area_col],
+        fixations=fixations,
+        drop_leading_question=drop_leading_question,
+        label="first encounter",
+        verbose=False,  # the fixation sequence prints the same counts
+    )
+    # `placed` is in time order within each trial, so the first row of each
+    # area is its first fixation.
+    first = placed.groupby(group, sort=False).head(1)
+    first = first[group].assign(
+        **{mm_col: scale_pupil_area_to_mm(first[C.CURRENT_FIX_PUPIL_SIZE]).to_numpy()}
+    )
+    out = zscore_pupil_by_trial(first, pupil_col=mm_col, stats=pupil_stats, out_col=z_col)
 
     out_cols = list(group)
-    rename: dict = {}
     if include_raw:
         out_cols.append(mm_col)
-        rename[mm_col] = C.FIRST_ENCOUNTER_AVG_PUPIL_SIZE
     if include_z:
         out_cols.append(z_col)
-        rename[z_col] = C.FIRST_ENCOUNTER_AVG_PUPIL_SIZE_Z
-
-    return first[out_cols].rename(columns=rename)
+    return out[out_cols]
 
 
 # ---------------------------------------------------------------------------
@@ -340,6 +354,10 @@ def visit_counts_from_sequence(
 def build_area_metrics(
     df: pd.DataFrame,
     scr,
+    *,
+    fixations: pd.DataFrame,
+    pupil_stats: pd.DataFrame,
+    drop_leading_question: bool,
     visit_counts: pd.DataFrame | None = None,
     metric_cols: Sequence[str] | None = None,
 ) -> pd.DataFrame:
@@ -348,6 +366,10 @@ def build_area_metrics(
     `scr` is a `config.screens.Screen` and says which screen this is. Includes
     the dwell-time totals, and pupil size in mm as well as z-scored. As a side
     effect, adds the per-word `area_skipped` flag to `df`.
+
+    `fixations` (the screen's fixation table), `pupil_stats` (its per-trial
+    pupil baseline) and `drop_leading_question` are for the first-encounter
+    pupil size; see `first_encounter_pupil_size`.
 
     `visit_counts` (how many times each area was entered) is passed in rather
     than computed here, because each screen builds it from a different sequence.
@@ -363,7 +385,12 @@ def build_area_metrics(
         skip_rate(df, scr.area_col, write_indicator=True),
         dwell_proportion(df, scr.area_col, keep_totals=True),
         mean_pupil_size(df, scr.area_col, include_raw=True, include_z=True),
-        first_encounter_pupil_size(df, scr.area_col, include_raw=True, include_z=True),
+        first_encounter_pupil_size(
+            df, scr.area_col,
+            fixations=fixations, pupil_stats=pupil_stats,
+            drop_leading_question=drop_leading_question,
+            include_raw=True, include_z=True,
+        ),
     ]
     if visit_counts is not None:
         parts.append(visit_counts)

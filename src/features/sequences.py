@@ -167,33 +167,30 @@ def compute_trial_mean_dwell_per_word(
 # ---------------------------------------------------------------------------
 
 
-def build_area_sequences(
+def place_in_time_order(
     df: pd.DataFrame,
     area_cols: Sequence[str],
     *,
     fixations: pd.DataFrame,
     drop_leading_question: bool = False,
+    label: str = "area sequences",
     verbose: bool = True,
-) -> pd.DataFrame:
-    """For each trial, the areas the eyes passed through, in time order.
-
-    Both screens use this. For each trial it:
+) -> tuple[pd.DataFrame, int]:
+    """Every fixation of `df`'s trials, placed on a word and in time order: the
+    fixations behind `build_area_sequences`, one row per fixation.
 
     1. places every fixation on a word with `fixations.place_fixations` -- the
        word it landed on, else the word it landed nearest -- and puts the
        fixations in time order;
-    2. merges fixations in a row on the same word into one entry, so there is
-       one entry per run of fixations on one word;
-    3. turns each entry into its area;
-    4. optionally (answer screen) drops a single opening entry on the question.
+    2. numbers the runs of fixations on one word in `entry`, from 1 within each
+       trial;
+    3. optionally (answer screen) leaves out the fixations of a single opening
+       entry on the question (`area_metrics.drop_leading_question_fixation`).
 
-    `area_cols` names the area column(s) to use. The answer screen passes two
-    -- area by meaning and by place -- and gets a list column for each; the
-    paragraph screen passes its one column. `df` is the screen's word table and
-    `fixations` its fixation table (`fixations.load_fixations`).
-
-    A fixation that cannot be placed at all (no word and no nearest word) is
-    left out, and the number left out is printed.
+    `df` is the screen's word table and `fixations` its fixation table
+    (`fixations.load_fixations`); every column of `fixations` is kept. A fixation
+    that cannot be placed at all (no word and no nearest word) is left out.
+    Returns the fixations and how many were left out that way.
     """
     from src.features import area_metrics as am
 
@@ -201,13 +198,7 @@ def build_area_sequences(
     area_cols = list(area_cols)
     trials = df[keys].drop_duplicates()
 
-    placed = place_fixations(
-        fixations[[Con.PARTICIPANT_ID, Con.TRIAL_ID] + SEQUENCE_FIXATION_COLUMNS],
-        df,
-        area_cols,
-        label="area sequences",
-        verbose=verbose,
-    )
+    placed = place_fixations(fixations, df, area_cols, label=label, verbose=verbose)
     # The fixations of `df`'s trials, each trial in time order.
     placed = placed.merge(trials, on=keys, how="inner")
     placed = placed.sort_values(keys + [Con.CURRENT_FIX_START], kind="mergesort")
@@ -221,14 +212,63 @@ def build_area_sequences(
     ].eq(placed[Con.PARTICIPANT_ID].shift())
     new_entry = ~(same_trial & word.eq(word.shift()))
     unplaced = int(word.isna().sum())
-    entries = placed[new_entry.to_numpy() & word.notna().to_numpy()]
+    placed = placed.assign(entry=new_entry.to_numpy())[word.notna().to_numpy()]
+    placed["entry"] = placed.groupby(keys, sort=False)["entry"].cumsum()
+
+    if drop_leading_question:
+        # The rule looks only at the first two entries of a trial.
+        heads = placed[placed["entry"] <= 2].drop_duplicates(keys + ["entry"])
+        first_two = heads.groupby(keys, sort=False)[area_cols[0]].agg(list)
+        dropped = [
+            key for key, labels in first_two.items()
+            if len(am.drop_leading_question_fixation(labels)[0]) < len(labels)
+        ]
+        in_dropped = placed.set_index(keys).index.isin(dropped)
+        placed = placed[~(in_dropped & (placed["entry"] == 1).to_numpy())]
+
+    return placed, unplaced
+
+
+def build_area_sequences(
+    df: pd.DataFrame,
+    area_cols: Sequence[str],
+    *,
+    fixations: pd.DataFrame,
+    drop_leading_question: bool = False,
+    verbose: bool = True,
+) -> pd.DataFrame:
+    """For each trial, the areas the eyes passed through, in time order.
+
+    Both screens use this. The fixations are placed, ordered and grouped into
+    entries by `place_in_time_order`, which also drops a single opening entry
+    on the question when `drop_leading_question` is set (answer screen). Each
+    entry -- a run of fixations on one word -- then becomes its area.
+
+    `area_cols` names the area column(s) to use. The answer screen passes two
+    -- area by meaning and by place -- and gets a list column for each; the
+    paragraph screen passes its one column. `df` is the screen's word table and
+    `fixations` its fixation table (`fixations.load_fixations`).
+
+    A fixation that cannot be placed at all (no word and no nearest word) is
+    left out, and the number left out is printed.
+    """
+    keys = [Con.TRIAL_ID, Con.PARTICIPANT_ID]
+    area_cols = list(area_cols)
+    trials = df[keys].drop_duplicates()
+
+    placed, unplaced = place_in_time_order(
+        df,
+        area_cols,
+        fixations=fixations[[Con.PARTICIPANT_ID, Con.TRIAL_ID] + SEQUENCE_FIXATION_COLUMNS],
+        drop_leading_question=drop_leading_question,
+        verbose=verbose,
+    )
+    entries = placed.drop_duplicates(keys + ["entry"])
     lists = entries.groupby(keys, sort=False)[area_cols].agg(list)
 
     rows = []
     for key in trials.itertuples(index=False, name=None):
         seqs = [list(lists.at[key, col]) if key in lists.index else [] for col in area_cols]
-        if drop_leading_question and seqs:
-            seqs = list(am.drop_leading_question_fixation(seqs[0], *seqs[1:]))
         row = dict(zip(keys, key))
         row.update({col: seq for col, seq in zip(area_cols, seqs)})
         rows.append(row)

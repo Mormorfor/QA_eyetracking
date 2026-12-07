@@ -9,9 +9,10 @@
 
 The first two take the press times from the button-press table
 (`button_clicks_data.csv`, see `ingest/clicks.py`) and the fixations from the
-fixation report, placed on words by `fixations.place_fixations`. The third comes
-from the word table alone, with no button times. They are built differently, so
-they need not agree.
+fixation report, placed on words by `fixations.place_fixations`. The third uses
+no button times: it is the last answer in the trial's fixation sequence, which
+places fixations by the same rule. So the three agree on where each fixation
+was; they differ only in which fixation they look at.
 """
 
 import sys
@@ -100,46 +101,49 @@ def compute_last_area_labels(
 
 
 # ---------------------------------------------------------------------------
-# Registry entry: the last answer looked at, from the word table alone
+# Registry entry: the last answer looked at, from the fixation sequence
 # ---------------------------------------------------------------------------
 
 
 def create_last_area_and_location_visited(df: pd.DataFrame) -> pd.DataFrame:
     """The last ANSWER looked at in each trial, by meaning and by place.
 
-    Among the trial's answer words, takes the one whose last fixation started
-    latest. The question is ignored, so if the very last look was at the
-    question, this is the last answer before it.
+    Read from the end of the trial's fixation sequences, `fix_by_label` and
+    `fix_by_loc` (`sequences.create_fixation_sequence_tags`). So a fixation
+    counts where `fixations.place_fixations` puts it: on the word it landed on,
+    else on the nearest word. The question is skipped, so if the very last look
+    was at the question, this is the last answer before it.
 
-    Careful: a word nobody looked at has last-fixation time "." and counts as
-    0. So in a trial where no answer word was looked at, all are tied at 0 and
-    one is picked arbitrarily -- the trial still gets an answer it never looked
-    at. This happens on 28 Study 1 trials and 1 Study 2 trial.
+    Both columns are missing on a trial with no fixation placed on any answer.
+    The number of such trials is printed.
     """
-    df_local = df.copy()
+    keys = [C.TRIAL_ID, C.PARTICIPANT_ID]
+    trials = df.drop_duplicates(subset=keys)
 
-    df_local[C.IA_LAST_FIXATION_TIME] = (
-        df_local[C.IA_LAST_FIXATION_TIME].replace(".", 0).astype(int)
+    rows = []
+    for key, labels, locs in zip(
+        trials[keys].itertuples(index=False, name=None),
+        trials[C.FIX_SEQUENCE_BY_LABEL],
+        trials[C.FIX_SEQUENCE_BY_LOCATION],
+    ):
+        # The two sequences have one entry per run of fixations on one word, in
+        # the same order, so entry i of one is entry i of the other.
+        assert len(labels) == len(locs), (
+            f"{key}: fix_by_label has {len(labels)} entries, fix_by_loc {len(locs)}"
+        )
+        answer_entries = [i for i, lab in enumerate(labels) if lab in C.ANSWER_AREAS]
+        if answer_entries:
+            i = answer_entries[-1]
+            rows.append((*key, labels[i], locs[i]))
+        else:
+            rows.append((*key, None, None))
+
+    out = pd.DataFrame(
+        rows, columns=keys + [C.LAST_VISITED_LABEL, C.LAST_VISITED_LOCATION]
     )
-
-    df_sorted = df_local.sort_values(
-        by=[C.TRIAL_ID, C.PARTICIPANT_ID, C.IA_LAST_FIXATION_TIME],
-        ascending=[True, True, False],
+    n_none = int(out[C.LAST_VISITED_LABEL].isna().sum())
+    print(
+        f"  last answer looked at: {n_none:,} of {len(out):,} trial(s) have no "
+        f"fixation on any answer; both columns left empty there"
     )
-
-    df_answers_only = df_sorted[df_sorted[C.AREA_LABEL_COLUMN].isin(C.ANSWER_AREAS)]
-
-    last_fix = df_answers_only.groupby(
-        [C.TRIAL_ID, C.PARTICIPANT_ID], as_index=False
-    ).head(1)
-
-    result = last_fix[
-        [C.TRIAL_ID, C.PARTICIPANT_ID, C.AREA_LABEL_COLUMN, C.AREA_SCREEN_LOCATION]
-    ].rename(
-        columns={
-            C.AREA_LABEL_COLUMN: C.LAST_VISITED_LABEL,
-            C.AREA_SCREEN_LOCATION: C.LAST_VISITED_LOCATION,
-        }
-    )
-
-    return result.reset_index(drop=True)
+    return out

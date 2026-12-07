@@ -1,31 +1,31 @@
 {
   "contingency_table": [
     [
-      2253,
-      420
+      2160,
+      428
     ],
     [
-      6196,
-      850
+      6289,
+      842
     ]
   ],
-  "odds_ratio": 0.7359010421470072,
-  "p_value": 2.7357866004332826e-06,
+  "odds_ratio": 0.6756790895838009,
+  "p_value": 2.34475296479979e-09,
   "counts": {
     "pattern_present": {
-      "correct": 2253,
-      "incorrect": 420,
-      "n": 2673
+      "correct": 2160,
+      "incorrect": 428,
+      "n": 2588
     },
     "pattern_absent": {
-      "correct": 6196,
-      "incorrect": 850,
-      "n": 7046
+      "correct": 6289,
+      "incorrect": 842,
+      "n": 7131
     }
   },
   "accuracies": {
-    "pattern_present": 0.8428731762065096,
-    "pattern_absent": 0.8793641782571672
+    "pattern_present": 0.8346213292117465,
+    "pattern_absent": 0.8819239938297574
   },
-  "delta_accuracy": -0.036491002050657584
+  "delta_accuracy": -0.047302664618010914
 }

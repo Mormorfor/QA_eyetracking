@@ -226,10 +226,10 @@ FUNCTION_REGISTRY = {
     },
     "create_first_encounter_pupil_size": {
         "callable": create_first_encounter_pupil_size,
+        # Reads the fixation report and the pupil baseline, which
+        # ingest/build.py::main passes in; from the word table only the words
+        # and their areas.
         "needs": [
-            C.IA_AVERAGE_FIX_PUPIL_SIZE,
-            f"{C.IA_AVERAGE_FIX_PUPIL_SIZE}_z",
-            C.IA_FIRST_FIXATION_DURATION,
             C.INTEREST_AREA_ID,
             *[C.TRIAL_ID, C.PARTICIPANT_ID, C.AREA_LABEL_COLUMN],
         ],
@@ -237,18 +237,6 @@ FUNCTION_REGISTRY = {
             "join_columns": [C.TRIAL_ID, C.PARTICIPANT_ID, C.AREA_LABEL_COLUMN]
         },
         "kind": "area",
-    },
-    "create_last_area_and_location_visited": {
-        "callable": create_last_area_and_location_visited,
-        "needs": [
-            C.IA_LAST_FIXATION_TIME,
-            C.AREA_LABEL_COLUMN,
-            C.AREA_SCREEN_LOCATION,
-            C.TRIAL_ID,
-            C.PARTICIPANT_ID,
-        ],
-        "default_kwargs": {"join_columns": [C.TRIAL_ID, C.PARTICIPANT_ID]},
-        "kind": "trial",
     },
     # Works from the fixation report (one row per fixation). main() loads that
     # report once and passes it in as `fix_path`.
@@ -266,6 +254,18 @@ FUNCTION_REGISTRY = {
             # The default report; main() replaces it with the one it loaded.
             "fix_path": FIX_ANSWERS_PATH,
         },
+        "kind": "trial",
+    },
+    # The last answer in the fixation sequences just above.
+    "create_last_area_and_location_visited": {
+        "callable": create_last_area_and_location_visited,
+        "needs": [
+            C.FIX_SEQUENCE_BY_LABEL,
+            C.FIX_SEQUENCE_BY_LOCATION,
+            C.TRIAL_ID,
+            C.PARTICIPANT_ID,
+        ],
+        "default_kwargs": {"join_columns": [C.TRIAL_ID, C.PARTICIPANT_ID]},
         "kind": "trial",
     },
     "create_simplified_fixation_tags": {
@@ -672,9 +672,8 @@ def generate_new_row_features(
     # numeric columns no matter which ones you choose to run.
     #
     # It changes the frame in place on purpose: the numeric columns are what the
-    # saved word table should hold. Pupil columns are left alone (the default
-    # `pupil=False`) because an earlier row feature has already converted them to
-    # millimetres and z-scored them.
+    # saved word table should hold. Pupil columns are left alone: an earlier row
+    # feature has already converted them to millimetres and z-scored them.
     am.coerce_ia_columns(result_df, inplace=True)
 
     for func, func_kwargs in functions:
@@ -877,13 +876,13 @@ _PRODUCES = {
         C.NUM_LOC_VISITS: "area",
     },
     # -- trial features: one value per trial
-    "create_last_area_and_location_visited": {
-        C.LAST_VISITED_LABEL: "trial",
-        C.LAST_VISITED_LOCATION: "trial",
-    },
     "create_fixation_sequence_tags": {
         C.FIX_SEQUENCE_BY_LABEL: "trial",
         C.FIX_SEQUENCE_BY_LOCATION: "trial",
+    },
+    "create_last_area_and_location_visited": {
+        C.LAST_VISITED_LABEL: "trial",
+        C.LAST_VISITED_LOCATION: "trial",
     },
     "create_simplified_fixation_tags": {
         C.SIMPLIFIED_FIX_SEQ_BY_LABEL: "trial",

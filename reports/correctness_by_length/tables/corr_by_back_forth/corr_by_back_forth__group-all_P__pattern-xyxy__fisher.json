@@ -1,0 +1,31 @@
+{
+  "contingency_table": [
+    [
+      923,
+      304
+    ],
+    [
+      15416,
+      2793
+    ]
+  ],
+  "odds_ratio": 0.550081895433316,
+  "p_value": 1.7005203118967842e-16,
+  "counts": {
+    "pattern_present": {
+      "correct": 923,
+      "incorrect": 304,
+      "n": 1227
+    },
+    "pattern_absent": {
+      "correct": 15416,
+      "incorrect": 2793,
+      "n": 18209
+    }
+  },
+  "accuracies": {
+    "pattern_present": 0.752241238793806,
+    "pattern_absent": 0.8466143116041518
+  },
+  "delta_accuracy": -0.09437307281034579
+}

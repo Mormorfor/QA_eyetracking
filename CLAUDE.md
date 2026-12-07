@@ -5,7 +5,7 @@ being prepared for publication and for public release alongside the paper.
 
 **Where it stands (Nov 2026):** the project set out to predict whether a participant will
 select the *correct* answer from their eye movements over the answer options, and to read the
-model's probability as their confidence. Study 2 did not support that reading: the model reads
+model's probability as their confidence / internal knowledge state. Study 2 did not support that reading: the model reads
 the choice being made rather than knowledge. The project is now exploring the answer screen as a
 value-based decision (gaze cascade, gaze-weighted diffusion models). See
 `docs/research-context.md`.
@@ -78,9 +78,8 @@ this specific codebase. Both are loaded with this file.
 | `docs/findings.md` | ⚠️ **UNVERIFIED** — the results, their latest numbers and where they are saved. **Not checked by Diana; do not quote from it.** Its change log is where every change that moves a result is recorded |
 | `docs/glossary.md` | columns, grains, areas, metrics, contrasts, CV regimes, and (§14) the decision-making terms |
 | `docs/data-pipeline.md` | four datasets, four stages, build order |
-| `docs/code-walkthrough.md` | a guided route through `src/` |
 | `docs/todo-low-priority.md` | items left open from the cleanup, one line each. Low priority: a new main todo is to come |
-| `docs/archive/` | not maintained: the restructure record, the old todo lists, the decision notes, and the old versions of rewritten docs. **T-numbers** in code comments (T3.21, T5.5 …) refer to `docs/archive/restructure/todo.md` |
+| `docs/archive/` | not maintained: the restructure record, the old todo lists, the decision notes, the old versions of rewritten docs, and docs no longer needed. **T-numbers** in code comments (T3.21, T5.5 …) refer to `docs/archive/restructure/todo.md` |
 
 **Next to the code:**
 

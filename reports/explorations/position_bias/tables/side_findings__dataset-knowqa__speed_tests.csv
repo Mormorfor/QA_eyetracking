@@ -1,4 +1,4 @@
 subset,test,n_trials,statistic,df,p
-no knowledge,choices at the top: the same share in each third of decision times,625,4.630428233465721,2,0.09874503877335036
-partial knowledge,choices at the top: the same share in each third of decision times,620,4.987235638854461,2,0.08261055522206431
-full knowledge,choices at the top: the same share in each third of decision times,640,4.101026192031483,2,0.128668867164648
+no knowledge,choices at the top: the same share in each third of decision times,870,2.801973406109329,2,0.24635376596583825
+partial knowledge,choices at the top: the same share in each third of decision times,870,8.458328837437227,2,0.014564555335184085
+full knowledge,choices at the top: the same share in each third of decision times,870,4.557052545122189,2,0.10243505688625644

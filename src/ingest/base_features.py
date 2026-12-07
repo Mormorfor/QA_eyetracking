@@ -178,7 +178,9 @@ def add_IA_screen_location(df: pd.DataFrame) -> pd.DataFrame:
         .groupby([C.TRIAL_ID, C.PARTICIPANT_ID], group_keys=False)
         .apply(assign_area)
     )
-    return _reconcile_area_with_geometry(df_area_split)
+    # The grouping above needs the trial ids in the index. They go back to being
+    # columns here, as they came in, so the next row features see the same shape.
+    return _reconcile_area_with_geometry(df_area_split).reset_index()
 
 
 def add_IA_answer_label(df: pd.DataFrame) -> pd.DataFrame:

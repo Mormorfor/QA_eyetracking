@@ -80,7 +80,7 @@ saving the numbers behind it: the `tables=` argument is required.
 
 ---
 
-### Stop 3 — Raw recordings become tidy words · `src/ingest/` (3,490 lines)
+### Stop 3 — Raw recordings become tidy words · `src/ingest/` (3,337 lines)
 
 This is where the eye tracker's exports get cleaned up.
 
@@ -89,9 +89,9 @@ Read in this order:
 2. `geometry.py` (129) — works out which screen area each word is in, from where it sits on the
    screen. Small and worth understanding. Where this disagrees with counting words in the stored
    texts, position wins and the correction is printed.
-3. `build.py` (524) — the conductor. It reads the two raw reports, once each, and calls
+3. `build.py` (521) — the conductor. It reads the two raw reports, once each, and calls
    everything else in order.
-4. `registry.py` (946) + `base_features.py` (266) — the list of measurements and how they're
+4. `registry.py` (946) + `base_features.py` (268) — the list of measurements and how they're
    built. **Read `registry.py` properly.** Each feature is one entry: the function that builds
    it, the columns it reads (`needs`), and whether it works per word, per area or per trial. A
    second list, `_PRODUCES`, says which columns each feature adds, and that decides which of the
@@ -110,12 +110,12 @@ columns).
 
 ---
 
-### Stop 4 — Words become one row per trial · `src/features/` (3,860 lines)
+### Stop 4 — Words become one row per trial · `src/features/` (3,886 lines)
 
 **This is the most important stop, and where I'd spend the most time.** Every number the model
 sees is made here.
 
-1. `area_metrics.py` (421) — the per-area measurements: how long each area was looked at, how
+1. `area_metrics.py` (451) — the per-area measurements: how long each area was looked at, how
    many fixations, what share of its words were skipped, pupil size. Read this one slowly.
 2. `fixations.py` (184) — reads a fixation report, and puts each fixation on a word: the word it
    landed on, or the nearest one. Short. Everything that needs single fixations — the next two
@@ -124,17 +124,17 @@ sees is made here.
 3. `reading_times.py` (339) — three different ways of timing an area: total fixation time, time
    spent on visits to it, and first look to last look. Read the top of the file first; the three
    are easy to mix up.
-4. `sequences.py` (485) — turns fixations into a sequence of areas, like "A, B, A, C", and a few
+4. `sequences.py` (525) — turns fixations into a sequence of areas, like "A, B, A, C", and a few
    statistics of it.
 5. `strategies.py` (713) — the opening scan: the first four answers they look at, repeats included.
    Backs a whole section of the paper.
-6. `pupil.py` (295), `last_visited.py` (145), `preference.py` (133), `scope.py` (74) — smaller,
+6. `pupil.py` (212), `last_visited.py` (145), `preference.py` (157), `scope.py` (74) — smaller,
    each does one thing.
 7. `build.py` (775) — assembles all of the above into the final table. Read it **last**, once you
    know what it's assembling. It measures nothing new from the eye data: it turns the per-area
    values into columns, compares the correct answer with the wrong ones, and joins everything on
    the trial.
-8. `paragraph/spans.py` (285) — the same measurements, but over the paragraph screen instead.
+8. `paragraph/spans.py` (292) — the same measurements, but over the paragraph screen instead.
 
 `src/checks.py` (58) belongs with this stop too: the check `build.py` runs before its joins, that
 every trial has exactly one match.

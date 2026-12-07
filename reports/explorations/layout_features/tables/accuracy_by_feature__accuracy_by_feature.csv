@@ -15,45 +15,45 @@ Study 1,log2_words_rel__correct,longest third,6479,0.841642228739003
 Study 1,log2_words_rel__selected,shortest third,6488,0.8492601726263872
 Study 1,log2_words_rel__selected,middle third,6536,0.8447062423500612
 Study 1,log2_words_rel__selected,longest third,6412,0.8278228321896444
-no knowledge,at_top__correct,0,524,0.3435114503816794
-no knowledge,at_top__correct,1,199,0.4723618090452261
-no knowledge,reached_first__correct,0,526,0.33840304182509506
-no knowledge,reached_first__correct,1,197,0.4873096446700508
-no knowledge,at_top__selected,0,499,0.36072144288577157
-no knowledge,at_top__selected,1,224,0.41964285714285715
-no knowledge,reached_first__selected,0,495,0.3595959595959596
-no knowledge,reached_first__selected,1,228,0.42105263157894735
-no knowledge,log2_words_rel__correct,shortest third,241,0.31950207468879666
-no knowledge,log2_words_rel__correct,middle third,241,0.3983402489626556
-no knowledge,log2_words_rel__correct,longest third,241,0.4190871369294606
-no knowledge,log2_words_rel__selected,shortest third,241,0.36099585062240663
-no knowledge,log2_words_rel__selected,middle third,241,0.42738589211618255
-no knowledge,log2_words_rel__selected,longest third,241,0.34854771784232363
-partial knowledge,at_top__correct,0,547,0.8062157221206582
-partial knowledge,at_top__correct,1,173,0.791907514450867
-partial knowledge,reached_first__correct,0,540,0.8
-partial knowledge,reached_first__correct,1,180,0.8111111111111111
-partial knowledge,at_top__selected,0,552,0.7989130434782609
-partial knowledge,at_top__selected,1,168,0.8154761904761905
-partial knowledge,reached_first__selected,0,544,0.7941176470588235
-partial knowledge,reached_first__selected,1,176,0.8295454545454546
-partial knowledge,log2_words_rel__correct,shortest third,241,0.8132780082987552
-partial knowledge,log2_words_rel__correct,middle third,242,0.8347107438016529
-partial knowledge,log2_words_rel__correct,longest third,237,0.759493670886076
-partial knowledge,log2_words_rel__selected,shortest third,241,0.8215767634854771
-partial knowledge,log2_words_rel__selected,middle third,240,0.8166666666666667
-partial knowledge,log2_words_rel__selected,longest third,239,0.7698744769874477
-full knowledge,at_top__correct,0,566,0.9734982332155477
-full knowledge,at_top__correct,1,166,0.9578313253012049
-full knowledge,reached_first__correct,0,558,0.9695340501792115
-full knowledge,reached_first__correct,1,174,0.9712643678160919
-full knowledge,at_top__selected,0,569,0.968365553602812
-full knowledge,at_top__selected,1,163,0.9754601226993865
-full knowledge,reached_first__selected,0,557,0.9712746858168761
-full knowledge,reached_first__selected,1,175,0.9657142857142857
-full knowledge,log2_words_rel__correct,shortest third,244,0.9713114754098361
-full knowledge,log2_words_rel__correct,middle third,246,0.975609756097561
-full knowledge,log2_words_rel__correct,longest third,242,0.9628099173553719
-full knowledge,log2_words_rel__selected,shortest third,244,0.9713114754098361
-full knowledge,log2_words_rel__selected,middle third,245,0.9795918367346939
-full knowledge,log2_words_rel__selected,longest third,243,0.9588477366255144
+no knowledge,at_top__correct,0,637,0.34379905808477235
+no knowledge,at_top__correct,1,233,0.4592274678111588
+no knowledge,reached_first__correct,0,636,0.33962264150943394
+no knowledge,reached_first__correct,1,234,0.4700854700854701
+no knowledge,at_top__selected,0,604,0.36258278145695366
+no knowledge,at_top__selected,1,266,0.40225563909774437
+no knowledge,reached_first__selected,0,605,0.35702479338842974
+no knowledge,reached_first__selected,1,265,0.41509433962264153
+no knowledge,log2_words_rel__correct,shortest third,290,0.3137931034482759
+no knowledge,log2_words_rel__correct,middle third,290,0.3896551724137931
+no knowledge,log2_words_rel__correct,longest third,290,0.4206896551724138
+no knowledge,log2_words_rel__selected,shortest third,290,0.38275862068965516
+no knowledge,log2_words_rel__selected,middle third,291,0.41237113402061853
+no knowledge,log2_words_rel__selected,longest third,289,0.328719723183391
+partial knowledge,at_top__correct,0,653,0.8039816232771823
+partial knowledge,at_top__correct,1,217,0.7741935483870968
+partial knowledge,reached_first__correct,0,646,0.804953560371517
+partial knowledge,reached_first__correct,1,224,0.7723214285714286
+partial knowledge,at_top__selected,0,663,0.7918552036199095
+partial knowledge,at_top__selected,1,207,0.8115942028985508
+partial knowledge,reached_first__selected,0,662,0.7854984894259819
+partial knowledge,reached_first__selected,1,208,0.8317307692307693
+partial knowledge,log2_words_rel__correct,shortest third,290,0.8103448275862069
+partial knowledge,log2_words_rel__correct,middle third,290,0.8137931034482758
+partial knowledge,log2_words_rel__correct,longest third,290,0.7655172413793103
+partial knowledge,log2_words_rel__selected,shortest third,291,0.8213058419243986
+partial knowledge,log2_words_rel__selected,middle third,289,0.8027681660899654
+partial knowledge,log2_words_rel__selected,longest third,290,0.7655172413793103
+full knowledge,at_top__correct,0,679,0.9690721649484536
+full knowledge,at_top__correct,1,191,0.9633507853403142
+full knowledge,reached_first__correct,0,663,0.9668174962292609
+full knowledge,reached_first__correct,1,207,0.9710144927536232
+full knowledge,at_top__selected,0,680,0.9676470588235294
+full knowledge,at_top__selected,1,190,0.968421052631579
+full knowledge,reached_first__selected,0,661,0.9697428139183056
+full knowledge,reached_first__selected,1,209,0.9617224880382775
+full knowledge,log2_words_rel__correct,shortest third,290,0.9724137931034482
+full knowledge,log2_words_rel__correct,middle third,290,0.9689655172413794
+full knowledge,log2_words_rel__correct,longest third,290,0.9620689655172414
+full knowledge,log2_words_rel__selected,shortest third,291,0.9690721649484536
+full knowledge,log2_words_rel__selected,middle third,296,0.9831081081081081
+full knowledge,log2_words_rel__selected,longest third,283,0.950530035335689

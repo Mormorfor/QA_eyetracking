@@ -51,6 +51,26 @@ participant_id,level,share,by,subset
 4012,left,0.2653061224489796,position,no knowledge
 4012,right,0.2857142857142857,position,no knowledge
 4012,top,0.24489795918367346,position,no knowledge
+4014,bottom,0.30612244897959184,position,no knowledge
+4014,left,0.2653061224489796,position,no knowledge
+4014,right,0.2653061224489796,position,no knowledge
+4014,top,0.16326530612244897,position,no knowledge
+4016,bottom,0.16326530612244897,position,no knowledge
+4016,left,0.30612244897959184,position,no knowledge
+4016,right,0.16326530612244897,position,no knowledge
+4016,top,0.3673469387755102,position,no knowledge
+4017,bottom,0.2653061224489796,position,no knowledge
+4017,left,0.2653061224489796,position,no knowledge
+4017,right,0.20408163265306123,position,no knowledge
+4017,top,0.2653061224489796,position,no knowledge
+4018,bottom,0.12244897959183673,position,no knowledge
+4018,left,0.2857142857142857,position,no knowledge
+4018,right,0.24489795918367346,position,no knowledge
+4018,top,0.3469387755102041,position,no knowledge
+4019,bottom,0.22448979591836735,position,no knowledge
+4019,left,0.20408163265306123,position,no knowledge
+4019,right,0.32653061224489793,position,no knowledge
+4019,top,0.24489795918367346,position,no knowledge
 4000,1st,0.3,"order, complete scans",no knowledge
 4000,2nd,0.28,"order, complete scans",no knowledge
 4000,3rd,0.1,"order, complete scans",no knowledge
@@ -103,3 +123,23 @@ participant_id,level,share,by,subset
 4012,2nd,0.24489795918367346,"order, complete scans",no knowledge
 4012,3rd,0.24489795918367346,"order, complete scans",no knowledge
 4012,4th,0.22448979591836735,"order, complete scans",no knowledge
+4014,1st,0.2,"order, complete scans",no knowledge
+4014,2nd,0.3,"order, complete scans",no knowledge
+4014,3rd,0.35,"order, complete scans",no knowledge
+4014,4th,0.15,"order, complete scans",no knowledge
+4016,1st,0.35555555555555557,"order, complete scans",no knowledge
+4016,2nd,0.15555555555555556,"order, complete scans",no knowledge
+4016,3rd,0.17777777777777778,"order, complete scans",no knowledge
+4016,4th,0.3111111111111111,"order, complete scans",no knowledge
+4017,1st,0.2553191489361702,"order, complete scans",no knowledge
+4017,2nd,0.1702127659574468,"order, complete scans",no knowledge
+4017,3rd,0.2978723404255319,"order, complete scans",no knowledge
+4017,4th,0.2765957446808511,"order, complete scans",no knowledge
+4018,1st,0.3225806451612903,"order, complete scans",no knowledge
+4018,2nd,0.1935483870967742,"order, complete scans",no knowledge
+4018,3rd,0.25806451612903225,"order, complete scans",no knowledge
+4018,4th,0.22580645161290322,"order, complete scans",no knowledge
+4019,1st,0.14285714285714285,"order, complete scans",no knowledge
+4019,2nd,0.2653061224489796,"order, complete scans",no knowledge
+4019,3rd,0.24489795918367346,"order, complete scans",no knowledge
+4019,4th,0.3469387755102041,"order, complete scans",no knowledge

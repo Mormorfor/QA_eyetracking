@@ -11,7 +11,7 @@
       "quantiles"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:00:29"
+    "saved_at": "2026-12-07T14:25:03"
   },
   "decision_times__dataset-l1": {
     "plot": "decision_times",
@@ -25,7 +25,7 @@
       "quantiles"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:01:56"
+    "saved_at": "2026-12-07T14:25:14"
   },
   "ez_diffusion__dataset-knowqa": {
     "plot": "ez_diffusion",
@@ -40,7 +40,7 @@
       "medians"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:00:30"
+    "saved_at": "2026-12-07T14:25:04"
   },
   "ez_diffusion__dataset-l1": {
     "plot": "ez_diffusion",
@@ -55,7 +55,7 @@
       "medians"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:01:56"
+    "saved_at": "2026-12-07T14:25:15"
   },
   "first_last_look__dataset-knowqa": {
     "plot": "first_last_look",
@@ -69,7 +69,7 @@
       "rates"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:00:28"
+    "saved_at": "2026-12-07T14:25:02"
   },
   "first_last_look__dataset-l1": {
     "plot": "first_last_look",
@@ -83,7 +83,7 @@
       "rates"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:01:54"
+    "saved_at": "2026-12-07T14:25:13"
   },
   "gaze_bias__dataset-knowqa": {
     "plot": "gaze_bias",
@@ -97,7 +97,7 @@
       "binned"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:00:27"
+    "saved_at": "2026-12-07T14:25:01"
   },
   "gaze_bias__dataset-l1": {
     "plot": "gaze_bias",
@@ -111,7 +111,7 @@
       "binned"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:01:53"
+    "saved_at": "2026-12-07T14:25:12"
   },
   "gaze_cascade__dataset-knowqa": {
     "plot": "gaze_cascade",
@@ -126,7 +126,7 @@
       "onset"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:00:25"
+    "saved_at": "2026-12-07T14:25:00"
   },
   "gaze_cascade__dataset-l1": {
     "plot": "gaze_cascade",
@@ -141,7 +141,7 @@
       "onset"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:01:50"
+    "saved_at": "2026-12-07T14:25:09"
   },
   "gaze_cascade_by_condition__dataset-knowqa": {
     "plot": "gaze_cascade_by_condition",
@@ -155,7 +155,7 @@
       "chosen"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:00:26"
+    "saved_at": "2026-12-07T14:25:01"
   },
   "gaze_cascade_by_condition__dataset-l1": {
     "plot": "gaze_cascade_by_condition",
@@ -169,7 +169,7 @@
       "chosen"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:01:53"
+    "saved_at": "2026-12-07T14:25:12"
   },
   "glam_check__dataset-knowqa": {
     "plot": "glam_check",
@@ -185,7 +185,7 @@
       "rt_quantiles"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:00:40"
+    "saved_at": "2026-12-07T14:25:44"
   },
   "glam_check__dataset-l1": {
     "plot": "glam_check",
@@ -201,7 +201,39 @@
       "rt_quantiles"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:03:03"
+    "saved_at": "2026-12-07T14:27:10"
+  },
+  "glam_check_per_person__dataset-knowqa": {
+    "plot": "glam_check_per_person",
+    "facets": {
+      "dataset": "knowqa"
+    },
+    "produced_by": "src.explorations.drift_diffusion.glam.plot_glam_check",
+    "figure": "glam_check_per_person__dataset-knowqa.png",
+    "subdir": null,
+    "tables": [
+      "fits",
+      "gaze_bias",
+      "rt_quantiles"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T14:26:02"
+  },
+  "glam_check_per_person__dataset-l1": {
+    "plot": "glam_check_per_person",
+    "facets": {
+      "dataset": "l1"
+    },
+    "produced_by": "src.explorations.drift_diffusion.glam.plot_glam_check",
+    "figure": "glam_check_per_person__dataset-l1.png",
+    "subdir": null,
+    "tables": [
+      "fits",
+      "gaze_bias",
+      "rt_quantiles"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T14:28:51"
   },
   "glam_parameters__dataset-knowqa": {
     "plot": "glam_parameters",
@@ -215,7 +247,7 @@
       "parameters"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:00:41"
+    "saved_at": "2026-12-07T14:25:44"
   },
   "glam_parameters__dataset-l1": {
     "plot": "glam_parameters",
@@ -229,7 +261,37 @@
       "parameters"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:03:04"
+    "saved_at": "2026-12-07T14:27:10"
+  },
+  "glam_per_person__dataset-knowqa": {
+    "plot": "glam_per_person",
+    "facets": {
+      "dataset": "knowqa"
+    },
+    "produced_by": "src.explorations.drift_diffusion.glam.plot_people",
+    "figure": "glam_per_person__dataset-knowqa.png",
+    "subdir": null,
+    "tables": [
+      "people",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T14:26:03"
+  },
+  "glam_per_person__dataset-l1": {
+    "plot": "glam_per_person",
+    "facets": {
+      "dataset": "l1"
+    },
+    "produced_by": "src.explorations.drift_diffusion.glam.plot_people",
+    "figure": "glam_per_person__dataset-l1.png",
+    "subdir": null,
+    "tables": [
+      "people",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T14:28:51"
   },
   "visit_durations__dataset-knowqa": {
     "plot": "visit_durations",
@@ -243,7 +305,7 @@
       "durations"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:00:28"
+    "saved_at": "2026-12-07T14:25:03"
   },
   "visit_durations__dataset-l1": {
     "plot": "visit_durations",
@@ -257,6 +319,6 @@
       "durations"
     ],
     "source": null,
-    "saved_at": "2026-11-09T14:01:55"
+    "saved_at": "2026-12-07T14:25:14"
   }
 }

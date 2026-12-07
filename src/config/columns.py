@@ -278,9 +278,10 @@ MEAN_AVG_FIX_PUPIL_SIZE_Z = "mean_avg_fix_pupil_size_z"
 MEAN_MAX_FIX_PUPIL_SIZE_Z = "mean_max_fix_pupil_size_z"
 MEAN_MIN_FIX_PUPIL_SIZE_Z = "mean_min_fix_pupil_size_z"
 
-# Pupil size on the area's first word BY POSITION that was looked at (averaged
-# over that word's fixations), raw and z-scored. Despite the name, this is not
-# necessarily the first word looked at in time.
+# Pupil size during the first fixation in the area, in time, raw and z-scored
+# ("avg": the tracker's average over that one fixation). A fixation counts as
+# in the area by the fixation sequence's rule, nearest word included
+# (`area_metrics.first_encounter_pupil_size`).
 FIRST_ENCOUNTER_AVG_PUPIL_SIZE = "first_encounter_avg_pupil_size"
 FIRST_ENCOUNTER_AVG_PUPIL_SIZE_Z = "first_encounter_avg_pupil_size_z"
 

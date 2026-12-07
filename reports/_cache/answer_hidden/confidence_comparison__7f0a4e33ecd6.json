@@ -1,0 +1,11 @@
+{
+ "knowqa": "a294fdd06f1134c6",
+ "model_bins": 5,
+ "models": [
+  "select_1_plus_last_confirm",
+  "selected_deliberation"
+ ],
+ "n_boot": 2000,
+ "predictions": "2c1b13f1633caf9b",
+ "seed": 0
+}

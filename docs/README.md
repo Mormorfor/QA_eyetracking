@@ -11,8 +11,7 @@ What each file is for, and how far to trust it. Start with `research-context.md`
 | `conventions.md` | how Diana wants Claude to work | pointers updated 18 Nov 2026; no rule changed |
 | `pitfalls.md` | what will bite you in this codebase | unchanged |
 | `data-pipeline.md` | the four datasets and how they are built | unchanged |
-| `code-walkthrough.md` | a guided route through `src/` | unchanged |
-| `archive/` | the restructure record, the old todo lists, the decision notes, old versions of the rewritten files | not maintained; see `archive/README.md` |
+| `archive/` | the restructure record, the old todo lists, the decision notes, old versions of the rewritten files, docs no longer needed | not maintained; see `archive/README.md` |
 
 **T-numbers** (T3.21, T5.5 …) in code comments and older docs refer to items in
 `archive/restructure/todo.md`.
@@ -33,4 +32,4 @@ Done by Claude at Diana's request; every rewritten file still needs her review.
   outside `docs/`; the layout tree; where `PROJECT_ROOT` lives; one stale section number), `conventions.md` (pointers to moved files, one stale section number, a missing
   `docs/status.md` replaced by `archive/README.md`), `glossary.md` (§12 note, both FN/FP ratios,
   new §14).
-- **Unchanged:** `pitfalls.md`, `data-pipeline.md`, `code-walkthrough.md`.
+- **Unchanged:** `pitfalls.md`, `data-pipeline.md`.

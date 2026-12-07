@@ -31,6 +31,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import columns as C
+from src.config.screens import PUPIL_RAW_COLS
 from src.features import area_metrics as am
 
 # A trial is one participant x TRIAL_INDEX; the baseline is joined on both.
@@ -137,76 +138,34 @@ def zscore_pupil_by_trial(
     return out.drop(columns=["pupil_mean", "pupil_sd"])
 
 # ---------------------------------------------------------------------------
-# Preparing a screen's pupil columns, and the registry entries
+# A screen's pupil columns, and the registry entries
 # ---------------------------------------------------------------------------
 
 
-def prepare_screen_pupil(
-    df: pd.DataFrame,
-    pupil_stats: pd.DataFrame,
-    pupil_cols=None,
-    screen_label: str = "paragraph screen",
-) -> pd.DataFrame:
-    """Turn a screen's word columns into numbers, then convert the pupil
-    columns to mm and z-score them.
-
-    `pupil_stats` must be this screen's own per-trial baseline, from this
-    screen's fixations (`compute_trial_pupil_stats`). Used for the paragraph
-    screen.
-    """
-    from src.config.screens import PUPIL_RAW_COLS
-    from src.features import area_metrics as _am
-
-    cols = PUPIL_RAW_COLS if pupil_cols is None else pupil_cols
-    out = _am.coerce_ia_columns(df, pupil=True)
-    report_trials_without_sd(out, pupil_stats, screen_label)
-    for col in cols:
-        out[col] = scale_pupil_area_to_mm(out[col])
-        out = zscore_pupil_by_trial(
-            df=out,
-            pupil_col=col,
-            stats=pupil_stats,
-            out_col=f"{col}_z",
-        )
-    return out
-
 def add_zscored_pupil_columns(
     df: pd.DataFrame,
-    pupil_stats=None,
+    pupil_stats: pd.DataFrame,
+    screen_label: str = "answer screen",
 ) -> pd.DataFrame:
-    """Answer screen: convert the per-word pupil columns to mm and add `_z`
-    versions.
+    """Convert a screen's per-word pupil columns (`PUPIL_RAW_COLS`) to mm and
+    add `_z` versions. The mm values replace the raw ones in the same columns.
 
-    The mm values replace the raw ones in the same columns. `pupil_stats` is
-    required: this dataset's per-trial answer-screen baseline, which
-    `ingest/build.py::main` works out from the fixation report and passes in.
+    The same function for both screens. `pupil_stats` must be this screen's own
+    per-trial baseline, from this screen's fixations (`compute_trial_pupil_stats`):
+    for the answer screen `ingest/build.py::main` makes it and passes it in, for
+    the paragraph screen `paragraph/spans.py` does. `screen_label` only names
+    the screen in the printed count of trials without a usable SD.
     """
-    if pupil_stats is None:
-        raise ValueError(
-            "add_zscored_pupil_columns needs `pupil_stats`: the per-trial "
-            "baseline from THIS dataset's answer-screen fixations. main() passes "
-            "it in; a direct caller must make it with compute_trial_pupil_stats."
-        )
     out = df.copy()
-    out = out.reset_index()
-    report_trials_without_sd(out, pupil_stats, "answer screen")
-
-    pupil_cols = [
-        C.IA_MAX_FIX_PUPIL_SIZE,
-        C.IA_MIN_FIX_PUPIL_SIZE,
-        C.IA_AVERAGE_FIX_PUPIL_SIZE,
-    ]
-
-    for col in pupil_cols:
+    report_trials_without_sd(out, pupil_stats, screen_label)
+    for col in PUPIL_RAW_COLS:
         out[col] = scale_pupil_area_to_mm(out[col])
-
         out = zscore_pupil_by_trial(
             df=out,
             pupil_col=col,
             stats=pupil_stats,
             out_col=f"{col}_z",
         )
-
     return out
 
 
@@ -232,20 +191,22 @@ def create_mean_pupil_size_metrics(df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
-def create_first_encounter_pupil_size(df: pd.DataFrame) -> pd.DataFrame:
-    """Pupil size on each answer-screen area's first word, by position, that
-    was looked at -- in mm and z-scored.
+def create_first_encounter_pupil_size(
+    df: pd.DataFrame,
+    fixations: pd.DataFrame,
+    pupil_stats: pd.DataFrame,
+) -> pd.DataFrame:
+    """Pupil size during the first fixation in each answer-screen area, in mm
+    and z-scored. A single opening entry on the question is skipped, as in the
+    fixation sequence.
 
-    Not necessarily the first word looked at in time; see
-    `area_metrics.first_encounter_pupil_size`.
+    `ingest/build.py::main` passes in the fixation table and the per-trial
+    answer-screen baseline. See `area_metrics.first_encounter_pupil_size`.
     """
-    df_local = df.copy()
-
-    mm_col = C.IA_AVERAGE_FIX_PUPIL_SIZE
-    z_col = f"{mm_col}_z"
-    df_local[mm_col] = pd.to_numeric(df_local[mm_col], errors="coerce")
-    df_local[z_col] = pd.to_numeric(df_local[z_col], errors="coerce")
-
     return am.first_encounter_pupil_size(
-        df_local, C.AREA_LABEL_COLUMN, include_raw=True, include_z=True
+        df,
+        C.AREA_LABEL_COLUMN,
+        fixations=fixations,
+        pupil_stats=pupil_stats,
+        drop_leading_question=True,
     )

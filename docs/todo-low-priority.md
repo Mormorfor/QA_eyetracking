@@ -32,8 +32,10 @@ Written by Claude, 18 Nov 2026. Not reviewed by Diana.
 
 ## Checks and possible bugs
 
-- [ ] **T3.19** Cross-check `last_answer_area_visited_lbl` against its two click-based
-      siblings. Suspected bug; the column is not in the headline model.
+- [x] **T3.19** Cross-check `last_answer_area_visited_lbl` against its two click-based
+      siblings. Suspected bug; the column is not in the headline model. *Done 7 Dec 2026: it
+      skipped fixations next to the words; now read from the fixation sequence. Change log at
+      the end of `docs/findings.md`.*
 - [ ] **T1.6** Two implementations of the opening-scan strategy. *Check: the restructure map
       (§6.2) records this as done 2026-09-20/25, but `todo.md` was never updated.*
 - [ ] **T4.1** The text–answer analysis (`analyses/text_qa_relationship/`) can save its

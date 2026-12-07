@@ -19,11 +19,14 @@ def build_trial_level_location_table(
     if missing:
         raise KeyError(f"Missing required columns for trial table: {missing}")
 
-    trial_df = (
-        df[cols]
-        .drop_duplicates()
-        .dropna(subset=[last_loc_col, target_col])
-        .reset_index(drop=True)
+    trial_df = df[cols].drop_duplicates()
+    # A trial with no answer looked at has no last location, so it cannot be
+    # scored here. Say how many trials that leaves out.
+    n_before = len(trial_df)
+    trial_df = trial_df.dropna(subset=[last_loc_col, target_col]).reset_index(drop=True)
+    print(
+        f"answer location: {n_before - len(trial_df):,} of {n_before:,} trial(s) "
+        f"left out for a missing {last_loc_col} or {target_col}"
     )
     return trial_df
 

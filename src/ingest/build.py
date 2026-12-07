@@ -47,7 +47,7 @@ from src.features.pupil import compute_trial_pupil_stats
 from src.features.reading_times import build_rt_and_tfd
 from src.features.last_visited import compute_last_area_labels
 from src.ingest.readers import load_raw_answers_data
-from src.features.pupil import add_zscored_pupil_columns
+from src.features.pupil import add_zscored_pupil_columns, create_first_encounter_pupil_size
 from src.features.sequences import create_fixation_sequence_tags
 from src.ingest.registry import (
     add_base_features,
@@ -447,13 +447,15 @@ def main(
         ]
 
     # Work out each trial's average and SD of pupil size on the answer screen,
-    # from that trial's fixations, and give them to the pupil z-scoring feature
-    # (only if that feature is being run). Always computed from this run's
-    # fixations, never loaded from a file.
+    # from that trial's fixations, and give them to the two features that
+    # z-score pupil size (only those being run). The first-encounter feature
+    # also gets the fixation table, since it reads single fixations. Always
+    # computed from this run's fixations, never loaded from a file.
     #
     # The paragraph screen gets its own baseline, in features/paragraph/spans.py:
     # the two screens differ in brightness and in task.
-    if any(func is add_zscored_pupil_columns for func, _ in base_funcs):
+    pupil_funcs = (add_zscored_pupil_columns, create_first_encounter_pupil_size)
+    if any(func in pupil_funcs for func, _ in base_funcs + group_funcs):
         pupil_stats = compute_trial_pupil_stats(fixations_df)
         # Saved as a record of the baseline this run used.
         if save_auxiliary:
@@ -466,6 +468,12 @@ def main(
             if func is add_zscored_pupil_columns
             else (func, kwargs)
             for func, kwargs in base_funcs
+        ]
+        group_funcs = [
+            (func, {**kwargs, "fixations": fixations_df, "pupil_stats": pupil_stats})
+            if func is create_first_encounter_pupil_size
+            else (func, kwargs)
+            for func, kwargs in group_funcs
         ]
 
     processed = _process(

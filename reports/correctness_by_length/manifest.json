@@ -5,7 +5,7 @@
       "group": "all_participants",
       "pattern": "xyx"
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_back_and_forth_pattern",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_back_and_forth_pattern",
     "figure": "corr_by_back_forth__group-all_P__pattern-xyx.png",
     "subdir": "corr_by_back_forth",
     "tables": [
@@ -13,7 +13,23 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:52"
+    "saved_at": "2026-12-07T12:16:55"
+  },
+  "corr_by_back_forth__group-all_P__pattern-xyxy": {
+    "plot": "correctness_by_back_and_forth",
+    "facets": {
+      "group": "all_participants",
+      "pattern": "xyxy"
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_back_and_forth_pattern",
+    "figure": "corr_by_back_forth__group-all_P__pattern-xyxy.png",
+    "subdir": "corr_by_back_forth",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:17:23"
   },
   "corr_by_back_forth__group-gatherers__pattern-xyx": {
     "plot": "correctness_by_back_and_forth",
@@ -21,7 +37,7 @@
       "group": "gatherers",
       "pattern": "xyx"
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_back_and_forth_pattern",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_back_and_forth_pattern",
     "figure": "corr_by_back_forth__group-gatherers__pattern-xyx.png",
     "subdir": "corr_by_back_forth",
     "tables": [
@@ -29,7 +45,23 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:40"
+    "saved_at": "2026-12-07T12:16:43"
+  },
+  "corr_by_back_forth__group-gatherers__pattern-xyxy": {
+    "plot": "correctness_by_back_and_forth",
+    "facets": {
+      "group": "gatherers",
+      "pattern": "xyxy"
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_back_and_forth_pattern",
+    "figure": "corr_by_back_forth__group-gatherers__pattern-xyxy.png",
+    "subdir": "corr_by_back_forth",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:17:10"
   },
   "corr_by_back_forth__group-hunters__pattern-xyx": {
     "plot": "correctness_by_back_and_forth",
@@ -37,7 +69,7 @@
       "group": "hunters",
       "pattern": "xyx"
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_back_and_forth_pattern",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_back_and_forth_pattern",
     "figure": "corr_by_back_forth__group-hunters__pattern-xyx.png",
     "subdir": "corr_by_back_forth",
     "tables": [
@@ -45,7 +77,23 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:34"
+    "saved_at": "2026-12-07T12:16:36"
+  },
+  "corr_by_back_forth__group-hunters__pattern-xyxy": {
+    "plot": "correctness_by_back_and_forth",
+    "facets": {
+      "group": "hunters",
+      "pattern": "xyxy"
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_back_and_forth_pattern",
+    "figure": "corr_by_back_forth__group-hunters__pattern-xyxy.png",
+    "subdir": "corr_by_back_forth",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:17:03"
   },
   "corr_by_dwell_cont__group-all_P__bw-10__minn-10": {
     "plot": "correctness_by_trial_mean_dwell_continuous",
@@ -63,6 +111,23 @@
     "source": null,
     "saved_at": "2026-09-20T16:24:57"
   },
+  "corr_by_dwell_cont__group-all_P__bw-10__xmax-700__minn-0": {
+    "plot": "correctness_by_trial_mean_dwell_continuous",
+    "facets": {
+      "group": "all_participants",
+      "bw": 10.0,
+      "xmax": 700.0,
+      "minn": 0
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_trial_mean_dwell_continuous",
+    "figure": "corr_by_dwell_cont__group-all_P__bw-10__xmax-700__minn-0.png",
+    "subdir": "corr_by_dwell_cont",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:16:27"
+  },
   "corr_by_dwell_cont__group-gatherers__bw-10__minn-10": {
     "plot": "correctness_by_trial_mean_dwell_continuous",
     "facets": {
@@ -78,6 +143,23 @@
     ],
     "source": null,
     "saved_at": "2026-09-20T16:24:56"
+  },
+  "corr_by_dwell_cont__group-gatherers__bw-10__xmax-700__minn-0": {
+    "plot": "correctness_by_trial_mean_dwell_continuous",
+    "facets": {
+      "group": "gatherers",
+      "bw": 10.0,
+      "xmax": 700.0,
+      "minn": 0
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_trial_mean_dwell_continuous",
+    "figure": "corr_by_dwell_cont__group-gatherers__bw-10__xmax-700__minn-0.png",
+    "subdir": "corr_by_dwell_cont",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:16:27"
   },
   "corr_by_dwell_cont__group-hunters__bw-10__minn-10": {
     "plot": "correctness_by_trial_mean_dwell_continuous",
@@ -95,13 +177,30 @@
     "source": null,
     "saved_at": "2026-09-20T16:24:56"
   },
+  "corr_by_dwell_cont__group-hunters__bw-10__xmax-700__minn-0": {
+    "plot": "correctness_by_trial_mean_dwell_continuous",
+    "facets": {
+      "group": "hunters",
+      "bw": 10.0,
+      "xmax": 700.0,
+      "minn": 0
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_trial_mean_dwell_continuous",
+    "figure": "corr_by_dwell_cont__group-hunters__bw-10__xmax-700__minn-0.png",
+    "subdir": "corr_by_dwell_cont",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:16:26"
+  },
   "corr_by_dwell_thresh__group-all_P__threshold-100": {
     "plot": "correctness_by_trial_mean_dwell_threshold",
     "facets": {
       "group": "all_participants",
       "threshold": 100.0
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_trial_mean_dwell_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_trial_mean_dwell_threshold",
     "figure": "corr_by_dwell_thresh__group-all_P__threshold-100.png",
     "subdir": "corr_by_dwell_thresh",
     "tables": [
@@ -109,7 +208,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:55"
+    "saved_at": "2026-12-07T12:16:25"
   },
   "corr_by_dwell_thresh__group-all_P__threshold-50": {
     "plot": "correctness_by_trial_mean_dwell_threshold",
@@ -117,7 +216,7 @@
       "group": "all_participants",
       "threshold": 50.0
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_trial_mean_dwell_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_trial_mean_dwell_threshold",
     "figure": "corr_by_dwell_thresh__group-all_P__threshold-50.png",
     "subdir": "corr_by_dwell_thresh",
     "tables": [
@@ -125,7 +224,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:54"
+    "saved_at": "2026-12-07T12:16:24"
   },
   "corr_by_dwell_thresh__group-all_P__threshold-75": {
     "plot": "correctness_by_trial_mean_dwell_threshold",
@@ -133,7 +232,7 @@
       "group": "all_participants",
       "threshold": 75.0
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_trial_mean_dwell_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_trial_mean_dwell_threshold",
     "figure": "corr_by_dwell_thresh__group-all_P__threshold-75.png",
     "subdir": "corr_by_dwell_thresh",
     "tables": [
@@ -141,7 +240,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:55"
+    "saved_at": "2026-12-07T12:16:24"
   },
   "corr_by_dwell_thresh__group-gatherers__threshold-100": {
     "plot": "correctness_by_trial_mean_dwell_threshold",
@@ -149,7 +248,7 @@
       "group": "gatherers",
       "threshold": 100.0
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_trial_mean_dwell_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_trial_mean_dwell_threshold",
     "figure": "corr_by_dwell_thresh__group-gatherers__threshold-100.png",
     "subdir": "corr_by_dwell_thresh",
     "tables": [
@@ -157,7 +256,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:54"
+    "saved_at": "2026-12-07T12:16:24"
   },
   "corr_by_dwell_thresh__group-gatherers__threshold-50": {
     "plot": "correctness_by_trial_mean_dwell_threshold",
@@ -165,7 +264,7 @@
       "group": "gatherers",
       "threshold": 50.0
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_trial_mean_dwell_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_trial_mean_dwell_threshold",
     "figure": "corr_by_dwell_thresh__group-gatherers__threshold-50.png",
     "subdir": "corr_by_dwell_thresh",
     "tables": [
@@ -173,7 +272,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:53"
+    "saved_at": "2026-12-07T12:16:23"
   },
   "corr_by_dwell_thresh__group-gatherers__threshold-75": {
     "plot": "correctness_by_trial_mean_dwell_threshold",
@@ -181,7 +280,7 @@
       "group": "gatherers",
       "threshold": 75.0
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_trial_mean_dwell_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_trial_mean_dwell_threshold",
     "figure": "corr_by_dwell_thresh__group-gatherers__threshold-75.png",
     "subdir": "corr_by_dwell_thresh",
     "tables": [
@@ -189,7 +288,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:54"
+    "saved_at": "2026-12-07T12:16:23"
   },
   "corr_by_dwell_thresh__group-hunters__threshold-100": {
     "plot": "correctness_by_trial_mean_dwell_threshold",
@@ -197,7 +296,7 @@
       "group": "hunters",
       "threshold": 100.0
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_trial_mean_dwell_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_trial_mean_dwell_threshold",
     "figure": "corr_by_dwell_thresh__group-hunters__threshold-100.png",
     "subdir": "corr_by_dwell_thresh",
     "tables": [
@@ -205,7 +304,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:53"
+    "saved_at": "2026-12-07T12:16:23"
   },
   "corr_by_dwell_thresh__group-hunters__threshold-50": {
     "plot": "correctness_by_trial_mean_dwell_threshold",
@@ -213,7 +312,7 @@
       "group": "hunters",
       "threshold": 50.0
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_trial_mean_dwell_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_trial_mean_dwell_threshold",
     "figure": "corr_by_dwell_thresh__group-hunters__threshold-50.png",
     "subdir": "corr_by_dwell_thresh",
     "tables": [
@@ -221,7 +320,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:53"
+    "saved_at": "2026-12-07T12:16:22"
   },
   "corr_by_dwell_thresh__group-hunters__threshold-75": {
     "plot": "correctness_by_trial_mean_dwell_threshold",
@@ -229,7 +328,7 @@
       "group": "hunters",
       "threshold": 75.0
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_trial_mean_dwell_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_trial_mean_dwell_threshold",
     "figure": "corr_by_dwell_thresh__group-hunters__threshold-75.png",
     "subdir": "corr_by_dwell_thresh",
     "tables": [
@@ -237,7 +336,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:53"
+    "saved_at": "2026-12-07T12:16:23"
   },
   "corr_by_matching__group-all_P__mode-polarity__metric-dwell_prop": {
     "plot": "correctness_by_matching",
@@ -246,14 +345,14 @@
       "mode": "polarity",
       "metric": "area_dwell_proportion"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-polarity__metric-dwell_prop.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:23"
+    "saved_at": "2026-12-07T12:17:31"
   },
   "corr_by_matching__group-all_P__mode-polarity__metric-first_enc_pupil": {
     "plot": "correctness_by_matching",
@@ -262,14 +361,14 @@
       "mode": "polarity",
       "metric": "first_encounter_avg_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-polarity__metric-first_enc_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:25"
+    "saved_at": "2026-12-07T12:17:33"
   },
   "corr_by_matching__group-all_P__mode-polarity__metric-mean_avg_pupil": {
     "plot": "correctness_by_matching",
@@ -278,14 +377,14 @@
       "mode": "polarity",
       "metric": "mean_avg_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-polarity__metric-mean_avg_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:24"
+    "saved_at": "2026-12-07T12:17:32"
   },
   "corr_by_matching__group-all_P__mode-polarity__metric-mean_dwell": {
     "plot": "correctness_by_matching",
@@ -294,14 +393,14 @@
       "mode": "polarity",
       "metric": "mean_dwell_time"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-polarity__metric-mean_dwell.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:22"
+    "saved_at": "2026-12-07T12:17:30"
   },
   "corr_by_matching__group-all_P__mode-polarity__metric-mean_first_fix_dur": {
     "plot": "correctness_by_matching",
@@ -310,14 +409,14 @@
       "mode": "polarity",
       "metric": "mean_first_fixation_duration"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-polarity__metric-mean_first_fix_dur.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:23"
+    "saved_at": "2026-12-07T12:17:31"
   },
   "corr_by_matching__group-all_P__mode-polarity__metric-mean_fix_count": {
     "plot": "correctness_by_matching",
@@ -326,14 +425,14 @@
       "mode": "polarity",
       "metric": "mean_fixations_count"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-polarity__metric-mean_fix_count.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:22"
+    "saved_at": "2026-12-07T12:17:30"
   },
   "corr_by_matching__group-all_P__mode-polarity__metric-mean_max_pupil": {
     "plot": "correctness_by_matching",
@@ -342,14 +441,14 @@
       "mode": "polarity",
       "metric": "mean_max_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-polarity__metric-mean_max_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:24"
+    "saved_at": "2026-12-07T12:17:32"
   },
   "corr_by_matching__group-all_P__mode-polarity__metric-mean_min_pupil": {
     "plot": "correctness_by_matching",
@@ -358,14 +457,14 @@
       "mode": "polarity",
       "metric": "mean_min_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-polarity__metric-mean_min_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:24"
+    "saved_at": "2026-12-07T12:17:32"
   },
   "corr_by_matching__group-all_P__mode-polarity__metric-n_lbl_visits": {
     "plot": "correctness_by_matching",
@@ -374,14 +473,14 @@
       "mode": "polarity",
       "metric": "num_label_visits"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-polarity__metric-n_lbl_visits.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:25"
+    "saved_at": "2026-12-07T12:17:33"
   },
   "corr_by_matching__group-all_P__mode-polarity__metric-skip_rate": {
     "plot": "correctness_by_matching",
@@ -390,14 +489,14 @@
       "mode": "polarity",
       "metric": "skip_rate"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-polarity__metric-skip_rate.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:23"
+    "saved_at": "2026-12-07T12:17:31"
   },
   "corr_by_matching__group-all_P__mode-relative__metric-dwell_prop": {
     "plot": "correctness_by_matching",
@@ -406,14 +505,14 @@
       "mode": "relative",
       "metric": "area_dwell_proportion"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-relative__metric-dwell_prop.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:32"
+    "saved_at": "2026-12-07T12:17:40"
   },
   "corr_by_matching__group-all_P__mode-relative__metric-first_enc_pupil": {
     "plot": "correctness_by_matching",
@@ -422,14 +521,14 @@
       "mode": "relative",
       "metric": "first_encounter_avg_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-relative__metric-first_enc_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:34"
+    "saved_at": "2026-12-07T12:17:42"
   },
   "corr_by_matching__group-all_P__mode-relative__metric-mean_avg_pupil": {
     "plot": "correctness_by_matching",
@@ -438,14 +537,14 @@
       "mode": "relative",
       "metric": "mean_avg_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-relative__metric-mean_avg_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:33"
+    "saved_at": "2026-12-07T12:17:41"
   },
   "corr_by_matching__group-all_P__mode-relative__metric-mean_dwell": {
     "plot": "correctness_by_matching",
@@ -454,14 +553,14 @@
       "mode": "relative",
       "metric": "mean_dwell_time"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-relative__metric-mean_dwell.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:31"
+    "saved_at": "2026-12-07T12:17:39"
   },
   "corr_by_matching__group-all_P__mode-relative__metric-mean_first_fix_dur": {
     "plot": "correctness_by_matching",
@@ -470,14 +569,14 @@
       "mode": "relative",
       "metric": "mean_first_fixation_duration"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-relative__metric-mean_first_fix_dur.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:32"
+    "saved_at": "2026-12-07T12:17:39"
   },
   "corr_by_matching__group-all_P__mode-relative__metric-mean_fix_count": {
     "plot": "correctness_by_matching",
@@ -486,14 +585,14 @@
       "mode": "relative",
       "metric": "mean_fixations_count"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-relative__metric-mean_fix_count.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:31"
+    "saved_at": "2026-12-07T12:17:39"
   },
   "corr_by_matching__group-all_P__mode-relative__metric-mean_max_pupil": {
     "plot": "correctness_by_matching",
@@ -502,14 +601,14 @@
       "mode": "relative",
       "metric": "mean_max_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-relative__metric-mean_max_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:33"
+    "saved_at": "2026-12-07T12:17:41"
   },
   "corr_by_matching__group-all_P__mode-relative__metric-mean_min_pupil": {
     "plot": "correctness_by_matching",
@@ -518,14 +617,14 @@
       "mode": "relative",
       "metric": "mean_min_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-relative__metric-mean_min_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:34"
+    "saved_at": "2026-12-07T12:17:41"
   },
   "corr_by_matching__group-all_P__mode-relative__metric-n_lbl_visits": {
     "plot": "correctness_by_matching",
@@ -534,14 +633,14 @@
       "mode": "relative",
       "metric": "num_label_visits"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-relative__metric-n_lbl_visits.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:34"
+    "saved_at": "2026-12-07T12:17:42"
   },
   "corr_by_matching__group-all_P__mode-relative__metric-skip_rate": {
     "plot": "correctness_by_matching",
@@ -550,14 +649,14 @@
       "mode": "relative",
       "metric": "skip_rate"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-all_P__mode-relative__metric-skip_rate.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:32"
+    "saved_at": "2026-12-07T12:17:40"
   },
   "corr_by_matching__group-gatherers__mode-polarity__metric-dwell_prop": {
     "plot": "correctness_by_matching",
@@ -566,14 +665,14 @@
       "mode": "polarity",
       "metric": "area_dwell_proportion"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-polarity__metric-dwell_prop.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:20"
+    "saved_at": "2026-12-07T12:17:28"
   },
   "corr_by_matching__group-gatherers__mode-polarity__metric-first_enc_pupil": {
     "plot": "correctness_by_matching",
@@ -582,14 +681,14 @@
       "mode": "polarity",
       "metric": "first_encounter_avg_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-polarity__metric-first_enc_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:21"
+    "saved_at": "2026-12-07T12:17:29"
   },
   "corr_by_matching__group-gatherers__mode-polarity__metric-mean_avg_pupil": {
     "plot": "correctness_by_matching",
@@ -598,14 +697,14 @@
       "mode": "polarity",
       "metric": "mean_avg_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-polarity__metric-mean_avg_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:20"
+    "saved_at": "2026-12-07T12:17:28"
   },
   "corr_by_matching__group-gatherers__mode-polarity__metric-mean_dwell": {
     "plot": "correctness_by_matching",
@@ -614,14 +713,14 @@
       "mode": "polarity",
       "metric": "mean_dwell_time"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-polarity__metric-mean_dwell.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:19"
+    "saved_at": "2026-12-07T12:17:27"
   },
   "corr_by_matching__group-gatherers__mode-polarity__metric-mean_first_fix_dur": {
     "plot": "correctness_by_matching",
@@ -630,14 +729,14 @@
       "mode": "polarity",
       "metric": "mean_first_fixation_duration"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-polarity__metric-mean_first_fix_dur.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:19"
+    "saved_at": "2026-12-07T12:17:28"
   },
   "corr_by_matching__group-gatherers__mode-polarity__metric-mean_fix_count": {
     "plot": "correctness_by_matching",
@@ -646,14 +745,14 @@
       "mode": "polarity",
       "metric": "mean_fixations_count"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-polarity__metric-mean_fix_count.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:19"
+    "saved_at": "2026-12-07T12:17:27"
   },
   "corr_by_matching__group-gatherers__mode-polarity__metric-mean_max_pupil": {
     "plot": "correctness_by_matching",
@@ -662,14 +761,14 @@
       "mode": "polarity",
       "metric": "mean_max_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-polarity__metric-mean_max_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:20"
+    "saved_at": "2026-12-07T12:17:29"
   },
   "corr_by_matching__group-gatherers__mode-polarity__metric-mean_min_pupil": {
     "plot": "correctness_by_matching",
@@ -678,14 +777,14 @@
       "mode": "polarity",
       "metric": "mean_min_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-polarity__metric-mean_min_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:21"
+    "saved_at": "2026-12-07T12:17:29"
   },
   "corr_by_matching__group-gatherers__mode-polarity__metric-n_lbl_visits": {
     "plot": "correctness_by_matching",
@@ -694,14 +793,14 @@
       "mode": "polarity",
       "metric": "num_label_visits"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-polarity__metric-n_lbl_visits.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:21"
+    "saved_at": "2026-12-07T12:17:30"
   },
   "corr_by_matching__group-gatherers__mode-polarity__metric-skip_rate": {
     "plot": "correctness_by_matching",
@@ -710,14 +809,14 @@
       "mode": "polarity",
       "metric": "skip_rate"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-polarity__metric-skip_rate.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:20"
+    "saved_at": "2026-12-07T12:17:28"
   },
   "corr_by_matching__group-gatherers__mode-relative__metric-dwell_prop": {
     "plot": "correctness_by_matching",
@@ -726,14 +825,14 @@
       "mode": "relative",
       "metric": "area_dwell_proportion"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-relative__metric-dwell_prop.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:29"
+    "saved_at": "2026-12-07T12:17:37"
   },
   "corr_by_matching__group-gatherers__mode-relative__metric-first_enc_pupil": {
     "plot": "correctness_by_matching",
@@ -742,14 +841,14 @@
       "mode": "relative",
       "metric": "first_encounter_avg_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-relative__metric-first_enc_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:30"
+    "saved_at": "2026-12-07T12:17:38"
   },
   "corr_by_matching__group-gatherers__mode-relative__metric-mean_avg_pupil": {
     "plot": "correctness_by_matching",
@@ -758,14 +857,14 @@
       "mode": "relative",
       "metric": "mean_avg_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-relative__metric-mean_avg_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:29"
+    "saved_at": "2026-12-07T12:17:37"
   },
   "corr_by_matching__group-gatherers__mode-relative__metric-mean_dwell": {
     "plot": "correctness_by_matching",
@@ -774,14 +873,14 @@
       "mode": "relative",
       "metric": "mean_dwell_time"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-relative__metric-mean_dwell.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:28"
+    "saved_at": "2026-12-07T12:17:36"
   },
   "corr_by_matching__group-gatherers__mode-relative__metric-mean_first_fix_dur": {
     "plot": "correctness_by_matching",
@@ -790,14 +889,14 @@
       "mode": "relative",
       "metric": "mean_first_fixation_duration"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-relative__metric-mean_first_fix_dur.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:29"
+    "saved_at": "2026-12-07T12:17:37"
   },
   "corr_by_matching__group-gatherers__mode-relative__metric-mean_fix_count": {
     "plot": "correctness_by_matching",
@@ -806,14 +905,14 @@
       "mode": "relative",
       "metric": "mean_fixations_count"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-relative__metric-mean_fix_count.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:28"
+    "saved_at": "2026-12-07T12:17:36"
   },
   "corr_by_matching__group-gatherers__mode-relative__metric-mean_max_pupil": {
     "plot": "correctness_by_matching",
@@ -822,14 +921,14 @@
       "mode": "relative",
       "metric": "mean_max_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-relative__metric-mean_max_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:30"
+    "saved_at": "2026-12-07T12:17:38"
   },
   "corr_by_matching__group-gatherers__mode-relative__metric-mean_min_pupil": {
     "plot": "correctness_by_matching",
@@ -838,14 +937,14 @@
       "mode": "relative",
       "metric": "mean_min_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-relative__metric-mean_min_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:30"
+    "saved_at": "2026-12-07T12:17:38"
   },
   "corr_by_matching__group-gatherers__mode-relative__metric-n_lbl_visits": {
     "plot": "correctness_by_matching",
@@ -854,14 +953,14 @@
       "mode": "relative",
       "metric": "num_label_visits"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-relative__metric-n_lbl_visits.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:30"
+    "saved_at": "2026-12-07T12:17:38"
   },
   "corr_by_matching__group-gatherers__mode-relative__metric-skip_rate": {
     "plot": "correctness_by_matching",
@@ -870,14 +969,14 @@
       "mode": "relative",
       "metric": "skip_rate"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-gatherers__mode-relative__metric-skip_rate.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:29"
+    "saved_at": "2026-12-07T12:17:37"
   },
   "corr_by_matching__group-hunters__mode-polarity__metric-dwell_prop": {
     "plot": "correctness_by_matching",
@@ -886,14 +985,14 @@
       "mode": "polarity",
       "metric": "area_dwell_proportion"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-polarity__metric-dwell_prop.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:17"
+    "saved_at": "2026-12-07T12:17:26"
   },
   "corr_by_matching__group-hunters__mode-polarity__metric-first_enc_pupil": {
     "plot": "correctness_by_matching",
@@ -902,14 +1001,14 @@
       "mode": "polarity",
       "metric": "first_encounter_avg_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-polarity__metric-first_enc_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:18"
+    "saved_at": "2026-12-07T12:17:27"
   },
   "corr_by_matching__group-hunters__mode-polarity__metric-mean_avg_pupil": {
     "plot": "correctness_by_matching",
@@ -918,14 +1017,14 @@
       "mode": "polarity",
       "metric": "mean_avg_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-polarity__metric-mean_avg_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:17"
+    "saved_at": "2026-12-07T12:17:26"
   },
   "corr_by_matching__group-hunters__mode-polarity__metric-mean_dwell": {
     "plot": "correctness_by_matching",
@@ -934,14 +1033,14 @@
       "mode": "polarity",
       "metric": "mean_dwell_time"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-polarity__metric-mean_dwell.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:16"
+    "saved_at": "2026-12-07T12:17:25"
   },
   "corr_by_matching__group-hunters__mode-polarity__metric-mean_first_fix_dur": {
     "plot": "correctness_by_matching",
@@ -950,14 +1049,14 @@
       "mode": "polarity",
       "metric": "mean_first_fixation_duration"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-polarity__metric-mean_first_fix_dur.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:17"
+    "saved_at": "2026-12-07T12:17:25"
   },
   "corr_by_matching__group-hunters__mode-polarity__metric-mean_fix_count": {
     "plot": "correctness_by_matching",
@@ -966,14 +1065,14 @@
       "mode": "polarity",
       "metric": "mean_fixations_count"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-polarity__metric-mean_fix_count.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:16"
+    "saved_at": "2026-12-07T12:17:25"
   },
   "corr_by_matching__group-hunters__mode-polarity__metric-mean_max_pupil": {
     "plot": "correctness_by_matching",
@@ -982,14 +1081,14 @@
       "mode": "polarity",
       "metric": "mean_max_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-polarity__metric-mean_max_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:18"
+    "saved_at": "2026-12-07T12:17:26"
   },
   "corr_by_matching__group-hunters__mode-polarity__metric-mean_min_pupil": {
     "plot": "correctness_by_matching",
@@ -998,14 +1097,14 @@
       "mode": "polarity",
       "metric": "mean_min_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-polarity__metric-mean_min_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:18"
+    "saved_at": "2026-12-07T12:17:26"
   },
   "corr_by_matching__group-hunters__mode-polarity__metric-n_lbl_visits": {
     "plot": "correctness_by_matching",
@@ -1014,14 +1113,14 @@
       "mode": "polarity",
       "metric": "num_label_visits"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-polarity__metric-n_lbl_visits.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:19"
+    "saved_at": "2026-12-07T12:17:27"
   },
   "corr_by_matching__group-hunters__mode-polarity__metric-skip_rate": {
     "plot": "correctness_by_matching",
@@ -1030,14 +1129,14 @@
       "mode": "polarity",
       "metric": "skip_rate"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-polarity__metric-skip_rate.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:17"
+    "saved_at": "2026-12-07T12:17:25"
   },
   "corr_by_matching__group-hunters__mode-relative__metric-dwell_prop": {
     "plot": "correctness_by_matching",
@@ -1046,14 +1145,14 @@
       "mode": "relative",
       "metric": "area_dwell_proportion"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-relative__metric-dwell_prop.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:26"
+    "saved_at": "2026-12-07T12:17:34"
   },
   "corr_by_matching__group-hunters__mode-relative__metric-first_enc_pupil": {
     "plot": "correctness_by_matching",
@@ -1062,14 +1161,14 @@
       "mode": "relative",
       "metric": "first_encounter_avg_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-relative__metric-first_enc_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:28"
+    "saved_at": "2026-12-07T12:17:35"
   },
   "corr_by_matching__group-hunters__mode-relative__metric-mean_avg_pupil": {
     "plot": "correctness_by_matching",
@@ -1078,14 +1177,14 @@
       "mode": "relative",
       "metric": "mean_avg_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-relative__metric-mean_avg_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:27"
+    "saved_at": "2026-12-07T12:17:35"
   },
   "corr_by_matching__group-hunters__mode-relative__metric-mean_dwell": {
     "plot": "correctness_by_matching",
@@ -1094,14 +1193,14 @@
       "mode": "relative",
       "metric": "mean_dwell_time"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-relative__metric-mean_dwell.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:25"
+    "saved_at": "2026-12-07T12:17:33"
   },
   "corr_by_matching__group-hunters__mode-relative__metric-mean_first_fix_dur": {
     "plot": "correctness_by_matching",
@@ -1110,14 +1209,14 @@
       "mode": "relative",
       "metric": "mean_first_fixation_duration"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-relative__metric-mean_first_fix_dur.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:26"
+    "saved_at": "2026-12-07T12:17:34"
   },
   "corr_by_matching__group-hunters__mode-relative__metric-mean_fix_count": {
     "plot": "correctness_by_matching",
@@ -1126,14 +1225,14 @@
       "mode": "relative",
       "metric": "mean_fixations_count"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-relative__metric-mean_fix_count.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:26"
+    "saved_at": "2026-12-07T12:17:34"
   },
   "corr_by_matching__group-hunters__mode-relative__metric-mean_max_pupil": {
     "plot": "correctness_by_matching",
@@ -1142,14 +1241,14 @@
       "mode": "relative",
       "metric": "mean_max_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-relative__metric-mean_max_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:27"
+    "saved_at": "2026-12-07T12:17:35"
   },
   "corr_by_matching__group-hunters__mode-relative__metric-mean_min_pupil": {
     "plot": "correctness_by_matching",
@@ -1158,14 +1257,14 @@
       "mode": "relative",
       "metric": "mean_min_fix_pupil_size"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-relative__metric-mean_min_pupil.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:27"
+    "saved_at": "2026-12-07T12:17:35"
   },
   "corr_by_matching__group-hunters__mode-relative__metric-n_lbl_visits": {
     "plot": "correctness_by_matching",
@@ -1174,14 +1273,14 @@
       "mode": "relative",
       "metric": "num_label_visits"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-relative__metric-n_lbl_visits.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:28"
+    "saved_at": "2026-12-07T12:17:36"
   },
   "corr_by_matching__group-hunters__mode-relative__metric-skip_rate": {
     "plot": "correctness_by_matching",
@@ -1190,14 +1289,30 @@
       "mode": "relative",
       "metric": "skip_rate"
     },
-    "produced_by": "src.analyses.correctness_associations.plots.plot_correctness_by_matching",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_matching",
     "figure": "corr_by_matching__group-hunters__mode-relative__metric-skip_rate.png",
     "subdir": "corr_by_matching",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-11-07T09:41:26"
+    "saved_at": "2026-12-07T12:17:34"
+  },
+  "corr_by_seq_len_cont__group-all_P__maxlen-40__minn-0": {
+    "plot": "correctness_by_seq_len_continuous",
+    "facets": {
+      "group": "all_participants",
+      "maxlen": 40,
+      "minn": 0
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_continuous",
+    "figure": "corr_by_seq_len_cont__group-all_P__maxlen-40__minn-0.png",
+    "subdir": "corr_by_seq_len_cont",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:16:21"
   },
   "corr_by_seq_len_cont__group-all_P__maxlen-all__minn-5": {
     "plot": "correctness_by_seq_len_continuous",
@@ -1215,6 +1330,22 @@
     "source": null,
     "saved_at": "2026-09-20T16:23:57"
   },
+  "corr_by_seq_len_cont__group-gatherers__maxlen-40__minn-0": {
+    "plot": "correctness_by_seq_len_continuous",
+    "facets": {
+      "group": "gatherers",
+      "maxlen": 40,
+      "minn": 0
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_continuous",
+    "figure": "corr_by_seq_len_cont__group-gatherers__maxlen-40__minn-0.png",
+    "subdir": "corr_by_seq_len_cont",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:16:08"
+  },
   "corr_by_seq_len_cont__group-gatherers__maxlen-all__minn-5": {
     "plot": "correctness_by_seq_len_continuous",
     "facets": {
@@ -1230,6 +1361,22 @@
     ],
     "source": null,
     "saved_at": "2026-09-20T16:23:45"
+  },
+  "corr_by_seq_len_cont__group-hunters__maxlen-40__minn-0": {
+    "plot": "correctness_by_seq_len_continuous",
+    "facets": {
+      "group": "hunters",
+      "maxlen": 40,
+      "minn": 0
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_continuous",
+    "figure": "corr_by_seq_len_cont__group-hunters__maxlen-40__minn-0.png",
+    "subdir": "corr_by_seq_len_cont",
+    "tables": [
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:16:02"
   },
   "corr_by_seq_len_cont__group-hunters__maxlen-all__minn-5": {
     "plot": "correctness_by_seq_len_continuous",
@@ -1253,7 +1400,7 @@
       "group": "all_participants",
       "threshold": 2
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_sequence_len_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
     "figure": "corr_by_seq_len_thresh__group-all_P__threshold-2.png",
     "subdir": "corr_by_seq_len_thresh",
     "tables": [
@@ -1261,7 +1408,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:00:53"
+    "saved_at": "2026-12-07T12:14:57"
   },
   "corr_by_seq_len_thresh__group-all_P__threshold-3": {
     "plot": "correctness_by_seq_len_threshold",
@@ -1269,7 +1416,7 @@
       "group": "all_participants",
       "threshold": 3
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_sequence_len_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
     "figure": "corr_by_seq_len_thresh__group-all_P__threshold-3.png",
     "subdir": "corr_by_seq_len_thresh",
     "tables": [
@@ -1277,7 +1424,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:04"
+    "saved_at": "2026-12-07T12:15:08"
   },
   "corr_by_seq_len_thresh__group-all_P__threshold-4": {
     "plot": "correctness_by_seq_len_threshold",
@@ -1285,7 +1432,7 @@
       "group": "all_participants",
       "threshold": 4
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_sequence_len_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
     "figure": "corr_by_seq_len_thresh__group-all_P__threshold-4.png",
     "subdir": "corr_by_seq_len_thresh",
     "tables": [
@@ -1293,7 +1440,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:16"
+    "saved_at": "2026-12-07T12:15:20"
   },
   "corr_by_seq_len_thresh__group-all_P__threshold-5": {
     "plot": "correctness_by_seq_len_threshold",
@@ -1301,7 +1448,7 @@
       "group": "all_participants",
       "threshold": 5
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_sequence_len_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
     "figure": "corr_by_seq_len_thresh__group-all_P__threshold-5.png",
     "subdir": "corr_by_seq_len_thresh",
     "tables": [
@@ -1309,7 +1456,39 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:01:28"
+    "saved_at": "2026-12-07T12:15:32"
+  },
+  "corr_by_seq_len_thresh__group-all_P__threshold-6": {
+    "plot": "correctness_by_seq_len_threshold",
+    "facets": {
+      "group": "all_participants",
+      "threshold": 6
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
+    "figure": "corr_by_seq_len_thresh__group-all_P__threshold-6.png",
+    "subdir": "corr_by_seq_len_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:15:43"
+  },
+  "corr_by_seq_len_thresh__group-all_P__threshold-7": {
+    "plot": "correctness_by_seq_len_threshold",
+    "facets": {
+      "group": "all_participants",
+      "threshold": 7
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
+    "figure": "corr_by_seq_len_thresh__group-all_P__threshold-7.png",
+    "subdir": "corr_by_seq_len_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:15:55"
   },
   "corr_by_seq_len_thresh__group-gatherers__threshold-2": {
     "plot": "correctness_by_seq_len_threshold",
@@ -1317,7 +1496,7 @@
       "group": "gatherers",
       "threshold": 2
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_sequence_len_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
     "figure": "corr_by_seq_len_thresh__group-gatherers__threshold-2.png",
     "subdir": "corr_by_seq_len_thresh",
     "tables": [
@@ -1325,7 +1504,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:00:23"
+    "saved_at": "2026-12-07T12:14:15"
   },
   "corr_by_seq_len_thresh__group-gatherers__threshold-3": {
     "plot": "correctness_by_seq_len_threshold",
@@ -1333,7 +1512,7 @@
       "group": "gatherers",
       "threshold": 3
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_sequence_len_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
     "figure": "corr_by_seq_len_thresh__group-gatherers__threshold-3.png",
     "subdir": "corr_by_seq_len_thresh",
     "tables": [
@@ -1341,7 +1520,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:00:29"
+    "saved_at": "2026-12-07T12:14:21"
   },
   "corr_by_seq_len_thresh__group-gatherers__threshold-4": {
     "plot": "correctness_by_seq_len_threshold",
@@ -1349,7 +1528,7 @@
       "group": "gatherers",
       "threshold": 4
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_sequence_len_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
     "figure": "corr_by_seq_len_thresh__group-gatherers__threshold-4.png",
     "subdir": "corr_by_seq_len_thresh",
     "tables": [
@@ -1357,7 +1536,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:00:35"
+    "saved_at": "2026-12-07T12:14:27"
   },
   "corr_by_seq_len_thresh__group-gatherers__threshold-5": {
     "plot": "correctness_by_seq_len_threshold",
@@ -1365,7 +1544,7 @@
       "group": "gatherers",
       "threshold": 5
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_sequence_len_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
     "figure": "corr_by_seq_len_thresh__group-gatherers__threshold-5.png",
     "subdir": "corr_by_seq_len_thresh",
     "tables": [
@@ -1373,7 +1552,39 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:00:41"
+    "saved_at": "2026-12-07T12:14:33"
+  },
+  "corr_by_seq_len_thresh__group-gatherers__threshold-6": {
+    "plot": "correctness_by_seq_len_threshold",
+    "facets": {
+      "group": "gatherers",
+      "threshold": 6
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
+    "figure": "corr_by_seq_len_thresh__group-gatherers__threshold-6.png",
+    "subdir": "corr_by_seq_len_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:14:39"
+  },
+  "corr_by_seq_len_thresh__group-gatherers__threshold-7": {
+    "plot": "correctness_by_seq_len_threshold",
+    "facets": {
+      "group": "gatherers",
+      "threshold": 7
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
+    "figure": "corr_by_seq_len_thresh__group-gatherers__threshold-7.png",
+    "subdir": "corr_by_seq_len_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:14:45"
   },
   "corr_by_seq_len_thresh__group-hunters__threshold-2": {
     "plot": "correctness_by_seq_len_threshold",
@@ -1381,7 +1592,7 @@
       "group": "hunters",
       "threshold": 2
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_sequence_len_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
     "figure": "corr_by_seq_len_thresh__group-hunters__threshold-2.png",
     "subdir": "corr_by_seq_len_thresh",
     "tables": [
@@ -1389,7 +1600,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T15:59:59"
+    "saved_at": "2026-12-07T12:13:40"
   },
   "corr_by_seq_len_thresh__group-hunters__threshold-3": {
     "plot": "correctness_by_seq_len_threshold",
@@ -1397,7 +1608,7 @@
       "group": "hunters",
       "threshold": 3
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_sequence_len_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
     "figure": "corr_by_seq_len_thresh__group-hunters__threshold-3.png",
     "subdir": "corr_by_seq_len_thresh",
     "tables": [
@@ -1405,7 +1616,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:00:05"
+    "saved_at": "2026-12-07T12:13:46"
   },
   "corr_by_seq_len_thresh__group-hunters__threshold-4": {
     "plot": "correctness_by_seq_len_threshold",
@@ -1413,7 +1624,7 @@
       "group": "hunters",
       "threshold": 4
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_sequence_len_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
     "figure": "corr_by_seq_len_thresh__group-hunters__threshold-4.png",
     "subdir": "corr_by_seq_len_thresh",
     "tables": [
@@ -1421,7 +1632,7 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:00:11"
+    "saved_at": "2026-12-07T12:13:52"
   },
   "corr_by_seq_len_thresh__group-hunters__threshold-5": {
     "plot": "correctness_by_seq_len_threshold",
@@ -1429,7 +1640,7 @@
       "group": "hunters",
       "threshold": 5
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_sequence_len_threshold",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
     "figure": "corr_by_seq_len_thresh__group-hunters__threshold-5.png",
     "subdir": "corr_by_seq_len_thresh",
     "tables": [
@@ -1437,7 +1648,39 @@
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-26T16:00:17"
+    "saved_at": "2026-12-07T12:13:58"
+  },
+  "corr_by_seq_len_thresh__group-hunters__threshold-6": {
+    "plot": "correctness_by_seq_len_threshold",
+    "facets": {
+      "group": "hunters",
+      "threshold": 6
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
+    "figure": "corr_by_seq_len_thresh__group-hunters__threshold-6.png",
+    "subdir": "corr_by_seq_len_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:14:03"
+  },
+  "corr_by_seq_len_thresh__group-hunters__threshold-7": {
+    "plot": "correctness_by_seq_len_threshold",
+    "facets": {
+      "group": "hunters",
+      "threshold": 7
+    },
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_sequence_len_threshold",
+    "figure": "corr_by_seq_len_thresh__group-hunters__threshold-7.png",
+    "subdir": "corr_by_seq_len_thresh",
+    "tables": [
+      "fisher",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-07T12:14:09"
   },
   "corr_by_total_RT__group-all_P__rt-confirm_RT__nbins-10__minn-10": {
     "plot": "correctness_by_total_answering_rt",
@@ -1447,14 +1690,14 @@
       "nbins": 10,
       "minn": 10
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_total_answering_rt_continuous",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_total_answering_rt_continuous",
     "figure": "corr_by_total_RT__group-all_P__rt-confirm_RT__nbins-10__minn-10.png",
     "subdir": "corr_by_total_RT",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-20T16:38:25"
+    "saved_at": "2026-12-07T12:16:29"
   },
   "corr_by_total_RT__group-gatherers__rt-confirm_RT__nbins-10__minn-10": {
     "plot": "correctness_by_total_answering_rt",
@@ -1464,14 +1707,14 @@
       "nbins": 10,
       "minn": 10
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_total_answering_rt_continuous",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_total_answering_rt_continuous",
     "figure": "corr_by_total_RT__group-gatherers__rt-confirm_RT__nbins-10__minn-10.png",
     "subdir": "corr_by_total_RT",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-20T16:38:24"
+    "saved_at": "2026-12-07T12:16:29"
   },
   "corr_by_total_RT__group-hunters__rt-confirm_RT__nbins-10__minn-10": {
     "plot": "correctness_by_total_answering_rt",
@@ -1481,13 +1724,13 @@
       "nbins": 10,
       "minn": 10
     },
-    "produced_by": "src.viz.visualisations_correctness_measures.plot_correctness_by_total_answering_rt_continuous",
+    "produced_by": "src.analyses.correctness_by_length.plots.plot_correctness_by_total_answering_rt_continuous",
     "figure": "corr_by_total_RT__group-hunters__rt-confirm_RT__nbins-10__minn-10.png",
     "subdir": "corr_by_total_RT",
     "tables": [
       "summary"
     ],
     "source": null,
-    "saved_at": "2026-09-20T16:38:24"
+    "saved_at": "2026-12-07T12:16:29"
   }
 }

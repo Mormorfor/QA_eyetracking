@@ -190,7 +190,7 @@ trial's own average and SD on that screen (`data-pipeline.md` §8).
 | Column (each also has a `_z` version) | Meaning |
 |---|---|
 | `mean_avg_fix_pupil_size`, `mean_max_fix_pupil_size`, `mean_min_fix_pupil_size` | each looked-at word's average / largest / smallest pupil size during its fixations, averaged over the area |
-| `first_encounter_avg_pupil_size` | pupil size on the area's first word *by position* that was looked at. Despite the name, not necessarily the first word looked at in time: on Study 1's answer screen the two are different words in about a third of areas |
+| `first_encounter_avg_pupil_size` | pupil size during the first fixation in the area, in time. A fixation is in the area by the fixation sequence's rule: the word it landed on, else the nearest word. So an area can have a value even when all its words count as skipped. On the answer screen, a single opening entry on the question is skipped as left over from the previous screen, as in the sequence; the question's value then exists on only about a quarter of Study 1's trials |
 
 Two lists of these measurements, ten each:
 
@@ -346,8 +346,9 @@ press, under its own names: `LAST_IA_BEFORE_SELECT` / `AREA_LABEL_BEFORE_SELECT`
 `LAST_IA_BEFORE_CONFIRM` / `AREA_LABEL_BEFORE_CONFIRM`. The two area columns are the ones that
 enter the trial table, renamed to `last_lbl_before_select` and `last_lbl_before_confirm`.
 
-Careful with `last_answer_area_visited_lbl`: in a trial where no answer word was looked at, it
-still names an answer, picked arbitrarily. That happens on 28 Study 1 trials and 1 Study 2 trial.
+`last_answer_area_visited_lbl` is the last answer in the trial's fixation sequence (`fix_by_label`).
+All three place a fixation the same way: on the word it landed on, else on the nearest word. It is
+empty on a trial with no fixation on any answer: 9 Study 1 trials, no Study 2 trial.
 
 In the paper, the last look is read as checking a decision already made ("self-validation"),
 while the attention measures reflect the decision itself.

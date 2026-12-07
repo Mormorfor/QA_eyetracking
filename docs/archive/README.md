@@ -7,6 +7,7 @@ for that, start at `docs/README.md`.
 |---|---|---|
 | `restructure/` | `restructure-map.md` (the plan of record, agreed 2026-09-05, finished 2026-10-07), `done_before_restructure.md`, `todo_after_restructure.md`, `todo.md` (the cleanup's working list, T1–T6), `todo-quick.md` (its one-line index), `decisions/` (the stage C–F proposals, the feature-grain proposal, and the note agreeing the restructure) | The restructure is finished. What the todo lists left open is summarised in `docs/todo-low-priority.md` |
 | `superseded-2026-11/` | `findings-ledger.md` (the old `findings.md`: provenance notes, numbers from before the September–October fixes, and the change log from 2026-09-06 to 2026-11-07), `research-context.md` (the 2026-11-05 version, framed around predicting correctness as a proxy for confidence; its §§1–4 reviewed by Diana) | Replaced on 18 Nov 2026 by shorter rewrites. Kept for detail and for side-by-side checking |
+| `retired-2026-12/` | `code-walkthrough.md` (a guided route through `src/`) | No longer needed. Nothing replaces it |
 
 `move-old-docs.ps1` is the script that moved the `restructure/` files here on 18 Nov 2026.
 
@@ -29,4 +30,5 @@ saying why.
 
 | Date | What | Why |
 |---|---|---|
-| 2026-11-18 | the files listed in the table above | the restructure is finished, and the project's direction changed after Study 2 |
+| 2026-11-18 | the files in `restructure/` and `superseded-2026-11/` | the restructure is finished, and the project's direction changed after Study 2 |
+| 2026-12-07 | `retired-2026-12/code-walkthrough.md` | no longer needed |
