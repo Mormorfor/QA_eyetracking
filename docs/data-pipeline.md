@@ -123,6 +123,12 @@ place fixations with this one function, so they cannot disagree about where a fi
 Study 1's answer screen, 76,401 of the 718,207 fixations are placed by the nearest word. A
 fixation in an analysed trial that points at a word the trial does not have stops the run.
 
+The measures taken from the word table (dwell time, fixation count, skip rate and the others
+built per word) use the tracker's own word report, which counts only fixations that landed on a
+word. So an answer can be in the fixation sequence while every one of its words counts as
+skipped: 1,098 answer areas on Study 1 (on 931 trials) and 75 on Study 2, each looked at only
+between its words. The reverse does not happen.
+
 **The registry** (`ingest/registry.py`) is the list of features. Each entry names the function,
 the columns it reads, and whether it works per word, per area or per trial. A second list,
 `_PRODUCES`, says which columns each feature adds and at which level, and that decides which of

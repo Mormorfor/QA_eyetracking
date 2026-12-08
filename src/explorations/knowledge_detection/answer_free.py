@@ -11,7 +11,7 @@ without correctness.
 
 * each per-answer measure becomes its largest, average and smallest value over the four
   answers (`<measure>__answer_max`, `__answer_mean`, `__answer_min`, the spread naming of
-  `explorations/answer_hidden`): how attention was spread, with no answer singled out.
+  `analyses/correctness_prediction/answer_hidden`): how attention was spread, with no answer singled out.
   Answers with no value are skipped; a trial where none of the four has one has no value,
   and the model fills it with 0 as it fills every missing pupil and first-fixation value;
 * the comparisons with the correct answer are dropped, and so is which answer was looked at

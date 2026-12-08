@@ -970,7 +970,7 @@ def discrimination_bootstrap(
     skipped; `n_boot_ok` says how many were used.
 
     Two limits. The same items recur across participants, and that second clustering is
-    not resampled. And 11 participants are few units for a bootstrap: percentile
+    not resampled. And 18 participants are few units for a bootstrap: percentile
     intervals from so few tend to be too narrow.
     """
     from sklearn.metrics import roc_auc_score
@@ -1252,9 +1252,8 @@ def plot_participant_profiles(
     """One panel per measure of `participant_profile`: participants along x, one line
     per regime.
 
-    Six participants is too few to test anything, so this is for seeing *shape*:
-    whether a person is low everywhere or in one regime only, and whether their
-    confidence and the model's probability move together.
+    It shows *shape*, not tests: whether a person is low everywhere or in one regime
+    only, and whether their confidence and the model's probability move together.
     """
     prof = participant_profile(df)
     regimes = _ordered_regimes(df)
@@ -1895,15 +1894,15 @@ def plot_participant_regime_heatmap(
     rather than everywhere, which is hard to see in the table.
 
     The model panel shows **balanced** accuracy, because participant accuracy (the
-    first panel) runs from 0.32 to 1.00 across these cells, and plain accuracy would
+    first panel) runs from 0.26 to 1.00 across these cells, and plain accuracy would
     largely repeat it. Where a participant made no errors in a regime, balanced accuracy
     is undefined (no wrong answers, so no specificity); that cell shows the model's plain
     accuracy instead, marked with a star and explained under the figure.
 
     `side_column` adds a participant-level column (`"lextale"`, after `attach_lextale`)
     as a narrow panel on the left, with its **own** colour scale spanning only the
-    observed range: LexTALE is 0-100 where the other measures are 0-1, and the six scores
-    (75-95) would otherwise all look alike. Its colours rank these participants against
+    observed range: LexTALE is 0-100 where the other measures are 0-1, and the 18 scores
+    (75-100) would otherwise all look alike. Its colours rank these participants against
     each other only; the printed numbers are the real scores.
     """
     prof = participant_profile(df)
@@ -2462,17 +2461,14 @@ def session_summary(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def session_trend_tests(df: pd.DataFrame) -> pd.DataFrame:
-    """Is the decline across sittings real? Three tests, none of which can be conclusive
-    with six participants.
+    """Is the decline across sittings real? Three tests.
 
-    All three respect that the trials are grouped within six people: a test treating the
-    870 trials as independent would give far too small p-values.
+    All three respect that the trials are grouped within 18 people: a test treating the
+    2,610 trials as independent would give far too small p-values.
 
-    * **Wilcoxon, first vs last sitting**, on the six per-participant accuracies. With
-      six pairs the smallest possible p is 0.031, so this row cannot reach 0.01 however
-      large the effect.
+    * **Wilcoxon, first vs last sitting**, on the per-participant accuracies.
     * **Per-participant trend**: one Spearman rho per person between sitting and
-      outcome, then a one-sample t-test of the six values against 0.
+      outcome, then a one-sample t-test of those values against 0.
     * **Logistic regression with standard errors clustered by participant**, on sitting
       and regime, then again with L1 item difficulty added. The pair is the point: if
       the sitting coefficient shrinks once difficulty is in, the decline was mostly the
@@ -2648,7 +2644,7 @@ def plot_session_trend(
 
 # Each participant's LexTALE score, entered by hand from a list in participant-id order.
 # The demographics questionnaire runs alongside the experiment, not through this
-# pipeline, so there is no export to read: these six values are the only copy.
+# pipeline, so there is no export to read: these values are the only copy.
 #
 # LexTALE is scored 0-100; Lemhofer & Broersma (2012) read 80 and above as
 # upper-intermediate to advanced. Study 2's participants have mixed language
@@ -2738,13 +2734,11 @@ def lextale_summary(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def lextale_correlations(df: pd.DataFrame, *, method: str = "spearman") -> pd.DataFrame:
-    """LexTALE against accuracy across participants, overall and per regime: six points
-    per row.
+    """LexTALE against accuracy across participants, overall and per regime: one point
+    per participant, 18 per row.
 
-    Six participants is far too few to test this. The rows exist so the question is
-    asked in the same place as the data grows; read the coefficients as description and
-    the p-values as meaningless at this n. `method="spearman"` gives Spearman; any other
-    value gives Pearson.
+    Eighteen points are few: read the coefficients as description, not as tests.
+    `method="spearman"` gives Spearman; any other value gives Pearson.
     """
     from scipy import stats
 

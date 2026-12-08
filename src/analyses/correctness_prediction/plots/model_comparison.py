@@ -32,6 +32,7 @@ from src.modeling.feature_sets import load_feature_sets
 from src.modeling.models.logreg_model import TrialLevelLogRegModel
 from src.analyses.correctness_prediction.comparison import (
     PAPER_MODELS,
+    PLANNED_PAIR,
     POOLED,
     TESTS,
     run_model_comparison,
@@ -304,12 +305,14 @@ def plot_model_pairs(
 
     Each cell above the diagonal is the row's model's score minus the column's, coloured
     blue where the row's model is higher and red where it is lower, with stars for the
-    p-value corrected for the number of pairs in that panel (Holm). The diagonal shows
-    each model's own score. Models are numbered down the side; the numbers along the top
-    are the same models.
+    p-value corrected for the number of pairs in that panel (Holm). With two models in
+    `models` there is one pair, and nothing to correct for. The diagonal shows each
+    model's own score. Models are numbered down the side; the numbers along the top are
+    the same models.
 
     Saved with the pair table, in the folder of the model class that made the scores, as
-    `model_comparison_pairs`. Returns the figure and the pair table.
+    `model_comparison_pairs`. `**facets` go into the file name, as in
+    `plot_model_comparison`. Returns the figure and the pair table.
     """
     if dataset not in TESTS:
         raise KeyError(f"dataset must be one of {sorted(TESTS)}, got {dataset!r}")
@@ -330,9 +333,11 @@ def plot_model_pairs(
     # One colour scale for every panel, even around 0.
     limit = float(pairs["difference"].abs().max()) or 0.01
 
+    # With few models the matrix is small, so the panels get a minimum size: room for
+    # their two-line titles, and for the colour bar's label beside them.
     fig, axes = plt.subplots(
         1, len(tests), layout="constrained",
-        figsize=(len(tests) * (0.48 * k + 0.5) + 3.2, 0.48 * k + 1.3),
+        figsize=(len(tests) * max(0.48 * k + 0.5, 2.4) + 3.2, max(0.48 * k + 1.3, 3.0)),
     )
     axes = np.atleast_1d(axes)
     for ax, test in zip(axes, tests):
@@ -340,9 +345,16 @@ def plot_model_pairs(
         matrix = np.full((k, k), np.nan)
         for r in panel.itertuples():
             matrix[order[r.model_a], order[r.model_b]] = r.difference
-        image = ax.imshow(
-            np.ma.masked_invalid(matrix), cmap=PAIR_CMAP, vmin=-limit, vmax=limit, aspect="equal",
+        # Cells drawn as shapes, with a white line between them. (Drawn as an image, they
+        # are snapped to whole pixels and can leave a strip of colour past the line.)
+        edges = np.arange(k + 1) - 0.5
+        image = ax.pcolormesh(
+            edges, edges, np.ma.masked_invalid(matrix), cmap=PAIR_CMAP, vmin=-limit, vmax=limit,
+            edgecolors="white", linewidth=2,
         )
+        ax.set_aspect("equal")
+        ax.set_xlim(edges[0], edges[-1])
+        ax.set_ylim(edges[-1], edges[0])   # first model at the top
 
         for r in panel.itertuples():
             i, j = order[r.model_a], order[r.model_b]
@@ -359,13 +371,6 @@ def plot_model_pairs(
             ax.text(i, i, f"{own[m]:.3f}", ha="center", va="center", fontsize=7,
                     color="#555555", style="italic")
 
-        # A thin white line between cells.
-        ax.set_xticks(np.arange(k + 1) - 0.5, minor=True)
-        ax.set_yticks(np.arange(k + 1) - 0.5, minor=True)
-        ax.grid(which="minor", color="white", linewidth=2)
-        # Not cut at the panel's edge, where half a line would leave a strip of colour.
-        for tick in ax.xaxis.get_minor_ticks() + ax.yaxis.get_minor_ticks():
-            tick.gridline.set_clip_on(False)
         ax.tick_params(which="both", length=0)
         ax.spines[:].set_visible(False)
         ax.set_xticks(range(k))
@@ -377,16 +382,24 @@ def plot_model_pairs(
 
     fig.colorbar(image, ax=axes, shrink=0.8, pad=0.01,
                  label="row's score minus column's\n(balanced accuracy)")
-    fig.suptitle(title or f"{DATASET_TITLES[dataset]}: each pair of models", fontsize=12)
+    pair_words = f"{shown[0]} against {shown[1]}" if k == 2 else "each pair of models"
+    fig.suptitle(title or f"{DATASET_TITLES[dataset]}: {pair_words}", fontsize=12)
 
     splits = pairs["splits_pooled"].iloc[0]
     n_pairs = int(pairs["n_pairs"].iloc[0])
-    notes = [
-        f"Stars: p corrected for the {n_pairs} pairs in each panel (Holm), from {n_boot} "
-        f"resamples of participants. * p < 0.05, ** p < 0.01. The smallest p {n_boot} "
-        f"resamples can give is 1/{n_boot}, or {min(1.0, n_pairs / n_boot):.4g} after the "
-        f"correction. Diagonal: the model's own score.",
-    ]
+    if n_pairs == 1:
+        stars = (
+            f"Stars: p from {n_boot} resamples of participants; one pair, so no correction. "
+            f"* p < 0.05, ** p < 0.01. The smallest p {n_boot} resamples can give is 1/{n_boot}."
+        )
+    else:
+        stars = (
+            f"Stars: p corrected for the {n_pairs} pairs in each panel (Holm), from {n_boot} "
+            f"resamples of participants. * p < 0.05, ** p < 0.01. The smallest p {n_boot} "
+            f"resamples can give is 1/{n_boot}, or {min(1.0, n_pairs / n_boot):.4g} after the "
+            f"correction."
+        )
+    notes = [f"{stars} Diagonal: the model's own score."]
     if splits:
         notes.append(f"Study 1 scores {SPLIT_WORDS[splits]} of the held-out trials.")
     if untested:
@@ -419,8 +432,9 @@ def run_model_comparison_figures(
 ) -> Dict[str, pd.DataFrame]:
     """The paper's model comparison: the sets in `PAPER_MODELS`, from
     `configs/feature_sets/`, scored on Study 1 and Study 2, one figure each, and the
-    pair test for Study 1. Returns the comparison. `model_builder` as in
-    `run_model_comparison`: the logistic regression by default.
+    pair tests for Study 1: every pair, and `PLANNED_PAIR` on its own. Returns the
+    comparison. `model_builder` as in `run_model_comparison`: the logistic regression by
+    default.
 
     Study 1 scores only the validation half of the held-out trials (`docs/conventions.md`).
     Study 2 has no validation half, so it gets the bars but no pair test.
@@ -433,4 +447,8 @@ def run_model_comparison_figures(
     for dataset in TESTS:
         plot_model_comparison(comparison, dataset=dataset, save=save, to_paper=to_paper, close=True)
     plot_model_pairs(comparison, dataset="l1", save=save, to_paper=to_paper, close=True)
+    plot_model_pairs(
+        comparison, dataset="l1", models=list(PLANNED_PAIR),
+        save=save, to_paper=to_paper, close=True, pairs="planned",
+    )
     return comparison

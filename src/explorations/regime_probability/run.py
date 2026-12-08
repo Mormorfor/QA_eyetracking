@@ -15,10 +15,10 @@ compared within the same people:
   difference a 95% interval and a two-sided p (twice the smaller share of resampled
   differences on either side of zero; it cannot go below 1/2,000);
 * each participant's own mean in each regime, how many people have the higher mean in the
-  regime with more knowledge, and a Wilcoxon signed-rank test on those 13 paired
+  regime with more knowledge, and a Wilcoxon signed-rank test on those 18 paired
   differences.
 
-Study 2 has 13 participants; some have as few as 12 correct answers under no knowledge.
+Study 2 has 18 participants; some have as few as 12 correct answers under no knowledge.
 """
 
 from __future__ import annotations

@@ -1,0 +1,52 @@
+regime,curve,fpr,tpr,threshold,model_family
+no knowledge,answer revealed,0.0,0.0,inf,logreg
+no knowledge,answer revealed,0.03125,0.4110429447852761,5.0,logreg
+no knowledge,answer revealed,0.08455882352941177,0.5950920245398773,4.0,logreg
+no knowledge,answer revealed,0.1488970588235294,0.7361963190184049,3.0,logreg
+no knowledge,answer revealed,0.3272058823529412,0.8680981595092024,2.0,logreg
+no knowledge,answer revealed,1.0,1.0,1.0,logreg
+no knowledge,answer hidden,0.0,0.0,inf,logreg
+no knowledge,answer hidden,0.042279411764705885,0.07668711656441718,4.0,logreg
+no knowledge,answer hidden,0.4338235294117647,0.5122699386503068,3.0,logreg
+no knowledge,answer hidden,0.7738970588235294,0.8374233128834356,2.0,logreg
+no knowledge,answer hidden,1.0,1.0,1.0,logreg
+no knowledge,self-report,0.0,0.0,inf,logreg
+no knowledge,self-report,0.01838235294117647,0.015337423312883436,5.0,logreg
+no knowledge,self-report,0.1213235294117647,0.15030674846625766,4.0,logreg
+no knowledge,self-report,0.3547794117647059,0.3343558282208589,3.0,logreg
+no knowledge,self-report,0.6580882352941176,0.6901840490797546,2.0,logreg
+no knowledge,self-report,1.0,1.0,1.0,logreg
+partial knowledge,answer revealed,0.0,0.0,inf,logreg
+partial knowledge,answer revealed,0.03389830508474576,0.4906204906204906,5.0,logreg
+partial knowledge,answer revealed,0.0903954802259887,0.6479076479076479,4.0,logreg
+partial knowledge,answer revealed,0.1807909604519774,0.7734487734487735,3.0,logreg
+partial knowledge,answer revealed,0.4293785310734463,0.9004329004329005,2.0,logreg
+partial knowledge,answer revealed,1.0,1.0,1.0,logreg
+partial knowledge,answer hidden,0.0,0.0,inf,logreg
+partial knowledge,answer hidden,0.1016949152542373,0.30735930735930733,4.0,logreg
+partial knowledge,answer hidden,0.4971751412429379,0.784992784992785,3.0,logreg
+partial knowledge,answer hidden,0.768361581920904,0.9235209235209235,2.0,logreg
+partial knowledge,answer hidden,1.0,1.0,1.0,logreg
+partial knowledge,self-report,0.0,0.0,inf,logreg
+partial knowledge,self-report,0.07909604519774012,0.4083694083694084,5.0,logreg
+partial knowledge,self-report,0.3389830508474576,0.7835497835497836,4.0,logreg
+partial knowledge,self-report,0.6497175141242938,0.922077922077922,3.0,logreg
+partial knowledge,self-report,0.9265536723163842,0.9812409812409812,2.0,logreg
+partial knowledge,self-report,1.0,1.0,1.0,logreg
+full knowledge,answer revealed,0.0,0.0,inf,logreg
+full knowledge,answer revealed,0.0,0.5961995249406176,5.0,logreg
+full knowledge,answer revealed,0.0,0.7304038004750594,4.0,logreg
+full knowledge,answer revealed,0.10714285714285714,0.8266033254156769,3.0,logreg
+full knowledge,answer revealed,0.39285714285714285,0.9370546318289786,2.0,logreg
+full knowledge,answer revealed,1.0,1.0,1.0,logreg
+full knowledge,answer hidden,0.0,0.0,inf,logreg
+full knowledge,answer hidden,0.14285714285714285,0.5427553444180523,4.0,logreg
+full knowledge,answer hidden,0.5357142857142857,0.9382422802850356,3.0,logreg
+full knowledge,answer hidden,0.7857142857142857,0.9904988123515439,2.0,logreg
+full knowledge,answer hidden,1.0,1.0,1.0,logreg
+full knowledge,self-report,0.0,0.0,inf,logreg
+full knowledge,self-report,0.2857142857142857,0.7541567695961995,5.0,logreg
+full knowledge,self-report,0.6785714285714286,0.9643705463182898,4.0,logreg
+full knowledge,self-report,0.8571428571428571,0.994061757719715,3.0,logreg
+full knowledge,self-report,1.0,0.998812351543943,2.0,logreg
+full knowledge,self-report,1.0,1.0,1.0,logreg

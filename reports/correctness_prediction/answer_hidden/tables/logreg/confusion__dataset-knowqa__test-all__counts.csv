@@ -1,0 +1,17 @@
+dataset,test,model,paper_model,answers,TP,TN,FP,FN,n,sensitivity,specificity,balanced_accuracy,model_family
+knowqa,all,select_1,select_1,known,1381,629,120,480,2610,0.7420741536808168,0.8397863818424566,0.7909302677616367,logreg
+knowqa,all,select_1_plus_last_confirm,select_1_plus_last_confirm,known,1351,664,85,510,2610,0.7259537882858678,0.8865153538050734,0.8062345710454706,logreg
+knowqa,all,extended_selection,extended_selection,known,1378,674,75,483,2610,0.7404621171413218,0.8998664886515354,0.8201643028964286,logreg
+knowqa,all,all_features,all_features,known,1530,661,88,331,2610,0.8221386351423966,0.8825100133511349,0.8523243242467657,logreg
+knowqa,all,select_1_position,select_1,position,1135,564,185,726,2610,0.6098871574422353,0.753004005340454,0.6814455813913447,logreg
+knowqa,all,select_1_selected,select_1,selected,1192,549,200,669,2610,0.6405158516926384,0.732977303070761,0.6867465773816996,logreg
+knowqa,all,select_1_spread,select_1,spread,1164,569,180,697,2610,0.6254701773240193,0.7596795727636849,0.6925748750438521,logreg
+knowqa,all,select_1_plus_last_confirm_position,select_1_plus_last_confirm,position,1139,572,177,722,2610,0.6120365394948952,0.7636849132176236,0.6878607263562594,logreg
+knowqa,all,select_1_plus_last_confirm_selected,select_1_plus_last_confirm,selected,1204,547,202,657,2610,0.646963997850618,0.7303070761014686,0.6886355369760433,logreg
+knowqa,all,select_1_plus_last_confirm_spread,select_1_plus_last_confirm,spread,1168,569,180,693,2610,0.6276195593766792,0.7596795727636849,0.693649566070182,logreg
+knowqa,all,extended_selection_position,extended_selection,position,1138,570,179,723,2610,0.6114991939817302,0.7610146862483311,0.6862569401150307,logreg
+knowqa,all,extended_selection_selected,extended_selection,selected,1209,547,202,652,2610,0.6496507254164428,0.7303070761014686,0.6899789007589556,logreg
+knowqa,all,extended_selection_spread,extended_selection,spread,1162,567,182,699,2610,0.6243954862976894,0.7570093457943925,0.6907024160460409,logreg
+knowqa,all,all_features_position,all_features,position,1134,572,177,727,2610,0.6093498119290703,0.7636849132176236,0.686517362573347,logreg
+knowqa,all,all_features_selected,all_features,selected,1160,574,175,701,2610,0.6233207952713595,0.7663551401869159,0.6948379677291376,logreg
+knowqa,all,all_features_spread,all_features,spread,1139,581,168,722,2610,0.6120365394948952,0.7757009345794392,0.6938687370371672,logreg

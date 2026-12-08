@@ -13,6 +13,8 @@ picks the correct answer.
 * `participant_level.py` -- the same model fitted on one participant at a time.
 * `person_variance/` -- what those per-participant models show.
 * `knowledge_regimes/` -- Study 2 (KnowQA).
+* `answer_hidden/` -- the same models with the answer key hidden from them, on both
+  studies: what they can still predict, and against what needs no eye tracker.
 * `mixed_model/` -- the same model with random intercepts per participant and item,
   run through all of the above (`model_builder`), plus what only it has.
 

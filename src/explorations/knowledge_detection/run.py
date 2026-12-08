@@ -16,8 +16,8 @@ full knowledge -- so correctness alone, and response time alone, are scored as b
 that need no eye tracker. The paper's twelve features already carry most of correctness:
 one of them is whether the last answer looked at before confirming was the correct one.
 
-**Leave one participant out.** Each of the 13 participants is predicted by a model trained
-on the other 12, so the score is for new people. Every participant has every regime, and
+**Leave one participant out.** Each of the 18 participants is predicted by a model trained
+on the other 17, so the score is for new people. Every participant has every regime, and
 which questions fall in which regime is counterbalanced across people, so a held-out
 person's questions were seen in training, but under other regimes.
 
@@ -147,7 +147,9 @@ def feature_sets(trials: pd.DataFrame) -> Dict[str, List[str]]:
         c for c in FS.get_full_feature_cols(trials)
         if c not in PERSON_LEVEL_COLS and c not in PARAGRAPH_MODEL_COLS
     ]
-    gaze_and_time = list(dict.fromkeys(everything + RESPONSE_TIME_COLS))
+    # The response-time columns go last, whether or not the full list has them: the
+    # fit depends a little on column order, so this keeps the saved results.
+    gaze_and_time = [c for c in everything if c not in RESPONSE_TIME_COLS] + RESPONSE_TIME_COLS
     correct = [Con.IS_CORRECT_COLUMN]
     return {
         "correctness": correct,

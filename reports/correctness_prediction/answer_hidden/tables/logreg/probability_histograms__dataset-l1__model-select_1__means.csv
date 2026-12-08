@@ -1,0 +1,37 @@
+model,answers,test,model_family,outcome,n,mean_prob
+select_1,known,new_item,logreg,was wrong,2457,0.30821214326618496
+select_1,known,new_item,logreg,was correct,13091,0.6910705974465728
+select_1,known,new_item,logreg,all,15548,0.630568717981612
+select_1,known,new_subject,logreg,was wrong,2489,0.30732667722476287
+select_1,known,new_subject,logreg,was correct,13059,0.6929865358951235
+select_1,known,new_subject,logreg,all,15548,0.6312482166109373
+select_1,known,both,logreg,was wrong,325,0.3098017198503106
+select_1,known,both,logreg,was correct,1619,0.696134252137648
+select_1,known,both,logreg,all,1944,0.6315467660299399
+select_1_position,position,new_item,logreg,was wrong,2457,0.44970300199746827
+select_1_position,position,new_item,logreg,was correct,13091,0.5520105047938604
+select_1_position,position,new_item,logreg,all,15548,0.5358431820275409
+select_1_position,position,new_subject,logreg,was wrong,2489,0.45050724899857886
+select_1_position,position,new_subject,logreg,was correct,13059,0.5526831676636932
+select_1_position,position,new_subject,logreg,all,15548,0.5363263461073856
+select_1_position,position,both,logreg,was wrong,325,0.46739962233568744
+select_1_position,position,both,logreg,was correct,1619,0.5525800595912911
+select_1_position,position,both,logreg,all,1944,0.5383395029513367
+select_1_selected,selected,new_item,logreg,was wrong,2457,0.44823879311401155
+select_1_selected,selected,new_item,logreg,was correct,13091,0.5528647597464522
+select_1_selected,selected,new_item,logreg,all,15548,0.5363310576615599
+select_1_selected,selected,new_subject,logreg,was wrong,2489,0.4497320389773166
+select_1_selected,selected,new_subject,logreg,was correct,13059,0.5530586237869507
+select_1_selected,selected,new_subject,logreg,all,15548,0.5365175979578295
+select_1_selected,selected,both,logreg,was wrong,325,0.4642216588099553
+select_1_selected,selected,both,logreg,was correct,1619,0.551557850310822
+select_1_selected,selected,both,logreg,all,1944,0.5369568923695763
+select_1_spread,spread,new_item,logreg,was wrong,2457,0.4480869368324961
+select_1_spread,spread,new_item,logreg,was correct,13091,0.5536283473132212
+select_1_spread,spread,new_item,logreg,all,15548,0.536949980606819
+select_1_spread,spread,new_subject,logreg,was wrong,2489,0.44907030175398294
+select_1_spread,spread,new_subject,logreg,was correct,13059,0.5540780263600464
+select_1_spread,spread,new_subject,logreg,all,15548,0.5372678754374524
+select_1_spread,spread,both,logreg,was wrong,325,0.46794053099142535
+select_1_spread,spread,both,logreg,was correct,1619,0.5533864552272958
+select_1_spread,spread,both,logreg,all,1944,0.5391015141899204

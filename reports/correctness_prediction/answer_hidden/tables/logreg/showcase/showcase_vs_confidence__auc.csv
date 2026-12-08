@@ -1,0 +1,10 @@
+regime,curve,auc,n,n_correct,model_family
+no knowledge,answer revealed,0.8475195101046554,870,326,logreg
+no knowledge,answer hidden,0.554143359797907,870,326,logreg
+no knowledge,self-report,0.5095633345362685,870,326,logreg
+partial knowledge,answer revealed,0.8549865075288804,870,693,logreg
+partial knowledge,answer hidden,0.6860738131924573,870,693,logreg
+partial knowledge,self-report,0.7722421959710095,870,693,logreg
+full knowledge,answer revealed,0.9233966745843232,870,842,logreg
+full knowledge,answer hidden,0.7840388530709197,870,842,logreg
+full knowledge,self-report,0.7625127248048863,870,842,logreg

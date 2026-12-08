@@ -6,9 +6,12 @@ answer before confirming. A trial can have several selection presses when the pa
 changed their mind; only the last one counts as the choice, as in `features/last_visited.py`.
 
 **Time zero** is the start of the trial's first fixation on the answer screen. The fixation
-report and the press table share the tracker's clock but neither records the moment the
-screen appeared, and `CONFIRM_FINAL_ANSWER_RT` is measured from the same first fixation, so
-every time here is on the same footing as that column. `decision_ms` is the decision time.
+report and the press table share the tracker's clock. The report starts its record of the
+answer screen at a set moment (`IP_START_TIME`) and cuts the fixation under way then, so on
+nearly every trial the first fixation starts at that moment; on 76 Study 1 trials and 7 Study 2
+trials it starts more than 100 ms later. `CONFIRM_FINAL_ANSWER_RT` counts from about 20 ms
+before that moment on the typical trial, so the times here run about 20 ms shorter than that
+column. `decision_ms` is the decision time.
 
 **What the models see stops at the decision.** Fixations that start after the final selection
 press (the participant looking around before confirming) are left out of the dwell times and

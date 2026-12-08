@@ -82,6 +82,11 @@ NO_RUNNER: dict[str, str] = {
     "text_qa_relationship": "a sequence of map/contrast calls; see the analysis's overview.ipynb",
     "correctness_prediction/person_variance": "360 per-person fits, about 5 minutes; see the analysis's overview.ipynb",
     "correctness_prediction/knowledge_regimes": "Study 2; see the analysis's overview.ipynb",
+    "correctness_prediction/answer_hidden": (
+        "each module has its own `main`: python -m src.analyses.correctness_prediction.answer_hidden.<module>, "
+        "for run first, then discrimination, deliberation, matching, tracker, showcase, wrong_trials; "
+        "about ten minutes the first time; see the analysis's overview.ipynb"
+    ),
 }
 
 

@@ -32,3 +32,5 @@ saying why.
 |---|---|---|
 | 2026-11-18 | the files in `restructure/` and `superseded-2026-11/` | the restructure is finished, and the project's direction changed after Study 2 |
 | 2026-12-07 | `retired-2026-12/code-walkthrough.md` | no longer needed |
+| 2026-12-08 | `archive/feature_sets/select_2.json`, `select_2_plus_last_confirm.json` (from `configs/feature_sets/`, at the repo root's `archive/`) | dropped from the model comparisons; `select_2` is `select_1` with `skip_rate__correct` swapped for `RT_normalized_contrast`, and the other adds the two last-look features. Moved back, they join every comparison that reads all of `configs/feature_sets/` |
+| 2026-12-08 | `archive/explorations/layout_features/` (from `src/explorations/`, at the repo root's `archive/`) | what it found became the flagship model, `extended_selection`, which the paper's comparison scores. It no longer runs: its imports name `src.explorations.layout_features`, and its key is gone from `ANALYSES` in `lib/plotting/output.py` |

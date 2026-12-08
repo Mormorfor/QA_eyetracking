@@ -24,8 +24,8 @@ One JSON per named set of model features: `{"identifier": ..., "columns": [...]}
 
 | file | features | what it is |
 |---|---|---|
-| `select_1_plus_last_confirm.json` | 12 | attention + last fixation — the best performer |
-| `extended_selection.json` | 14 | the twelve, plus whether the correct answer sat at the top (`at_top__correct`) and its length next to the other answers (`log2_words_rel__correct`). Both describe the screen, not the gaze (`features/layout.py`) |
+| `extended_selection.json` | 14 | the flagship: `select_1_plus_last_confirm`, plus whether the correct answer sat at the top (`at_top__correct`) and its length next to the other answers (`log2_words_rel__correct`). Both describe the screen, not the gaze (`features/layout.py`) |
+| `select_1_plus_last_confirm.json` | 12 | attention + last fixation |
 | `last_confirm_compact.json` | 2 | last fixation only |
 | `select_1.json` | 10 | the hand-picked attention set |
 | `correct_mean_wrong_RT.json` | 2 | reading-time baseline |
@@ -38,14 +38,7 @@ name. `modeling/feature_sets.py::load_feature_sets` reads them all.
 (`python scripts/run_analysis.py --name correctness_prediction`); its `PAPER_MODELS` names
 these six, so a set saved here later does not join the paper's comparison by itself. All 41 column
 names across the six files (17 different columns) exist in `features/model_ready.csv`.
-
-**Candidates, not in the paper's comparison** — compared beside the five in
-`analyses/correctness_prediction/overview.ipynb`, which reads every file here:
-
-| file | features | what it is |
-|---|---|---|
-| `select_2.json` | 10 | `select_1` with `skip_rate__correct` swapped for `RT_normalized_contrast` (reading time per word on the correct answer minus the wrong answers' mean) |
-| `select_2_plus_last_confirm.json` | 12 | `select_2` + the two last-fixation features |
+`analyses/correctness_prediction/overview.ipynb` compares every file here.
 
 `src/explorations/feature_search/column_options.py` can also *write* here: it produces
 machine-searched sets (`pruned`, `aic`, …) for the parked feature-search work. Those are

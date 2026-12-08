@@ -1,0 +1,16 @@
+regime,curve,model,auc,n,n_correct,model_family
+no knowledge,known,select_1,0.8022543756766511,870,326,logreg
+no knowledge,position,select_1_position,0.554879217791411,870,326,logreg
+no knowledge,selected,select_1_selected,0.5666106549981955,870,326,logreg
+no knowledge,spread,select_1_spread,0.575271788163118,870,326,logreg
+no knowledge,self-report,self-report,0.5095633345362685,870,326,logreg
+partial knowledge,known,select_1,0.8197674892590148,870,693,logreg
+partial knowledge,position,select_1_position,0.6693243981379574,870,693,logreg
+partial knowledge,selected,select_1_selected,0.681312723685605,870,693,logreg
+partial knowledge,spread,select_1_spread,0.67494150544998,870,693,logreg
+partial knowledge,self-report,self-report,0.7722421959710095,870,693,logreg
+full knowledge,known,select_1,0.8896547336274178,870,842,logreg
+full knowledge,position,select_1_position,0.7766796742449948,870,842,logreg
+full knowledge,selected,select_1_selected,0.7520783847980997,870,842,logreg
+full knowledge,spread,select_1_spread,0.7753435697319306,870,842,logreg
+full knowledge,self-report,self-report,0.7625127248048863,870,842,logreg

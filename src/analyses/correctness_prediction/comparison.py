@@ -33,7 +33,7 @@ scores higher than another, from the trial predictions the comparison also retur
 
 from __future__ import annotations
 
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
@@ -52,13 +52,18 @@ from src.analyses.correctness_prediction.knowledge_regimes import descriptives a
 # The paper's model comparison: these sets from `configs/feature_sets/`, by name. Named
 # rather than "every file in the folder", because other code can save sets there too.
 PAPER_MODELS: List[str] = [
-    "select_1_plus_last_confirm",
     "extended_selection",
+    "select_1_plus_last_confirm",
     "last_confirm_compact",
     "select_1",
     "correct_mean_wrong_RT",
     "total_answering_RT_normalized",
 ]
+
+# The flagship model against the twelve features it extends: do the two layout features
+# add anything? Tested on its own (`model_pairs.py`), so its p-value is not corrected for
+# the other pairs in the comparison.
+PLANNED_PAIR: Tuple[str, str] = ("extended_selection", "select_1_plus_last_confirm")
 
 # The KnowQA test that pools every regime; the same label `descriptives` uses.
 POOLED = "all"

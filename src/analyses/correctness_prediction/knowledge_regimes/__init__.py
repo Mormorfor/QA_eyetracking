@@ -7,6 +7,6 @@ regimes, and its predicted probability set against the participants' own confide
 * `confidence_correlation` -- how the model's predicted probability relates to the
   confidence rating.
 
-Six participants, three sessions each, 870 trials. Every participant does all three
+Eighteen participants, three sessions each, 2,610 trials. Every participant does all three
 regimes, so splitting by regime splits each person's trials (`pitfalls.md` §3).
 """

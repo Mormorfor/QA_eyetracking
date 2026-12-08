@@ -7,7 +7,7 @@ Two ways to get an interval, each with or without clustering by participant:
   approximation, so it is the default for the paper's coefficients.
 * **Wald** (`wald_logreg_coef_cis`): a sandwich formula, no refitting. Hundreds
   of times faster, so it is used inside cross-validation. It warns when there
-  are no more participants than parameters, as on Study 2 (6 participants).
+  are no more participants than parameters.
 
 `compute_vif` measures how much each feature is explained by the others.
 """
@@ -96,8 +96,8 @@ def wald_logreg_coef_cis(
     rescue a very small ``G``. The meat has rank at most ``min(G, k)``, so with
     ``G <= k`` it cannot support ``k`` parameters, and ``pinv`` hides that --
     see the warning in the code. Check ``n_clusters`` in the output: Study 2
-    has only 6 participants, fewer than the parameters of the headline model
-    (11).
+    has 18 participants, not many more than the 11 to 13 parameters of the
+    paper's models.
 
     Reading, in the order worth reading it:
 

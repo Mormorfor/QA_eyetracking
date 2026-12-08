@@ -1,0 +1,7 @@
+model,regime,mean_p,n,model_family
+select_1_plus_last_confirm,no knowledge,0.3594958761597056,870,logreg
+select_1_plus_last_confirm,partial knowledge,0.5852888182160342,870,logreg
+select_1_plus_last_confirm,full knowledge,0.7244821348470548,870,logreg
+selected_deliberation,no knowledge,0.3633013300427667,870,logreg
+selected_deliberation,partial knowledge,0.47004990247785855,870,logreg
+selected_deliberation,full knowledge,0.5771456172453411,870,logreg

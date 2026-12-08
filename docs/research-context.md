@@ -111,8 +111,8 @@ Draft. These are the threads in play, not decisions; a new todo will set the ord
 | What | Where (under `src/`) |
 |---|---|
 | Study 1 analyses (the paper's code) | `analyses/`: `scan_strategies`, `last_visitation`, `attention_allocation`, `correctness_by_length`, `correctness_prediction`, `error_analysis`, `text_qa_relationship` |
-| Study 2, the paper's path | `analyses/correctness_prediction/knowledge_regimes/` |
-| Study 2 and the new direction | `explorations/`: `regime_probability`, `answer_hidden`, `knowledge_detection`, `position_bias`, `guessability`, `drift_diffusion` |
+| Study 2, the paper's path | `analyses/correctness_prediction/knowledge_regimes/`; with the answer key hidden from the model, `analyses/correctness_prediction/answer_hidden/` |
+| Study 2 and the new direction | `explorations/`: `regime_probability`, `knowledge_detection`, `position_bias`, `guessability`, `drift_diffusion` |
 | Study 2 materials and design | `experiment/`, and `notebooks/experiment/` |
 | Data preparation | `ingest/`, `features/` (see `data-pipeline.md`) |
 

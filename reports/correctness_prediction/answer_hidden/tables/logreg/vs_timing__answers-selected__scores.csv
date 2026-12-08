@@ -1,0 +1,13 @@
+dataset,test,model,n_features,balanced_accuracy,ci_low,ci_high,n_folds,n_scored,splits_pooled,note,model_family
+l1,both,no_tracker_time,1,0.6298528173242545,0.5973526101672536,0.6623530244812553,10.0,1944.0,val,,logreg
+l1,both,no_tracker,4,0.6369524530674452,0.6045117921478521,0.6693931139870383,10.0,1944.0,val,,logreg
+l1,both,chosen_selected,12,0.6445952176131491,0.6089809955906387,0.6802094396356595,10.0,1944.0,val,,logreg
+knowqa,no knowledge,no_tracker_time,1,0.545510420425839,,,,870.0,,,logreg
+knowqa,no knowledge,no_tracker,4,0.5452059274630098,,,,870.0,,,logreg
+knowqa,no knowledge,chosen_selected,12,0.5473768495128113,,,,870.0,,,logreg
+knowqa,partial knowledge,no_tracker_time,1,0.6337099811676083,,,,870.0,,,logreg
+knowqa,partial knowledge,no_tracker,4,0.6504267860200064,,,,870.0,,,logreg
+knowqa,partial knowledge,chosen_selected,12,0.6577029373639544,,,,870.0,,,logreg
+knowqa,full knowledge,no_tracker_time,1,0.7418985408890397,,,,870.0,,,logreg
+knowqa,full knowledge,no_tracker,4,0.7388870037326094,,,,870.0,,,logreg
+knowqa,full knowledge,chosen_selected,12,0.7293858160841534,,,,870.0,,,logreg

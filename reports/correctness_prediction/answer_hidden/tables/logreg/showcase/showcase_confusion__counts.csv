@@ -1,0 +1,9 @@
+dataset,test,model,paper_model,answers,TP,TN,FP,FN,n,sensitivity,specificity,balanced_accuracy,model_family
+l1,both,select_1_plus_last_confirm,showcase,known,1309,281,44,310,1944,0.8085237801111798,0.8646153846153846,0.8365695823632822,logreg
+l1,both,selected_deliberation,showcase,selected,1217,177,148,402,1944,0.7516985793699815,0.5446153846153846,0.6481569819926831,logreg
+knowqa,no knowledge,select_1_plus_last_confirm,showcase,known,214,482,62,112,870,0.656441717791411,0.8860294117647058,0.7712355647780584,logreg
+knowqa,no knowledge,selected_deliberation,showcase,selected,104,422,122,222,870,0.31901840490797545,0.7757352941176471,0.5473768495128113,logreg
+knowqa,partial knowledge,select_1_plus_last_confirm,showcase,known,489,155,22,204,870,0.7056277056277056,0.8757062146892656,0.7906669601584856,logreg
+knowqa,partial knowledge,selected_deliberation,showcase,selected,430,123,54,263,870,0.6204906204906205,0.6949152542372882,0.6577029373639544,logreg
+knowqa,full knowledge,select_1_plus_last_confirm,showcase,known,648,27,1,194,870,0.7695961995249406,0.9642857142857143,0.8669409569053275,logreg
+knowqa,full knowledge,selected_deliberation,showcase,selected,687,18,10,155,870,0.815914489311164,0.6428571428571429,0.7293858160841534,logreg

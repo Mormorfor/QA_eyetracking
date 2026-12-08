@@ -104,7 +104,7 @@ is `combined` with the evidence-driven eyes:
 **Caching.** The fits are slow -- 40 minutes for Study 2, nearly two hours for Study 1 --
 so `run_variants` saves every fit's parameters, and its scores on fresh draws, under
 `reports/_cache/drift_diffusion/addm/` and reads them back on a later run with the same inputs,
-as `explorations/answer_hidden/cache.py`
+as `analyses/correctness_prediction/answer_hidden/cache.py`
 does. The inputs are fingerprinted: the variation's settings, the number of simulated copies and
 the seed, each group's or regime's trials and visits and the answer layout (by their contents),
 the guesses where the values come from them, and the code that simulates, scores and fits (the

@@ -506,7 +506,7 @@ Most come from research on value-based choice. **Not reviewed by Diana.**
 | **gaze bias** | how much an option's evidence is discounted while it is not being looked at: θ in the aDDM, γ in GLAM. No discount means gaze does not shape the choice |
 | **GLAM** | the Gaze-weighted Linear Accumulator Model (Thomas et al. 2019): a race between all the options, each one's evidence scaled by its share of the gaze. Fitted per group or knowledge regime, with and without gaze, in `explorations/drift_diffusion/glam.py` |
 | **the decision** (in the drift-diffusion code) | the final selection press. Only gaze before it enters a model (`explorations/drift_diffusion/data.py` says why) |
-| **answer-hidden features** | features that describe the four answers without saying which one is correct: by screen position, by whether the participant selected it, or summarised over all four (`explorations/answer_hidden/`). The paper's features, by contrast, are built around the correct answer |
+| **answer-hidden features** | features that describe the four answers without saying which one is correct: by screen position, by whether the participant selected it, or summarised over all four (`analyses/correctness_prediction/answer_hidden/`). The paper's features, by contrast, are built around the correct answer |
 | **selected version** | answer-hidden features rebuilt around the answer the participant selected |
 | **no-eye-tracker set** | answering time, button presses and the time from select to confirm: what a study gets without an eye tracker |
 | **lucky guess** | a right answer under no knowledge |

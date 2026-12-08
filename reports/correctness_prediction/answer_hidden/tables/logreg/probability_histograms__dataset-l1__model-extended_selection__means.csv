@@ -1,0 +1,37 @@
+model,answers,test,model_family,outcome,n,mean_prob
+extended_selection,known,new_item,logreg,was wrong,2457,0.24261351251383015
+extended_selection,known,new_item,logreg,was correct,13091,0.7580321976886337
+extended_selection,known,new_item,logreg,all,15548,0.6765822549645218
+extended_selection,known,new_subject,logreg,was wrong,2489,0.24162455635954425
+extended_selection,known,new_subject,logreg,was correct,13059,0.7589691654763827
+extended_selection,known,new_subject,logreg,all,15548,0.6761501062988802
+extended_selection,known,both,logreg,was wrong,325,0.24615750178936158
+extended_selection,known,both,logreg,was correct,1619,0.7673493106410648
+extended_selection,known,both,logreg,all,1944,0.6802159063834496
+extended_selection_position,position,new_item,logreg,was wrong,2457,0.44942852358512053
+extended_selection_position,position,new_item,logreg,was correct,13091,0.5523390818210305
+extended_selection_position,position,new_item,logreg,all,15548,0.5360764601600045
+extended_selection_position,position,new_subject,logreg,was wrong,2489,0.4510684740860464
+extended_selection_position,position,new_subject,logreg,was correct,13059,0.5535975727289776
+extended_selection_position,position,new_subject,logreg,all,15548,0.5371842123918117
+extended_selection_position,position,both,logreg,was wrong,325,0.46706128063597324
+extended_selection_position,position,both,logreg,was correct,1619,0.5536634177788199
+extended_selection_position,position,both,logreg,all,1944,0.5391851798305559
+extended_selection_selected,selected,new_item,logreg,was wrong,2457,0.44831705819037576
+extended_selection_selected,selected,new_item,logreg,was correct,13091,0.5527918926437924
+extended_selection_selected,selected,new_item,logreg,all,15548,0.5362820734868561
+extended_selection_selected,selected,new_subject,logreg,was wrong,2489,0.44978431800204793
+extended_selection_selected,selected,new_subject,logreg,was correct,13059,0.553682311870089
+extended_selection_selected,selected,new_subject,logreg,all,15548,0.5370498120799196
+extended_selection_selected,selected,both,logreg,was wrong,325,0.465002974240664
+extended_selection_selected,selected,both,logreg,was correct,1619,0.5512833293228468
+extended_selection_selected,selected,both,logreg,all,1944,0.5368588872437782
+extended_selection_spread,spread,new_item,logreg,was wrong,2457,0.449849763706613
+extended_selection_spread,spread,new_item,logreg,was correct,13091,0.5548801204292001
+extended_selection_spread,spread,new_item,logreg,all,15548,0.5382825138902628
+extended_selection_spread,spread,new_subject,logreg,was wrong,2489,0.44941456133261504
+extended_selection_spread,spread,new_subject,logreg,was correct,13059,0.5544391924547636
+extended_selection_spread,spread,new_subject,logreg,all,15548,0.5376263350542603
+extended_selection_spread,spread,both,logreg,was wrong,325,0.4698348808945843
+extended_selection_spread,spread,both,logreg,was correct,1619,0.5543283782354713
+extended_selection_spread,spread,both,logreg,all,1944,0.5402026649454569

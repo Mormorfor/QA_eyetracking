@@ -125,7 +125,7 @@ archive/        superseded work, kept deliberately
 1. **Imports only point downwards** — `lib` → `config` → `ingest` → `features` → `modeling` →
    `analyses`. Nothing imports `analyses`, and `lib` imports nothing from the project.
 
-   **Five standing exceptions, all deliberate and all load-bearing:**
+   **Three standing exceptions, all deliberate and all load-bearing:**
 
    - **`ingest/` may import `features/`.** This is not drift — it is how the pipeline is built.
      `ingest/build.py` is the composition root and `ingest/registry.py` is the recipe, and
@@ -140,27 +140,13 @@ archive/        superseded work, kept deliberately
      (`feature_search/column_options.py`) wants its *run* half and gets the *plot* half with it. Noted where it lives; the fix is to
      split run from plot, which is a signature change on the paper's main run path and so was
      flagged rather than done.
-   - **`explorations/answer_hidden/` imports `analyses/correctness_prediction/`** — the model
-     comparison, the Study 2 helpers (loading, prediction, the discrimination test against
-     the confidence rating) and the paper's figure functions.
-     It scores the paper's models with
-     the correct answer hidden from them, so it must score them exactly as the paper does; a
-     copy could drift. Agreed with Diana 2026-11-06. The paper's plot functions are called
-     with `save=False` and the figures saved under `explorations/answer_hidden`, so nothing
-     lands in the paper's report folders.
    - **`explorations/guessability/no_knowledge.py` imports
      `analyses/correctness_prediction/knowledge_regimes/descriptives.py`** — the Study 2
      loading, the L1 model fit and its predictions, the metrics and the figure functions. It
      scores that model on the no-knowledge trials without the most guessable questions, so the
      model and predictions must be the Study 2 analysis's own; a copy could drift. Agreed with
-     Diana 2026-11-16. Same arrangement as `answer_hidden`: the figure functions are called with
-     `save=False` and the figures saved under `explorations/guessability`.
-   - **`explorations/layout_features/` imports `analyses/correctness_prediction/`** — the model
-     comparison (through `answer_hidden`) and the Study 2 helpers (loading, fitting the L1 model,
-     its predictions). It adds answer position and length to the paper's models, so they must be
-     scored exactly as the paper scores its own. Agreed with Diana 2026-12-02. It calls none of
-     the paper's figure functions; its figures are its own, saved under
-     `explorations/layout_features`.
+     Diana 2026-11-16. The figure functions are called with `save=False` and the figures saved
+     under `explorations/guessability`, so nothing lands in the paper's report folders.
 2. **`analyses/` is paper code, `explorations/` is not**, and the path says which.
 
 **Entry points.** `python scripts/run_analysis.py --list` says what can be run without Jupyter.

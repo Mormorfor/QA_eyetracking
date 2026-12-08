@@ -374,7 +374,8 @@ def get_rt_tfd_feature_cols(df: pd.DataFrame) -> List[str]:
         parts exist only for Study 1);
       - the comparisons of the correct answer with the wrong ones:
         f"{metric}_{suffix}" for each suffix in RT_TFD_CONTRAST_SUFFIXES;
-      - the total answering time (`total_answering_RT`).
+      - the total answering time (`total_answering_RT`) and the same time per
+        word on screen (`total_answering_RT_normalized`).
     """
     cols: List[str] = []
     regions = list(ANSWER_SCREEN.regions) + list(RT_TFD_PARAGRAPH_REGIONS)
@@ -387,8 +388,9 @@ def get_rt_tfd_feature_cols(df: pd.DataFrame) -> List[str]:
             col = f"{metric}_{suffix}"
             if col in df.columns:
                 cols.append(col)
-    if Con.TOTAL_ANSWERING_RT in df.columns:
-        cols.append(Con.TOTAL_ANSWERING_RT)
+    for col in (Con.TOTAL_ANSWERING_RT, Con.TOTAL_ANSWERING_RT_NORMALIZED):
+        if col in df.columns:
+            cols.append(col)
     return cols
 
 
@@ -400,11 +402,19 @@ def get_full_feature_cols(df: pd.DataFrame) -> List[str]:
       - pattern-breaking features
       - last-before-confirm / last-before-select one-hots (LAST_ALL)
       - RT / TFD / TimeSinceOffset features (per-region: answer + paragraph)
+      - the number of selection presses (`ANSWER_PRESS_NUMBER`)
+
+    Left out: the opening-scan interactions (`PATTERN_INTERACTION_COLS`), the
+    paragraph dwell shares (`PARAGRAPH_BASED`), the last-look columns that
+    repeat others (see `get_last_visited_feature_cols`), and the answer layout
+    columns (where each answer sat and how many words it has).
     """
     cols: List[str] = []
     cols.extend(get_area_feature_cols(df))
     cols.extend(get_derived_feature_cols(df))
     cols.extend(get_pattern_feature_cols(df))
+    if Con.NUM_OF_SELECTS in df.columns:
+        cols.append(Con.NUM_OF_SELECTS)
     cols.extend(get_last_visited_feature_cols(df))
     cols.extend(get_rt_tfd_feature_cols(df))
     return cols
