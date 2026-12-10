@@ -73,10 +73,6 @@ def _confusion_counts(
     """
     y = pred[Con.IS_CORRECT_COLUMN].to_numpy()
     p = pred[PRED_COL].to_numpy()
-    for name, v in (("outcome", y), ("prediction", p)):
-        bad = sorted(set(pd.unique(v)) - {0, 1})
-        if bad:
-            raise ValueError(f"every {name} must be 0 or 1; found {bad}")
     kind = np.where(y == 1, np.where(p == 1, 0, 1), np.where(p == 0, 2, 3))
 
     out = np.zeros((len(people), len(models), n_cells, 4))

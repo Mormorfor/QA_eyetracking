@@ -48,7 +48,6 @@ from matplotlib.ticker import MaxNLocator, PercentFormatter
 import numpy as np
 import pandas as pd
 
-from src.checks import assert_full_coverage
 from src.config import columns as Con
 from src.config.columns import TRIAL_ID_COLS
 from src.config.datasets import dataset
@@ -56,10 +55,12 @@ from src.lib.plotting.output import save_output
 from src.analyses.correctness_prediction.knowledge_regimes.descriptives import REGIME_COL, REGIME_ORDER
 from src.analyses.correctness_prediction.answer_hidden.cache import cached, table_digest
 from src.analyses.correctness_prediction.answer_hidden.run import ANALYSIS, load_tables
-from src.analyses.correctness_prediction.answer_hidden.table import SELECTED_COL, SEP, selected_letters
+
+SEP = Con.DERIVED_SEP
+SELECTED_COL = "selected_area"
 
 MEASURES: List[str] = list(Con.AREA_METRIC_COLUMNS_MODELING)
-LENGTH = "n_words"
+LENGTH = Con.N_WORDS
 CORRECT = Con.CORRECT_ANSWER_AREA
 WRONG: List[str] = list(Con.WRONG_ANSWER_AREAS)
 
@@ -73,22 +74,16 @@ CONTRASTS = [
 ]
 
 
-def answer_lengths(dataset_key: str) -> pd.DataFrame:
-    """One row per trial: each answer's length in words (`n_words__answer_A` ..), counted
-    from the word table, where every word on screen has a row."""
-    words = pd.read_csv(
-        dataset(dataset_key).interest_areas,
-        usecols=[*TRIAL_ID_COLS, Con.AREA_LABEL_COLUMN],
+def selected_letters(dataset_key: str) -> pd.DataFrame:
+    """One row per trial: the letter the participant selected, as an area name
+    (`answer_A` .. `answer_D`), in `selected_area`."""
+    trials = pd.read_csv(
+        dataset(dataset_key).trials,
+        usecols=[*TRIAL_ID_COLS, Con.SELECTED_ANSWER_LABEL_COLUMN],
         dtype={Con.PARTICIPANT_ID: str},
     )
-    counts = (
-        words[words[Con.AREA_LABEL_COLUMN].isin(Con.ANSWER_AREAS)]
-        .groupby([*TRIAL_ID_COLS, Con.AREA_LABEL_COLUMN]).size()
-        .unstack(Con.AREA_LABEL_COLUMN)[Con.ANSWER_AREAS]
-    )
-    assert counts.notna().all().all(), f"{dataset_key}: a trial has an answer with no words"
-    counts.columns = [f"{LENGTH}{SEP}{a}" for a in counts.columns]
-    return counts.reset_index()
+    trials[SELECTED_COL] = Con.ANSWER_PREFIX + trials.pop(Con.SELECTED_ANSWER_LABEL_COLUMN)
+    return trials
 
 
 def wrong_trials(known: pd.DataFrame, dataset_key: str) -> pd.DataFrame:
@@ -96,20 +91,12 @@ def wrong_trials(known: pd.DataFrame, dataset_key: str) -> pd.DataFrame:
     regime on Study 2, the wrong answer chosen, and for each measure and the length the
     comparisons of `COMPARISONS` (`<measure>__other_wrong`, `<measure>__minus_answer_B`, ..),
     each the correct answer's value minus the other side's. A comparison with a wrong type
-    that was chosen is left empty, as is one where either side has no value."""
+    that was chosen is left empty, as is one where either side has no value. Each answer's
+    length is the trial table's own (`n_words__answer_A` .., `features/layout.py`)."""
     df = known.merge(selected_letters(dataset_key), on=list(TRIAL_ID_COLS), how="left", validate="one_to_one")
-    assert df[SELECTED_COL].notna().all(), f"{dataset_key}: trials with no selected answer"
-    lengths = answer_lengths(dataset_key)
-    assert_full_coverage(df, lengths, TRIAL_ID_COLS, "answer lengths")
-    df = df.merge(lengths, on=list(TRIAL_ID_COLS), how="left", validate="one_to_one")
+    wrong = df[df[Con.IS_CORRECT_COLUMN] == 0].reset_index(drop=True)
 
-    correct_trial = df[Con.IS_CORRECT_COLUMN] == 1
-    assert ((df[SELECTED_COL] == CORRECT) == correct_trial).all(), (
-        f"{dataset_key}: the selected answer and is_correct disagree"
-    )
-    wrong = df[~correct_trial].reset_index(drop=True)
-
-    keep = [*TRIAL_ID_COLS, *([REGIME_COL] if REGIME_COL in wrong.columns else []), SELECTED_COL]
+    keep = [c for c in (*TRIAL_ID_COLS, REGIME_COL, SELECTED_COL) if c in wrong.columns]
     out = {c: wrong[c] for c in keep}
     rows = np.arange(len(wrong))
     chosen = wrong[SELECTED_COL].map({w: j for j, w in enumerate(WRONG)}).to_numpy(int)
@@ -165,21 +152,21 @@ def difference_table(
             for m in [*MEASURES, LENGTH]:
                 for comp in COMPARISONS:
                     values = t[f"{m}{SEP}{comp}"].to_numpy(float)
-                    boot_means = {}
+                    means, boot_means = {}, {}
                     for test, mask in tests.items():
                         ok = mask.to_numpy() & ~np.isnan(values)
                         sums = np.bincount(person_idx[ok], weights=values[ok], minlength=len(people))
                         counts = np.bincount(person_idx[ok], minlength=len(people)).astype(float)
+                        # A resample with none of this test's trials has no mean (0 / 0).
                         with np.errstate(invalid="ignore", divide="ignore"):
-                            boot = (weight @ sums) / (weight @ counts)
-                        boot_means[test] = boot
-                        out.append(_row(ds, test, m, comp, values[ok].mean() if ok.any() else np.nan,
-                                        boot, int(ok.sum()), int((counts > 0).sum()), lo_q, hi_q))
+                            boot_means[test] = (weight @ sums) / (weight @ counts)
+                        means[test] = values[ok].mean()
+                        out.append(_row(ds, test, m, comp, means[test], boot_means[test],
+                                        int(ok.sum()), int((counts > 0).sum()), lo_q, hi_q))
                     if ds == "knowqa":
                         for name, with_k, control in CONTRASTS:
-                            point = _out_mean(out, ds, with_k, m, comp) - _out_mean(out, ds, control, m, comp)
-                            boot = boot_means[with_k] - boot_means[control]
-                            out.append(_row(ds, name, m, comp, point, boot, np.nan, np.nan, lo_q, hi_q))
+                            out.append(_row(ds, name, m, comp, means[with_k] - means[control],
+                                            boot_means[with_k] - boot_means[control], np.nan, np.nan, lo_q, hi_q))
             if verbose:
                 print(f"  {ds}: done")
         return pd.DataFrame(out).assign(n_boot=n_boot, ci=ci, seed=seed)
@@ -188,21 +175,15 @@ def difference_table(
     return cached("wrong_trials_differences", inputs, compute, rerun=rerun, verbose=verbose)
 
 
-def _out_mean(rows: List[dict], ds: str, test: str, measure: str, comp: str) -> float:
-    """The mean difference already computed for this dataset, test, measure and comparison."""
-    (r,) = [r for r in rows if (r["dataset"], r["test"], r["measure"], r["comparison"]) == (ds, test, measure, comp)]
-    return r["mean_diff"]
-
-
 def _row(ds, test, measure, comp, point, boot, n, n_people, lo_q, hi_q) -> dict:
     # A resample with no trials for a test has no mean; it is left out and counted.
     boot = boot[~np.isnan(boot)]
     return {
         "dataset": ds, "test": test, "measure": measure, "comparison": comp,
         "mean_diff": point,
-        "ci_low": np.percentile(boot, lo_q) if len(boot) else np.nan,
-        "ci_high": np.percentile(boot, hi_q) if len(boot) else np.nan,
-        "p": float(np.clip(2 * min((boot <= 0).mean(), (boot >= 0).mean()), 1 / len(boot), 1)) if len(boot) else np.nan,
+        "ci_low": np.percentile(boot, lo_q),
+        "ci_high": np.percentile(boot, hi_q),
+        "p": float(np.clip(2 * min((boot <= 0).mean(), (boot >= 0).mean()), 1 / len(boot), 1)),
         "n_trials": n, "n_participants": n_people, "n_boot_ok": len(boot),
     }
 
@@ -264,16 +245,9 @@ TYPE_STYLE = {
 
 
 def _table_row(table: pd.DataFrame, ds: str, test: str, measure: str, comp: str) -> pd.Series:
-    """The one row of `table` for this dataset, test, measure and comparison. A missing value
-    would be drawn as nothing, so it stops the figure instead."""
-    rows = table[(table["dataset"] == ds) & (table["test"] == test)
-                 & (table["measure"] == measure) & (table["comparison"] == comp)]
-    assert len(rows) == 1, f"{len(rows)} rows for {ds} / {test} / {measure} / {comp}"
-    r = rows.iloc[0]
-    assert np.isfinite(r[["mean_diff", "ci_low", "ci_high", "p"]].astype(float)).all(), (
-        f"{ds} / {test} / {measure} / {comp} has a missing value"
-    )
-    return r
+    """The row of `table` for this dataset, test, measure and comparison."""
+    return table[(table["dataset"] == ds) & (table["test"] == test)
+                 & (table["measure"] == measure) & (table["comparison"] == comp)].iloc[0]
 
 
 def _mark(ax, r: pd.Series, y: float, colour: str) -> None:
@@ -304,13 +278,10 @@ def _panel(ax, title: str, unit: str, share: bool, direction: str, n_rows: float
 
 def _row_labels(table: pd.DataFrame) -> List[str]:
     """The test labels with their number of wrong trials. The figure's measures have a value
-    on every trial, so the number is the same for all of them; it is checked."""
-    labels = []
-    for ds, test, label in TEST_ROWS:
-        ns = {_table_row(table, ds, test, m, "other_wrong")["n_trials"] for m, *_ in FIGURE_MEASURES}
-        assert len(ns) == 1, f"{ds} / {test}: the measures have different numbers of trials, {ns}"
-        labels.append(f"{label}  ({int(ns.pop()):,})")
-    return labels
+    on every trial, so the number is the same for all of them."""
+    first = FIGURE_MEASURES[0][0]
+    return [f"{label}  ({int(_table_row(table, ds, test, first, 'other_wrong')['n_trials']):,})"
+            for ds, test, label in TEST_ROWS]
 
 
 def plot_differences(

@@ -216,7 +216,7 @@ def plot_correctness_by_sequence_len_continuous(
     d["_seq_len"] = d[seq_col].apply(_seq_len)
 
     trial_df = d.groupby([Con.TRIAL_ID, Con.PARTICIPANT_ID], as_index=False).agg(
-        seq_len=("_seq_len", "first"), is_correct=(correct_col, "first")
+        seq_len=("_seq_len", "first"), **{Con.IS_CORRECT_COLUMN: (correct_col, "first")}
     )
 
     if max_len is not None:
@@ -225,8 +225,8 @@ def plot_correctness_by_sequence_len_continuous(
     agg = (
         trial_df.groupby("seq_len", as_index=False)
         .agg(
-            n=("is_correct", "size"),
-            k_correct=("is_correct", "sum"),
+            n=(Con.IS_CORRECT_COLUMN, "size"),
+            k_correct=(Con.IS_CORRECT_COLUMN, "sum"),
         )
         .sort_values("seq_len")
         .reset_index(drop=True)
@@ -823,7 +823,7 @@ def plot_correctness_by_trial_mean_dwell_continuous(
 
     trial_df = d.groupby([Con.TRIAL_ID, Con.PARTICIPANT_ID], as_index=False).agg(
         trial_mean_dwell=("_trial_mean_dwell", "first"),
-        is_correct=(correct_col, "first"),
+        **{Con.IS_CORRECT_COLUMN: (correct_col, "first")},
     )
 
     if x_max is not None:
@@ -881,8 +881,8 @@ def plot_correctness_by_trial_mean_dwell_continuous(
     agg = (
         trial_df.groupby("_bin", as_index=False)
         .agg(
-            n=("is_correct", "size"),
-            k_correct=("is_correct", "sum"),
+            n=(Con.IS_CORRECT_COLUMN, "size"),
+            k_correct=(Con.IS_CORRECT_COLUMN, "sum"),
         )
         .sort_values("_bin")
         .reset_index(drop=True)
@@ -1041,7 +1041,7 @@ def plot_correctness_by_total_answering_rt_continuous(
     # to one row per trial before counting.
     trial_df = d.groupby([Con.TRIAL_ID, Con.PARTICIPANT_ID], as_index=False).agg(
         total_answering_rt=(rt_col, "first"),
-        is_correct=(correct_col, "first"),
+        **{Con.IS_CORRECT_COLUMN: (correct_col, "first")},
     )
 
     trial_df["total_answering_rt_sec"] = trial_df["total_answering_rt"] / 1000
@@ -1114,8 +1114,8 @@ def plot_correctness_by_total_answering_rt_continuous(
     agg = (
         trial_df.groupby("_bin", as_index=False)
         .agg(
-            n=("is_correct", "size"),
-            k_correct=("is_correct", "sum"),
+            n=(Con.IS_CORRECT_COLUMN, "size"),
+            k_correct=(Con.IS_CORRECT_COLUMN, "sum"),
         )
         .sort_values("_bin")
         .reset_index(drop=True)
@@ -1285,9 +1285,9 @@ def summarize_correctness_by_pref_group(
     sub[pref_col] = pd.Categorical(sub[pref_col], categories=list(group_order), ordered=True)
 
     tmp = summarize_binary_by_group(
-        trial_df=sub.rename(columns={pref_col: "group", correct_col: "is_correct"}),
+        trial_df=sub.rename(columns={pref_col: "group", correct_col: Con.IS_CORRECT_COLUMN}),
         group_col="group",
-        outcome_col="is_correct",
+        outcome_col=Con.IS_CORRECT_COLUMN,
     ).sort_values("group")
 
     # The column names of the saved preference tables.

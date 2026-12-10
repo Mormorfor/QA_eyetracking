@@ -83,6 +83,7 @@ NO_RUNNER: dict[str, str] = {
     "correctness_prediction/person_variance": "360 per-person fits, about 5 minutes; see the analysis's overview.ipynb",
     "correctness_prediction/knowledge_regimes": "Study 2; see the analysis's overview.ipynb",
     "correctness_prediction/answer_hidden": (
+        "build its tables first (python scripts/build_answer_hidden.py --dataset l1, then --dataset knowqa); "
         "each module has its own `main`: python -m src.analyses.correctness_prediction.answer_hidden.<module>, "
         "for run first, then discrimination, deliberation, matching, tracker, showcase, wrong_trials; "
         "about ten minutes the first time; see the analysis's overview.ipynb"

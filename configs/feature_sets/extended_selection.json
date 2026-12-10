@@ -14,6 +14,6 @@
     "last_before_confirm_correct",
     "last_before_confirm_question",
     "at_top__correct",
-    "log2_words_rel__correct"
+    "n_words_rel__correct"
   ]
 }

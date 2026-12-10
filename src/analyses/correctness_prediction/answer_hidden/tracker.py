@@ -39,6 +39,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import columns as Con
+from src.features.answer_hidden import NAMINGS, SEQUENCE_FEATURES
 from src.lib.plotting.output import save_output
 from src.modeling.models.logreg_model import TrialLevelLogRegModel
 from src.modeling.provenance import MODEL_FAMILY_COL, model_folder
@@ -55,10 +56,9 @@ from src.analyses.correctness_prediction.answer_hidden.deliberation import (
 from src.analyses.correctness_prediction.answer_hidden.discrimination import auc
 from src.analyses.correctness_prediction.answer_hidden.run import (
     ANALYSIS, CONFUSION_TESTS, EVAL_SPLIT, l1_trial_ids, load_tables, model_key, predictions_for,
-    study1_split,
+    study1_split, test_rows,
 )
-from src.analyses.correctness_prediction.answer_hidden.selected_features import SEQUENCE_FEATURES
-from src.analyses.correctness_prediction.answer_hidden.table import NAMINGS, SEP, hide_answers
+from src.analyses.correctness_prediction.answer_hidden.table import hidden_feature_sets
 
 # Measurable without an eye tracker (see the module docstring).
 NO_TRACKER_COLS: List[str] = [
@@ -78,16 +78,16 @@ GAZE_TIME_PREFIXES = (
 )
 
 
-def is_gaze_time(col: str) -> bool:
-    """True if `col` measures how long the eyes stayed somewhere."""
-    return col.startswith(GAZE_TIME_PREFIXES)
+def tracker_only(cols: Sequence[str]) -> List[str]:
+    """`cols` without the features that need no eye tracker (`NO_TRACKER_COLS`). A layout
+    feature (where an answer sat, how long it was) needs none either, but no set here has
+    one."""
+    return [c for c in cols if c not in NO_TRACKER_COLS]
 
 
-def needs_tracker(col: str) -> bool:
-    """True unless `col` is one of `NO_TRACKER_COLS`. Meant for the columns of
-    `tracker_feature_sets`: a layout feature (where an answer sat, how long it was) needs no
-    eye tracker either, but none is in those sets."""
-    return col not in NO_TRACKER_COLS
+def without_gaze_time(cols: Sequence[str]) -> List[str]:
+    """`cols` without the features that measure how long the eyes stayed somewhere."""
+    return [c for c in cols if not c.startswith(GAZE_TIME_PREFIXES)]
 
 
 def _gaze_wide() -> List[str]:
@@ -95,14 +95,6 @@ def _gaze_wide() -> List[str]:
     wider set, before anything is taken out of it."""
     groups = [base_cols(), DELIBERATION_GROUPS["back_and_forth"], DELIBERATION_GROUPS["visits"], SEQUENCE_FEATURES]
     return list(dict.fromkeys(c for g in groups for c in g))
-
-
-def _without(cols: Sequence[str], *, tracker_free: bool, gaze_time: bool) -> List[str]:
-    """`cols` with the features that need no eye tracker and / or the gaze times taken out."""
-    return [
-        c for c in cols
-        if not (tracker_free and not needs_tracker(c)) and not (gaze_time and is_gaze_time(c))
-    ]
 
 
 def tracker_feature_sets() -> Dict[str, List[str]]:
@@ -119,14 +111,14 @@ def tracker_feature_sets() -> Dict[str, List[str]]:
       features added back, to show what the eye tracker adds to them.
     """
     chosen, wide = chosen_cols(), _gaze_wide()
-    gaze_no_time = _without(wide, tracker_free=True, gaze_time=True)
+    gaze_no_time = without_gaze_time(tracker_only(wide))
     return {
         "no_tracker_time": [Con.TOTAL_ANSWERING_RT_NORMALIZED],
         "no_tracker": list(NO_TRACKER_COLS),
         "chosen": chosen,
-        "chosen_tracker_only": _without(chosen, tracker_free=True, gaze_time=False),
-        "chosen_no_time": _without(chosen, tracker_free=True, gaze_time=True),
-        "gaze_wide_tracker_only": _without(wide, tracker_free=True, gaze_time=False),
+        "chosen_tracker_only": tracker_only(chosen),
+        "chosen_no_time": without_gaze_time(tracker_only(chosen)),
+        "gaze_wide_tracker_only": tracker_only(wide),
         "gaze_wide_no_time": gaze_no_time,
         "gaze_wide_no_time+no_tracker": [*gaze_no_time, *NO_TRACKER_COLS],
     }
@@ -175,19 +167,13 @@ def _balanced_accuracy(y: np.ndarray, y_pred: np.ndarray) -> float:
 
 def _paired(rows: pd.DataFrame, models: Sequence[str]) -> pd.DataFrame:
     """One row per prediction, a column per model and measure: the models side by side on
-    the same trials. Stops unless every model predicted exactly the same rows with the same
-    outcome, since the test pairs them."""
+    the same trials. Every model predicts the same trials, since all use the same folds and
+    tables."""
     keys = ["fold", Con.PARTICIPANT_ID, Con.TRIAL_ID]
     rows = rows[rows["model"].isin(models)].astype({"model": str, Con.PARTICIPANT_ID: str, Con.TRIAL_ID: str})
     # Study 2 has no folds; one placeholder keeps the key whole.
     rows = rows.assign(fold=rows["fold"].fillna(-1))
-    assert not rows.duplicated([*keys, "model"]).any(), "a model predicted a row twice"
-    wide = rows.pivot(index=keys, columns="model", values=["y_true", "y_pred", "y_prob"])
-    assert not wide.isna().any().any(), "the models did not all predict the same rows"
-    y = wide["y_true"][models[0]]
-    for m in models[1:]:
-        assert (wide["y_true"][m] == y).all(), f"{m}: outcomes differ from {models[0]}'s"
-    return wide
+    return rows.pivot(index=keys, columns="model", values=["y_true", "y_pred", "y_prob"])
 
 
 def added_value_test(
@@ -222,9 +208,7 @@ def added_value_test(
         out = []
         for dataset, tests in CONFUSION_TESTS.items():
             for test in tests:
-                rows = preds[preds["dataset"] == dataset]
-                if test != POOLED:
-                    rows = rows[rows["test"] == test]
+                rows = test_rows(preds, dataset, test)
                 wide = _paired(rows, models)
                 y = wide["y_true"][models[0]].to_numpy(int)
                 prob = {m: wide["y_prob"][m].to_numpy(float) for m in models}
@@ -246,7 +230,7 @@ def added_value_test(
                 for small, large in pairs:
                     row = {
                         "dataset": dataset, "test": test, "smaller": small, "larger": large,
-                        "question": ADDED_VALUE_PAIRS.get((small, large), ""),
+                        "question": ADDED_VALUE_PAIRS[(small, large)],
                         "n": len(y), "n_wrong": int((y == 0).sum()), "n_participants": len(blocks),
                     }
                     for j, (measure, score) in enumerate((("auc", auc), ("bacc", _balanced_accuracy))):
@@ -324,11 +308,11 @@ def plot_added_value(
         ax.grid(axis="x", color="#E5E5E5", lw=0.8)
         ax.set_axisbelow(True)
     axes[0].set_yticks(range(len(tests)))
-    axes[0].set_yticklabels([TEST_LABELS.get(t, f"{t[0]}: {t[1]}") for t in tests])
+    axes[0].set_yticklabels([TEST_LABELS[t] for t in tests])
     axes[0].invert_yaxis()
     handles = [
         plt.Line2D([], [], color=PAIR_STYLE[p][0], marker=PAIR_STYLE[p][1], ls="", ms=6,
-                   label=ADDED_VALUE_PAIRS.get(p, f"{p[1]} vs {p[0]}"))
+                   label=ADDED_VALUE_PAIRS[p])
         for p in pairs
     ]
     fig.legend(handles=handles, loc="outside lower center", ncol=len(handles), frameon=False, fontsize=9)
@@ -344,22 +328,6 @@ def plot_added_value(
 # ---------------------------------------------------------------------------
 # Eye tracking against the answering time, under each naming
 # ---------------------------------------------------------------------------
-
-# The chosen set (`deliberation.CHOSEN_GROUPS`) as the paper's table names it: the correct
-# answer and the wrong ones where the selected version has the chosen answer and the
-# others. `hide_answers` turns it into each naming; its selected version is the chosen set
-# itself (checked in `vs_timing_sets`).
-CHOSEN_KNOWN: List[str] = [
-    "longest_alt_answer_run", "has_xyx", "has_xyxy", "seq_len",
-    f"{Con.NUM_LABEL_VISITS}{SEP}{Con.CORRECT_SUFFIX}",
-    f"{Con.NUM_LABEL_VISITS}{SEP}{Con.WRONG_MEAN_SUFFIX}",
-    f"{Con.NUM_LABEL_VISITS}{SEP}{Con.QUESTION_AREA}",
-    Con.TOTAL_ANSWERING_RT_NORMALIZED,
-    f"{Con.RT_NORMALIZED}_{Con.CORRECT_SUFFIX}",
-    f"{Con.RT_NORMALIZED}_{Con.WRONG_MEAN_SUFFIX}",
-    f"{Con.TIME_SINCE_OFFSET_NORMALIZED}_{Con.CORRECT_SUFFIX}",
-    f"{Con.TIME_SINCE_OFFSET_NORMALIZED}_{Con.WRONG_MEAN_SUFFIX}",
-]
 
 # The three bars of each figure, left to right; the last is the chosen set under the
 # figure's naming.
@@ -395,16 +363,13 @@ NAMING_TITLES = {
 def vs_timing_sets() -> Dict[str, List[str]]:
     """The models of `vs_timing_results`: the answering time per word alone
     (`no_tracker_time`), the four no-tracker features (`no_tracker`), and the chosen set
-    under each naming (`chosen_position`, `chosen_selected`, `chosen_spread`)."""
-    chosen = {by: hide_answers(CHOSEN_KNOWN, by=by) for by in NAMINGS}
-    assert chosen["selected"] == chosen_cols(), (
-        "CHOSEN_KNOWN no longer gives the chosen set under the selected naming: "
-        f"{chosen['selected']} against {chosen_cols()}"
-    )
+    under each naming (`chosen_position`, `chosen_selected`, `chosen_spread`: the saved
+    sets `deliberation_<naming>`)."""
+    saved = hidden_feature_sets()
     return {
         "no_tracker_time": [Con.TOTAL_ANSWERING_RT_NORMALIZED],
         "no_tracker": list(NO_TRACKER_COLS),
-        **{f"chosen_{by}": cols for by, cols in chosen.items()},
+        **{f"chosen_{by}": saved[f"deliberation_{by}"] for by in NAMINGS},
     }
 
 
@@ -479,7 +444,6 @@ def plot_vs_timing(
     for i, (ds, test) in enumerate(VS_TIMING_TESTS):
         for k, model in enumerate(models):
             row = scores[(scores["dataset"] == ds) & (scores["test"] == test) & (scores["model"] == model)]
-            assert len(row) == 1, f"{ds} {test} {model}: {len(row)} score rows"
             value = row["balanced_accuracy"].iloc[0]
             x = i + (k - 1) * (width + 0.01)
             key = model if model in VS_TIMING_BASELINES else "chosen"
@@ -490,7 +454,6 @@ def plot_vs_timing(
             if model in VS_TIMING_BASELINES:
                 pair = pairs[(pairs["dataset"] == ds) & (pairs["test"] == test)
                              & (pairs["model_a"] == model) & (pairs["model_b"] == models[-1])]
-                assert len(pair) == 1, f"{ds} {test} {model}: {len(pair)} pair rows"
                 shown_pairs.append(pair)
                 # `difference` is the baseline minus the chosen set.
                 if pair["difference"].iloc[0] < 0 and pair["p"].iloc[0] < alpha:

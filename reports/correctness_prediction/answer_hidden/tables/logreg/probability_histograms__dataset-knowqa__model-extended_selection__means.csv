@@ -1,37 +1,37 @@
 model,answers,test,model_family,outcome,n,mean_prob
-extended_selection,known,no knowledge,logreg,was wrong,544,0.19162831913886966
-extended_selection,known,no knowledge,logreg,was correct,326,0.6373601803542787
-extended_selection,known,no knowledge,logreg,all,870,0.35864968322648266
-extended_selection,known,partial knowledge,logreg,was wrong,177,0.2178772866108099
-extended_selection,known,partial knowledge,logreg,was correct,693,0.6908755419983615
-extended_selection,known,partial knowledge,logreg,all,870,0.5946448624539977
-extended_selection,known,full knowledge,logreg,was wrong,28,0.18106205790156737
-extended_selection,known,full knowledge,logreg,was correct,842,0.7514503179521101
-extended_selection,known,full knowledge,logreg,all,870,0.7330929946401386
-extended_selection_position,position,no knowledge,logreg,was wrong,544,0.34759512163119455
-extended_selection_position,position,no knowledge,logreg,was correct,326,0.3849281904377714
-extended_selection_position,position,no knowledge,logreg,all,870,0.3615842945403257
-extended_selection_position,position,partial knowledge,logreg,was wrong,177,0.36922634716750197
-extended_selection_position,position,partial knowledge,logreg,was correct,693,0.49231847198890544
-extended_selection_position,position,partial knowledge,logreg,all,870,0.46727559142179237
-extended_selection_position,position,full knowledge,logreg,was wrong,28,0.3918880024246248
-extended_selection_position,position,full knowledge,logreg,was correct,842,0.5663910035757016
-extended_selection_position,position,full knowledge,logreg,all,870,0.5607748150329084
-extended_selection_selected,selected,no knowledge,logreg,was wrong,544,0.35096367944694185
-extended_selection_selected,selected,no knowledge,logreg,was correct,326,0.39437985791729174
-extended_selection_selected,selected,no knowledge,logreg,all,870,0.3672322704599694
-extended_selection_selected,selected,partial knowledge,logreg,was wrong,177,0.37344957791780065
-extended_selection_selected,selected,partial knowledge,logreg,was correct,693,0.5017921821984815
-extended_selection_selected,selected,partial knowledge,logreg,all,870,0.4756811006379292
-extended_selection_selected,selected,full knowledge,logreg,was wrong,28,0.39134104514817875
-extended_selection_selected,selected,full knowledge,logreg,was correct,842,0.568265542504415
-extended_selection_selected,selected,full knowledge,logreg,all,870,0.5625714207504212
-extended_selection_spread,spread,no knowledge,logreg,was wrong,544,0.343091042684121
-extended_selection_spread,spread,no knowledge,logreg,was correct,326,0.38656590941127034
-extended_selection_spread,spread,no knowledge,logreg,all,870,0.3593816249290068
-extended_selection_spread,spread,partial knowledge,logreg,was wrong,177,0.3673582082339282
-extended_selection_spread,spread,partial knowledge,logreg,was correct,693,0.4942261867301251
-extended_selection_spread,spread,partial knowledge,logreg,all,870,0.46841511524296775
-extended_selection_spread,spread,full knowledge,logreg,was wrong,28,0.3868474950692517
-extended_selection_spread,spread,full knowledge,logreg,was correct,842,0.569293671537968
-extended_selection_spread,spread,full knowledge,logreg,all,870,0.5634218405711587
+extended_selection,known,no knowledge,logreg,was wrong,544,0.1912675507411341
+extended_selection,known,no knowledge,logreg,was correct,326,0.6372755662138945
+extended_selection,known,no knowledge,logreg,all,870,0.35839239332058215
+extended_selection,known,partial knowledge,logreg,was wrong,177,0.21714815527688033
+extended_selection,known,partial knowledge,logreg,was correct,693,0.6903028238530589
+extended_selection,known,partial knowledge,logreg,all,870,0.5940403223151467
+extended_selection,known,full knowledge,logreg,was wrong,28,0.18921898181215951
+extended_selection,known,full knowledge,logreg,was correct,842,0.7508156966652233
+extended_selection,known,full knowledge,logreg,all,870,0.7327413196354694
+extended_selection_position,position,no knowledge,logreg,was wrong,544,0.34737853552306497
+extended_selection_position,position,no knowledge,logreg,was correct,326,0.3848282408477286
+extended_selection_position,position,no knowledge,logreg,all,870,0.3614114136102378
+extended_selection_position,position,partial knowledge,logreg,was wrong,177,0.368695215199924
+extended_selection_position,position,partial knowledge,logreg,was correct,693,0.4923405743238829
+extended_selection_position,position,partial knowledge,logreg,all,870,0.46718513919176713
+extended_selection_position,position,full knowledge,logreg,was wrong,28,0.39008600317709646
+extended_selection_position,position,full knowledge,logreg,was correct,842,0.5665469198786741
+extended_selection_position,position,full knowledge,logreg,all,870,0.5608677179618418
+extended_selection_selected,selected,no knowledge,logreg,was wrong,544,0.35150298938384006
+extended_selection_selected,selected,no knowledge,logreg,was correct,326,0.3945255476770646
+extended_selection_selected,selected,no knowledge,logreg,all,870,0.3676240859396921
+extended_selection_selected,selected,partial knowledge,logreg,was wrong,177,0.37290328339303996
+extended_selection_selected,selected,partial knowledge,logreg,was correct,693,0.5019432851612349
+extended_selection_selected,selected,partial knowledge,logreg,all,870,0.4756903192842572
+extended_selection_selected,selected,full knowledge,logreg,was wrong,28,0.3895735136723778
+extended_selection_selected,selected,full knowledge,logreg,was correct,842,0.5686853624153789
+extended_selection_selected,selected,full knowledge,logreg,all,870,0.5629208431454893
+extended_selection_spread,spread,no knowledge,logreg,was wrong,544,0.34330208967848735
+extended_selection_spread,spread,no knowledge,logreg,was correct,326,0.38635256500712134
+extended_selection_spread,spread,no knowledge,logreg,all,870,0.3594336471004812
+extended_selection_spread,spread,partial knowledge,logreg,was wrong,177,0.36712345007764813
+extended_selection_spread,spread,partial knowledge,logreg,was correct,693,0.4944575379616704
+extended_selection_spread,spread,partial knowledge,logreg,all,870,0.4685516373231969
+extended_selection_spread,spread,full knowledge,logreg,was wrong,28,0.38564877048134677
+extended_selection_spread,spread,full knowledge,logreg,was correct,842,0.5695857840967722
+extended_selection_spread,spread,full knowledge,logreg,all,870,0.5636659721643217

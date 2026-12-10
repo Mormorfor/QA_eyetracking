@@ -1,0 +1,20 @@
+{
+  "identifier": "deliberation_spread",
+  "columns": [
+    "longest_alt_answer_run",
+    "has_xyx",
+    "has_xyxy",
+    "seq_len",
+    "num_label_visits__answer_max",
+    "num_label_visits__answer_mean",
+    "num_label_visits__answer_min",
+    "num_label_visits__question",
+    "total_answering_RT_normalized",
+    "RT_normalized_answer_max",
+    "RT_normalized_answer_mean",
+    "RT_normalized_answer_min",
+    "TimeSinceOffset_normalized_answer_max",
+    "TimeSinceOffset_normalized_answer_mean",
+    "TimeSinceOffset_normalized_answer_min"
+  ]
+}

@@ -34,12 +34,12 @@ from src.analyses.correctness_prediction.knowledge_regimes.descriptives import (
     PROB_COL,
     REGIME_COL,
     REGIME_ORDER,
+    _bin_probability,
 )
 from src.analyses.correctness_prediction.answer_hidden.cache import cached, table_digest
 from src.analyses.correctness_prediction.answer_hidden.deliberation import CHOSEN_NAME, chosen_cols
 from src.analyses.correctness_prediction.answer_hidden.discrimination import (
     SELF_REPORT_COLOUR,
-    binned_probability,
     confidence_comparison,
     discrimination_table,
     knowqa_with_confidence,
@@ -317,7 +317,7 @@ def plot_vs_confidence(results, knowqa: pd.DataFrame, *, save: Optional[bool] = 
         curves = []
         for model, frame in frames.items():
             sub = frame[frame[REGIME_COL] == regime]
-            curves.append((LABELS[model], COLOURS[model], binned_probability(sub[PROB_COL], 5),
+            curves.append((LABELS[model], COLOURS[model], _bin_probability(sub[PROB_COL], 5),
                            sub[Con.IS_CORRECT_COLUMN]))
         curves.append(("self-report", SELF_REPORT_COLOUR, sub[CONFIDENCE_COL], sub[Con.IS_CORRECT_COLUMN]))
         for name, colour, score, yy in curves:

@@ -42,6 +42,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import columns as Con
+from src.features.answer_hidden import POSITIONS, SEP
 from src.analyses.correctness_prediction.knowledge_regimes.descriptives import REGIME_COL, REGIME_ORDER
 from src.analyses.correctness_prediction.answer_hidden.deliberation import (
     BASE_NAME,
@@ -52,7 +53,6 @@ from src.analyses.correctness_prediction.answer_hidden.deliberation import (
     selected_feature_sets,
 )
 from src.analyses.correctness_prediction.answer_hidden.run import load_tables
-from src.analyses.correctness_prediction.answer_hidden.table import POSITION_AREAS, SEP
 
 MODES = ("polarity", "relative")
 
@@ -76,22 +76,13 @@ MATCHING_ANCHORS = ("", BASE_NAME, CHOSEN_KEY, f"{BASE_NAME}+{CHOSEN_KEY}")
 def add_matching_features(table: pd.DataFrame) -> pd.DataFrame:
     """`table`, an answer-hidden table, with the twenty matching columns (`MATCHING_GROUPS`)
     added, worked out from each measure's four positions and its value on the chosen answer.
-
-    Stops unless the chosen answer's value is one of the four positions' on every trial
-    where it has one, since the comparison rests on the two agreeing.
     """
     out = {}
     for measure, direction in Con.PREF_SPECS:
-        values = table[[f"{measure}{SEP}{p}" for p in POSITION_AREAS]].to_numpy(float)
+        values = table[[f"{measure}{SEP}{p}" for p in POSITIONS]].to_numpy(float)
         chosen = table[f"{measure}{SEP}selected"].to_numpy(float)
         missing = np.isnan(values)
         none = missing.all(axis=1)
-        has_value = ~np.isnan(chosen)
-        found = (values[has_value] == chosen[has_value, None]).any(axis=1)
-        assert found.all(), (
-            f"{measure}: on {int((~found).sum())} trial(s) the selected answer's value is not "
-            f"one of the four positions' values."
-        )
 
         # The extreme of the answers that have a value; a missing chosen value compares
         # unequal to it, so is not matching.

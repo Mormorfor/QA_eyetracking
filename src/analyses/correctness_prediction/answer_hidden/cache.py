@@ -11,8 +11,10 @@ an old result can never be read back for new inputs.
 
 **What a fingerprint cannot see is a change to the code** that makes the result -- the
 model, the cross-validation, the comparison, the tests. After changing that, pass
-`rerun=True`. The saved answer-hidden table has the same limit: after changing the code
-that builds it, rebuild it (`run.load_tables(rebuild=True)`).
+`rerun=True`. The saved answer-hidden table is rebuilt only by
+`scripts/build_answer_hidden.py`: run it after changing the code that builds the table
+(`features/answer_hidden.py`) or rebuilding the paper's tables. A rebuilt table with
+different contents is a new fingerprint.
 
 The files go to `reports/_cache/answer_hidden/` (`config/outputs.py::CACHE_ROOT`). Each
 result is one pickle beside a small JSON naming what it was made from. Results made from

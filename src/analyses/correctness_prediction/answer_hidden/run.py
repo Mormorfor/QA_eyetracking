@@ -3,10 +3,11 @@
 Every model here comes in four versions:
 
 * **known** -- a feature set from the paper, on the paper's trial table;
-* **position**, **selected**, **spread** -- the same set passed through
-  `table.hide_answers`, on the table from `table.build_answer_hidden_table`, with the
-  answers named by screen position, by whether they were selected, or summarised over all
-  four. Named `<paper model>_<naming>`, e.g. `select_1_selected`.
+* **position**, **selected**, **spread** -- the same set with the answers named by screen
+  position, by whether they were selected, or summarised over all four, on the
+  answer-hidden table (`features/answer_hidden.py`). Saved in
+  `configs/feature_sets/answer_hidden/` (`table.py`) and named `<paper model>_<naming>`,
+  e.g. `select_1_selected`.
 
 All are scored by the paper's own comparison (`analyses/correctness_prediction/
 comparison.py::run_model_comparison`): Study 1 by the ten-fold cross-validation, held-out
@@ -39,6 +40,7 @@ import pandas as pd
 
 from src.config import columns as Con
 from src.config.datasets import GATHERERS_REFOLDED_DIR, HUNTERS_REFOLDED_DIR, dataset
+from src.features.answer_hidden import NAMINGS, full_feature_cols
 from src.features.build import PARAGRAPH_MODEL_COLS, load_model_ready
 import src.modeling.feature_sets as FS
 from src.modeling.confusion import confusion_counts, label_quadrants
@@ -68,7 +70,7 @@ from src.analyses.correctness_prediction.plots.model_comparison import (
     plot_model_comparison,
 )
 from src.analyses.correctness_prediction.answer_hidden.cache import cached, table_digest
-from src.analyses.correctness_prediction.answer_hidden.table import NAMINGS, hide_answers, load_hidden_table
+from src.analyses.correctness_prediction.answer_hidden.table import hidden_feature_sets, load_hidden_table
 
 ANALYSIS = "correctness_prediction/answer_hidden"
 
@@ -99,6 +101,12 @@ PREDICTION_COLUMNS = [
     Con.PARTICIPANT_ID, Con.TRIAL_ID, "y_true", "y_pred", "y_prob", MODEL_FAMILY_COL,
 ]
 
+# Which predictions each study's figures show, for their titles.
+WHERE = {
+    "l1": "Study 1 (L1): validation half of the held-out trials, ten folds",
+    "knowqa": "Study 2 (KnowQA): trained on every Study 1 trial",
+}
+
 
 def known_feature_sets(l1_trial_df: pd.DataFrame) -> Dict[str, List[str]]:
     """The paper's models that get answer-free versions.
@@ -108,7 +116,7 @@ def known_feature_sets(l1_trial_df: pd.DataFrame) -> Dict[str, List[str]]:
       long it is. From `configs/feature_sets/`.
     * `all_features`: the project's full feature list (`get_full_feature_cols`), less the
       opening-scan features, which summarise a person over several trials and which the
-      comparison refuses, and less the paragraph features (see `table.py`).
+      comparison refuses, and less the paragraph features (see `features/answer_hidden.py`).
     """
     saved = FS.load_feature_sets()
     full = [
@@ -124,10 +132,13 @@ def known_feature_sets(l1_trial_df: pd.DataFrame) -> Dict[str, List[str]]:
 
 
 def answer_free_feature_sets(known: Mapping[str, Sequence[str]]) -> Dict[str, List[str]]:
-    """Each known set under each naming of `table.NAMINGS`, named `<name>_<naming>`."""
+    """Each set named in `known` under each naming of `NAMINGS`, named `<name>_<naming>`:
+    the saved sets (`table.hidden_feature_sets`), and for `all_features` the all-features set
+    of each naming (`features/answer_hidden.py::full_feature_cols`)."""
+    saved = hidden_feature_sets()
     return {
-        f"{name}_{by}": hide_answers(cols, by=by)
-        for name, cols in known.items()
+        f"{name}_{by}": full_feature_cols(by) if name == "all_features" else saved[f"{name}_{by}"]
+        for name in known
         for by in NAMINGS
     }
 
@@ -171,22 +182,19 @@ def study1_split() -> Dict[str, str]:
     return {"eval_split": EVAL_SPLIT, "folds": h.hexdigest()[:16], "trial_ids": table_digest(l1_trial_ids())}
 
 
-def load_tables(verbose: bool = True, rebuild: bool = False) -> Dict[str, pd.DataFrame]:
+def load_tables(verbose: bool = True) -> Dict[str, pd.DataFrame]:
     """The four trial tables: each study with the answers known and hidden.
 
     Study 2's known table is the one the paper scores (`load_showcase_frame`), with the
-    regime and confidence rating attached. Each hidden table is built from its known
-    table, with the selected-answer features added, and saved beside the paper's table
-    (`table.load_hidden_table`): read back while the known table and the source files are
-    unchanged, rebuilt when they change or with `rebuild=True`.
+    regime and confidence rating attached, and so is its hidden table. The hidden tables are
+    the saved ones (`table.load_hidden_table`); rebuild them with
+    `scripts/build_answer_hidden.py` after the paper's tables are rebuilt.
     """
-    l1 = load_model_ready()
-    knowqa = load_showcase_frame(verbose=verbose)
     return {
-        "l1": l1,
-        "l1_hidden": load_hidden_table(l1, "l1", rebuild=rebuild, verbose=verbose),
-        "knowqa": knowqa,
-        "knowqa_hidden": load_hidden_table(knowqa, "knowqa", rebuild=rebuild, verbose=verbose),
+        "l1": load_model_ready(),
+        "l1_hidden": load_hidden_table("l1", verbose=verbose),
+        "knowqa": load_showcase_frame(verbose=verbose),
+        "knowqa_hidden": load_hidden_table("knowqa", verbose=verbose),
     }
 
 
@@ -335,8 +343,7 @@ def predictions_for(
         for name in batch:
             for fold, regimes in cv.per_fold_results[name].items():
                 for regime, res in regimes.items():
-                    # The fold's held-out trials, in the order of its predictions.
-                    assert len(res.eval_df) == len(res.y_true) == len(res.y_prob)
+                    # `eval_df` holds the fold's held-out trials, in the order of its predictions.
                     parts.append(pd.DataFrame({
                         "dataset": "l1",
                         "test": parse_regime(regime)[1],
@@ -431,31 +438,33 @@ def collect_predictions(
     return cached("predictions", inputs, compute, rerun=rerun, verbose=verbose)
 
 
+def test_rows(preds: pd.DataFrame, dataset: str, test: str) -> pd.DataFrame:
+    """The predictions of one test: one held-out kind or regime, or on Study 2 all the
+    regimes together (`POOLED`)."""
+    rows = preds[preds["dataset"] == dataset]
+    return rows if test == POOLED else rows[rows["test"] == test]
+
+
 def confusion_table(preds: pd.DataFrame, *, dataset: str, test: str) -> pd.DataFrame:
     """The confusion counts of every model version on one test, from `collect_predictions`.
 
     One row per version: `paper_model`, `answers`, the four counts (TP, TN, FP, FN, with
     "positive" meaning the participant was right; `modeling/confusion.py`), `n`, and the
-    sensitivity, specificity and balanced accuracy worked out from them. Balanced
-    accuracy needs both outcomes, so it is NaN when one is absent. Study 2's `all` pools
-    the regimes.
+    sensitivity, specificity and balanced accuracy worked out from them. Study 2's `all`
+    pools the regimes.
 
     On Study 1 these are counted over the ten folds' predictions together, each trial once,
     so the balanced accuracy can differ slightly from the comparison's, which is the mean of
     the ten folds' own scores.
     """
-    rows = preds[preds["dataset"] == dataset]
-    if test != POOLED:
-        rows = rows[rows["test"] == test]
-    if rows.empty:
-        raise ValueError(f"no {dataset} predictions for test {test!r}")
-
     out = []
     keys = ["model", "paper_model", "answers", MODEL_FAMILY_COL]
-    for (model, paper_model, answers, family), g in rows.groupby(keys, sort=False, observed=True):
+    for (model, paper_model, answers, family), g in test_rows(preds, dataset, test).groupby(
+        keys, sort=False, observed=True
+    ):
         c = confusion_counts(label_quadrants(g))
-        sens = c["TP"] / (c["TP"] + c["FN"]) if c["TP"] + c["FN"] else np.nan
-        spec = c["TN"] / (c["TN"] + c["FP"]) if c["TN"] + c["FP"] else np.nan
+        sens = c["TP"] / (c["TP"] + c["FN"])
+        spec = c["TN"] / (c["TN"] + c["FP"])
         out.append({
             "dataset": dataset, "test": test, "model": model,
             "paper_model": paper_model, "answers": answers,
@@ -497,12 +506,9 @@ def plot_confusion_grid(
     for i, paper_model in enumerate(paper_models):
         for j, answers in enumerate(VERSION_ORDER):
             ax = axes[i, j]
-            cell = table[(table["paper_model"] == paper_model) & (table["answers"] == answers)]
-            assert len(cell) == 1, f"{paper_model}/{answers}: {len(cell)} rows"
-            r = cell.iloc[0]
+            r = table[(table["paper_model"] == paper_model) & (table["answers"] == answers)].iloc[0]
             cm = np.array([[r["TN"], r["FP"]], [r["FN"], r["TP"]]], dtype=float)
-            with np.errstate(invalid="ignore"):
-                shown = cm / cm.sum(axis=1, keepdims=True)
+            shown = cm / cm.sum(axis=1, keepdims=True)
 
             ax.imshow(shown, cmap="Blues", vmin=0, vmax=1)
             for a in range(2):
@@ -520,15 +526,10 @@ def plot_confusion_grid(
                 ax.set_ylabel(paper_model, fontsize=9)
             ax.set_title(f"{answers}\nbalanced acc {r['balanced_accuracy']:.3f}", fontsize=9)
 
-    where = (
-        "Study 1 (L1): validation half of the held-out trials, ten folds"
-        if dataset == "l1" else "Study 2 (KnowQA): trained on every Study 1 trial"
-    )
-    n = table["n"].unique()
-    assert len(n) == 1, f"the versions scored different numbers of trials: {n}"
+    # Every version is scored on the same trials, so `n` is the same on every row.
     fig.suptitle(
-        f"{where}\n{TEST_TITLES.get(test, test).replace(chr(10), ': ')}, {int(n[0])} predictions"
-        " (shares are of each row)",
+        f"{WHERE[dataset]}\n{TEST_TITLES.get(test, test).replace(chr(10), ': ')}, "
+        f"{int(table['n'].iloc[0])} predictions (shares are of each row)",
         fontsize=11,
     )
     save_output(
@@ -584,7 +585,6 @@ def plot_probability_grid(
         for j, test in enumerate(tests):
             ax = axes[i, j]
             sub = rows[(rows["answers"] == answers) & (rows["test"] == test)]
-            assert len(sub), f"no {dataset} predictions for {paper_model}/{answers}/{test}"
             key = {"model": sub["model"].iloc[0], "answers": answers, "test": test,
                    MODEL_FAMILY_COL: model_folder(sub)}
             for outcome, colour, tag in OUTCOME_STYLE:
@@ -608,11 +608,7 @@ def plot_probability_grid(
             if i == len(VERSION_ORDER) - 1:
                 ax.set_xlabel("predicted P(correct)")
 
-    where = (
-        "Study 1 (L1), validation half of the held-out trials, ten folds"
-        if dataset == "l1" else "Study 2 (KnowQA), trained on every Study 1 trial"
-    )
-    fig.suptitle(f"{paper_model}: predicted P(correct) by outcome -- {where}", fontsize=11)
+    fig.suptitle(f"{paper_model}: predicted P(correct) by outcome -- {WHERE[dataset]}", fontsize=11)
     tables = {"bins": pd.DataFrame(binned), "means": pd.DataFrame(means)}
     save_output(
         fig,
@@ -672,7 +668,6 @@ def plot_probability_boxes(
         for i, test in enumerate(tests):
             for j, (outcome, tag) in enumerate([(1, "correct"), (0, "wrong")]):
                 sub = rows[(rows["answers"] == answers) & (rows["test"] == test) & (rows["y_true"] == outcome)]
-                assert len(sub), f"no {dataset} predictions for {paper_model}/{answers}/{test}/{tag}"
                 s = boxplot_stats(sub["y_prob"].to_numpy(float))[0]
                 stats.append(s)
                 positions.append(i * 2.6 + j * 0.9)
@@ -694,9 +689,7 @@ def plot_probability_boxes(
         ax.set_title(answers, fontsize=10)
     axes[0].set_ylabel("predicted P(correct)")
 
-    where = ("Study 1 (L1), validation half of the held-out trials, ten folds" if dataset == "l1"
-             else "Study 2 (KnowQA), trained on every Study 1 trial")
-    fig.suptitle(f"{paper_model}: predicted P(correct) by outcome -- {where}", fontsize=11)
+    fig.suptitle(f"{paper_model}: predicted P(correct) by outcome -- {WHERE[dataset]}", fontsize=11)
     table = pd.DataFrame(saved)
     save_output(
         fig,

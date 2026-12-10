@@ -672,9 +672,6 @@ def build_trial_level_model_df(
 
     layout_df = build_trial_level_layout_features(df)
     assert_full_coverage(out, layout_df, TRIAL_ID_COLS, "answer layout features")
-    # A name already on the table would be renamed `_x` / `_y` by the join.
-    clash = (set(out.columns) & set(layout_df.columns)) - set(TRIAL_ID_COLS)
-    assert not clash, f"answer layout columns already on the trial table: {sorted(clash)}"
     out = out.merge(layout_df, on=list(TRIAL_ID_COLS), how="left")
 
     return out

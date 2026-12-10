@@ -11,7 +11,7 @@
       "scores"
     ],
     "source": null,
-    "saved_at": "2026-12-07T14:23:46"
+    "saved_at": "2026-12-10T10:21:46"
   },
   "model_comparison__dataset-l1": {
     "plot": "model_comparison",
@@ -26,6 +26,35 @@
       "scores"
     ],
     "source": null,
-    "saved_at": "2026-12-07T14:23:46"
+    "saved_at": "2026-12-10T10:21:45"
+  },
+  "model_comparison_pairs__dataset-l1": {
+    "plot": "model_comparison_pairs",
+    "facets": {
+      "dataset": "l1"
+    },
+    "produced_by": "src.analyses.correctness_prediction.plots.model_comparison.plot_model_pairs",
+    "figure": "model_comparison_pairs__dataset-l1.png",
+    "subdir": "logreg",
+    "tables": [
+      "pairs"
+    ],
+    "source": null,
+    "saved_at": "2026-12-10T10:21:48"
+  },
+  "model_comparison_pairs__dataset-l1__pairs-planned": {
+    "plot": "model_comparison_pairs",
+    "facets": {
+      "dataset": "l1",
+      "pairs": "planned"
+    },
+    "produced_by": "src.analyses.correctness_prediction.plots.model_comparison.plot_model_pairs",
+    "figure": "model_comparison_pairs__dataset-l1__pairs-planned.png",
+    "subdir": "logreg",
+    "tables": [
+      "pairs"
+    ],
+    "source": null,
+    "saved_at": "2026-12-10T10:21:50"
   }
 }

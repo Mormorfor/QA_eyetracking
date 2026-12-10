@@ -38,7 +38,7 @@ from src.features.area_metrics import (
     create_skip_rate,
 )
 from src.features.last_visited import create_last_area_and_location_visited
-from src.features.layout import N_WORDS, SCREEN_POSITION, create_area_layout
+from src.features.layout import create_area_layout
 from src.features.pupil import (
     add_zscored_pupil_columns,
     create_first_encounter_pupil_size,
@@ -890,7 +890,7 @@ _PRODUCES = {
         C.NUM_LABEL_VISITS: "area",
         C.NUM_LOC_VISITS: "area",
     },
-    "create_area_layout": {N_WORDS: "area", SCREEN_POSITION: "area"},
+    "create_area_layout": {C.N_WORDS: "area", C.SCREEN_POSITION: "area"},
     # -- trial features: one value per trial
     "create_fixation_sequence_tags": {
         C.FIX_SEQUENCE_BY_LABEL: "trial",
@@ -904,11 +904,11 @@ _PRODUCES = {
         C.SIMPLIFIED_FIX_SEQ_BY_LABEL: "trial",
         C.SIMPLIFIED_FIX_SEQ_BY_LOCATION: "trial",
     },
-    "create_seq_len": {"seq_len": "trial"},
-    "create_has_xyx": {"has_xyx": "trial"},
-    "create_has_xyxy": {"has_xyxy": "trial"},
-    "create_longest_alt_answer_run": {"longest_alt_answer_run": "trial"},
-    "create_trial_mean_dwell": {"trial_mean_dwell": "trial"},
+    "create_seq_len": {C.SEQ_LEN: "trial"},
+    "create_has_xyx": {C.HAS_XYX: "trial"},
+    "create_has_xyxy": {C.HAS_XYXY: "trial"},
+    "create_longest_alt_answer_run": {C.LONGEST_ALT_ANSWER_RUN: "trial"},
+    "create_trial_mean_dwell": {C.TRIAL_MEAN_DWELL: "trial"},
 }
 
 

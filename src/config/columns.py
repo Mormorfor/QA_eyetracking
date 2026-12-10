@@ -285,6 +285,22 @@ MEAN_MIN_FIX_PUPIL_SIZE_Z = "mean_min_fix_pupil_size_z"
 FIRST_ENCOUNTER_AVG_PUPIL_SIZE = "first_encounter_avg_pupil_size"
 FIRST_ENCOUNTER_AVG_PUPIL_SIZE_Z = "first_encounter_avg_pupil_size_z"
 
+# Statistics of the merged sequence of areas, one value per trial
+# (`features/sequences.py`): how many visits it has; whether it goes X Y X, or
+# X Y X Y, between two answers; the longest back-and-forth between two answers, in
+# visits; and the average looking time per word over the trial.
+SEQ_LEN = "seq_len"
+HAS_XYX = "has_xyx"
+HAS_XYXY = "has_xyxy"
+LONGEST_ALT_ANSWER_RUN = "longest_alt_answer_run"
+TRIAL_MEAN_DWELL = "trial_mean_dwell"
+
+# Where each area sat on screen and how many words it showed: the screen, not the
+# gaze (`features/layout.py`). One value per trial and area. The model table's
+# layout columns are built from these; see "The answer layout" below.
+N_WORDS = "n_words"
+SCREEN_POSITION = "screen_position"  # question, or one of POSITIONS
+
 
 # ===========================================================================
 # 3. Lists and naming rules
@@ -350,6 +366,28 @@ DISTANCE_CLOSEST_SUFFIX = "distance_closest"
 
 # The separator between a metric and its area or comparison: skip_rate__contrast.
 DERIVED_SEP = "__"
+
+# --- The answer layout ----------------------------------------------------------
+#
+# The four answer positions by short name, in the order of LOC_CHOICES[1:].
+POSITIONS = ["top", "left", "right", "bottom"]
+
+# The model table's layout columns (`features/layout.py`) are <stem>__<area>,
+# where the area is an answer (answer_B), the correct one (correct), the chosen
+# one (SELECTED_SUFFIX) or a position (top):
+#
+#   at_left__answer_B        1 if answer B sat at the left, else 0 (AT_PREFIX + a position)
+#   n_words__correct         the correct answer's word count (N_WORDS)
+#   n_words_rel__correct     that, minus the mean word count of the trial's four answers
+#   log2_words__correct      log2 of its word count
+#   log2_words_rel__correct  that, minus the mean of the four answers' log2 word counts
+AT_PREFIX = "at_"
+N_WORDS_REL = "n_words_rel"
+LOG2_WORDS = "log2_words"
+LOG2_WORDS_REL = "log2_words_rel"
+
+# The area name for a value on the answer the participant chose: n_words__selected.
+SELECTED_SUFFIX = "selected"
 
 # --- The core per-area measurements ------------------------------------------
 #

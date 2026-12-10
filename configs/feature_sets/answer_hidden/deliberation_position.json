@@ -1,0 +1,23 @@
+{
+  "identifier": "deliberation_position",
+  "columns": [
+    "longest_alt_answer_run",
+    "has_xyx",
+    "has_xyxy",
+    "seq_len",
+    "num_label_visits__answer_0(top)",
+    "num_label_visits__answer_1(left)",
+    "num_label_visits__answer_2(right)",
+    "num_label_visits__answer_3(bottom)",
+    "num_label_visits__question",
+    "total_answering_RT_normalized",
+    "RT_normalized_answer_0(top)",
+    "RT_normalized_answer_1(left)",
+    "RT_normalized_answer_2(right)",
+    "RT_normalized_answer_3(bottom)",
+    "TimeSinceOffset_normalized_answer_0(top)",
+    "TimeSinceOffset_normalized_answer_1(left)",
+    "TimeSinceOffset_normalized_answer_2(right)",
+    "TimeSinceOffset_normalized_answer_3(bottom)"
+  ]
+}

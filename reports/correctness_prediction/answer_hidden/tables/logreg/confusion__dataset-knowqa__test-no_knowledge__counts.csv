@@ -1,7 +1,7 @@
 dataset,test,model,paper_model,answers,TP,TN,FP,FN,n,sensitivity,specificity,balanced_accuracy,model_family
 knowqa,no knowledge,select_1,select_1,known,203,466,78,123,870,0.6226993865030674,0.8566176470588235,0.7396585167809455,logreg
 knowqa,no knowledge,select_1_plus_last_confirm,select_1_plus_last_confirm,known,214,482,62,112,870,0.656441717791411,0.8860294117647058,0.7712355647780584,logreg
-knowqa,no knowledge,extended_selection,extended_selection,known,222,491,53,104,870,0.6809815950920245,0.9025735294117647,0.7917775622518946,logreg
+knowqa,no knowledge,extended_selection,extended_selection,known,226,492,52,100,870,0.6932515337423313,0.9044117647058824,0.7988316492241068,logreg
 knowqa,no knowledge,all_features,all_features,known,242,479,65,84,870,0.7423312883435583,0.8805147058823529,0.8114229971129556,logreg
 knowqa,no knowledge,select_1_position,select_1,position,96,414,130,230,870,0.294478527607362,0.7610294117647058,0.5277539696860339,logreg
 knowqa,no knowledge,select_1_selected,select_1,selected,105,412,132,221,870,0.3220858895705521,0.7573529411764706,0.5397194153735113,logreg
@@ -9,9 +9,9 @@ knowqa,no knowledge,select_1_spread,select_1,spread,101,422,122,225,870,0.309815
 knowqa,no knowledge,select_1_plus_last_confirm_position,select_1_plus_last_confirm,position,102,421,123,224,870,0.3128834355828221,0.7738970588235294,0.5433902472031757,logreg
 knowqa,no knowledge,select_1_plus_last_confirm_selected,select_1_plus_last_confirm,selected,107,406,138,219,870,0.3282208588957055,0.7463235294117647,0.5372721941537351,logreg
 knowqa,no knowledge,select_1_plus_last_confirm_spread,select_1_plus_last_confirm,spread,103,422,122,223,870,0.3159509202453988,0.7757352941176471,0.545843107181523,logreg
-knowqa,no knowledge,extended_selection_position,extended_selection,position,103,419,125,223,870,0.3159509202453988,0.7702205882352942,0.5430857542403464,logreg
-knowqa,no knowledge,extended_selection_selected,extended_selection,selected,114,405,139,212,870,0.3496932515337423,0.7444852941176471,0.5470892728256946,logreg
-knowqa,no knowledge,extended_selection_spread,extended_selection,spread,104,421,123,222,870,0.31901840490797545,0.7738970588235294,0.5464577318657524,logreg
+knowqa,no knowledge,extended_selection_position,extended_selection,position,102,417,127,224,870,0.3128834355828221,0.7665441176470589,0.5397137766149405,logreg
+knowqa,no knowledge,extended_selection_selected,extended_selection,selected,112,407,137,214,870,0.34355828220858897,0.7481617647058824,0.5458600234572357,logreg
+knowqa,no knowledge,extended_selection_spread,extended_selection,spread,101,419,125,225,870,0.3098159509202454,0.7702205882352942,0.5400182695777698,logreg
 knowqa,no knowledge,all_features_position,all_features,position,87,424,120,239,870,0.2668711656441718,0.7794117647058824,0.523141465175027,logreg
 knowqa,no knowledge,all_features_selected,all_features,selected,96,427,117,230,870,0.294478527607362,0.7849264705882353,0.5397024990977987,logreg
 knowqa,no knowledge,all_features_spread,all_features,spread,89,436,108,237,870,0.27300613496932513,0.8014705882352942,0.5372383616023096,logreg

@@ -423,11 +423,11 @@ def create_simplified_visit_counts(df: pd.DataFrame) -> pd.DataFrame:
 #: The five sequence statistics, in reporting order. `modeling/feature_sets.py`
 #: imports this list, so the model's feature names always match what is built.
 DERIVED_COLS = [
-    "seq_len",
-    "has_xyx",
-    "has_xyxy",
-    "longest_alt_answer_run",
-    "trial_mean_dwell",
+    Con.SEQ_LEN,
+    Con.HAS_XYX,
+    Con.HAS_XYXY,
+    Con.LONGEST_ALT_ANSWER_RUN,
+    Con.TRIAL_MEAN_DWELL,
 ]
 
 
@@ -457,10 +457,10 @@ def create_seq_len(
     missing.
     """
     out = _trial_sequences(df, seq_col)
-    out["seq_len"] = out["_seq"].apply(
+    out[Con.SEQ_LEN] = out["_seq"].apply(
         lambda s: len(s) if isinstance(s, (list, tuple)) else 0
     )
-    return out[list(Con.TRIAL_ID_COLS) + ["seq_len"]]
+    return out[list(Con.TRIAL_ID_COLS) + [Con.SEQ_LEN]]
 
 
 def create_has_xyx(
@@ -472,10 +472,10 @@ def create_has_xyx(
     question.
     """
     out = _trial_sequences(df, seq_col)
-    out["has_xyx"] = out["_seq"].apply(
+    out[Con.HAS_XYX] = out["_seq"].apply(
         lambda s: bool(has_back_and_forth_xyx(s)) if s is not None else False
     ).astype(int)
-    return out[list(Con.TRIAL_ID_COLS) + ["has_xyx"]]
+    return out[list(Con.TRIAL_ID_COLS) + [Con.HAS_XYX]]
 
 
 def create_has_xyxy(
@@ -487,10 +487,10 @@ def create_has_xyxy(
     question.
     """
     out = _trial_sequences(df, seq_col)
-    out["has_xyxy"] = out["_seq"].apply(
+    out[Con.HAS_XYXY] = out["_seq"].apply(
         lambda s: bool(has_back_and_forth_xyxy(s)) if s is not None else False
     ).astype(int)
-    return out[list(Con.TRIAL_ID_COLS) + ["has_xyxy"]]
+    return out[list(Con.TRIAL_ID_COLS) + [Con.HAS_XYXY]]
 
 
 def create_longest_alt_answer_run(
@@ -499,10 +499,10 @@ def create_longest_alt_answer_run(
     """`longest_alt_answer_run`: the longest back-and-forth between two answers,
     anywhere in the merged sequence. See `longest_alternating_answer_run`."""
     out = _trial_sequences(df, seq_col)
-    out["longest_alt_answer_run"] = out["_seq"].apply(
+    out[Con.LONGEST_ALT_ANSWER_RUN] = out["_seq"].apply(
         lambda s: longest_alternating_answer_run(s) if s is not None else 0
     ).astype(int)
-    return out[list(Con.TRIAL_ID_COLS) + ["longest_alt_answer_run"]]
+    return out[list(Con.TRIAL_ID_COLS) + [Con.LONGEST_ALT_ANSWER_RUN]]
 
 
 def create_trial_mean_dwell(
@@ -521,5 +521,5 @@ def create_trial_mean_dwell(
     g = df.groupby(list(Con.TRIAL_ID_COLS), as_index=False)[dwell_col].agg(
         _sum="sum", _n="count"
     )
-    g["trial_mean_dwell"] = g["_sum"] / g["_n"]
-    return g[list(Con.TRIAL_ID_COLS) + ["trial_mean_dwell"]]
+    g[Con.TRIAL_MEAN_DWELL] = g["_sum"] / g["_n"]
+    return g[list(Con.TRIAL_ID_COLS) + [Con.TRIAL_MEAN_DWELL]]

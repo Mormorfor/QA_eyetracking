@@ -64,6 +64,14 @@ answer-screen pipeline as Study 1, then the model table. There is no paragraph s
 **The pilots** are built by their own script, `python scripts/build_pilot.py --pilot <key>`,
 because they use an older identity scheme — see §9 item 3.
 
+**The answer-hidden tables**, used only by `analyses/correctness_prediction/answer_hidden/`,
+are built after the model tables, by their own script (end of §6):
+
+```
+python scripts/build_answer_hidden.py --dataset l1
+python scripts/build_answer_hidden.py --dataset knowqa
+```
+
 ---
 
 ## 3. Study 2's preparation — `ingest/knowqa.py`
@@ -194,6 +202,20 @@ separate file, so it is only checked to add no rows and to match at least one tr
 
 `load_model_ready` reads the table back with `participant_id` as text. Study 2's ids are all
 digits, and read as numbers they would not join with the other tables.
+
+**The answer-hidden table**, `features/answer_hidden.csv`, holds the same trials and
+measurements with nothing that says which answer is correct, for models that must not know it
+(`features/answer_hidden.py`). It reads the per-area values the paper's pipeline computes by
+screen position instead of by letter (`__answer_0(top)` .. `__answer_3(bottom)`); the reading
+times and the last looks, which the trial table keeps by letter, are moved to the position
+that letter held on the trial. From the four positions it works out the two other namings:
+against the chosen answer (`__selected`, `__unselected_mean`, ...), and the largest, average and
+smallest value over the four answers (`__answer_max`, ...). The comparisons of the correct
+answer with the wrong ones and the paragraph features are left out, since both are defined by
+the answer key. It also has six features about the chosen answer; the two about timing also read
+the press table and the answer screen's fixation report. It reads the three tables of §4, the
+fixation report and the press table, not `model_ready.csv`, so rebuild it whenever those are
+rebuilt.
 
 **EyeBench paragraph features** are a separate, extra table: per-trial paragraph-reading
 features made by the lab's EyeBench code, built by

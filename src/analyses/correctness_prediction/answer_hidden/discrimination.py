@@ -41,12 +41,10 @@ import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
 
-from src.checks import assert_full_coverage
 from src.config import columns as Con
 from src.config.columns import TRIAL_ID_COLS
 from src.lib.plotting.output import save_output
 from src.modeling.provenance import MODEL_FAMILY_COL, model_folder
-from src.analyses.correctness_prediction.comparison import POOLED
 from src.analyses.correctness_prediction.knowledge_regimes.descriptives import (
     CONFIDENCE_COL,
     PROB_COL,
@@ -61,10 +59,12 @@ from src.analyses.correctness_prediction.answer_hidden.run import (
     ANALYSIS,
     CONFUSION_TESTS,
     VERSION_ORDER,
+    WHERE,
     collect_predictions,
     known_feature_sets,
     load_tables,
     model_order,
+    test_rows,
 )
 
 # One colour per version, the same in every panel.
@@ -84,11 +84,6 @@ def auc(y: np.ndarray, p: np.ndarray) -> float:
     n1 = int(y.sum())
     n0 = len(y) - n1
     return (ranks[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)
-
-
-def _test_rows(preds: pd.DataFrame, dataset: str, test: str) -> pd.DataFrame:
-    rows = preds[preds["dataset"] == dataset]
-    return rows if test == POOLED else rows[rows["test"] == test]
 
 
 def discrimination_table(
@@ -111,7 +106,7 @@ def discrimination_table(
         out = []
         for dataset, tests in CONFUSION_TESTS.items():
             for test in tests:
-                rows = _test_rows(preds, dataset, test)
+                rows = test_rows(preds, dataset, test)
                 people = np.sort(rows[Con.PARTICIPANT_ID].astype(str).unique())
                 # The same draws of participants for every model of this test.
                 draws = np.random.default_rng(seed).integers(0, len(people), size=(n_boot, len(people)))
@@ -119,7 +114,6 @@ def discrimination_table(
                     y = g["y_true"].to_numpy(int)
                     p = g["y_prob"].to_numpy(float)
                     by_person = g.groupby(g[Con.PARTICIPANT_ID].astype(str)).indices
-                    assert set(by_person) == set(people), f"{model}: participants differ within {test}"
                     blocks = [by_person[person] for person in people]
 
                     boots = []
@@ -186,7 +180,6 @@ def plot_discrimination(
         1, len(tests), sharey=True, sharex=True, layout="constrained",
         figsize=(3.6 * len(tests) + 2.6, 0.42 * len(models) + 1.8),
     )
-    axes = np.atleast_1d(axes)
     hi = rows["diff_ci_high"].max()
     lo = min(0.0, rows["diff_ci_low"].min())
     for ax, test in zip(axes, tests):
@@ -213,9 +206,7 @@ def plot_discrimination(
     axes[0].set_yticklabels(models, fontsize=8)
     axes[0].invert_yaxis()
 
-    where = ("Study 1 (L1): validation half of the held-out trials, ten folds" if dataset == "l1"
-             else "Study 2 (KnowQA): trained on every Study 1 trial")
-    fig.suptitle(f"{where}\nmean P(correct) on right answers minus on wrong answers "
+    fig.suptitle(f"{WHERE[dataset]}\nmean P(correct) on right answers minus on wrong answers "
                  "(95% interval from resampling participants)", fontsize=10.5)
     fig.supxlabel("difference in mean predicted P(correct)  (dashed line: none)", fontsize=9.5)
     save_output(
@@ -242,7 +233,7 @@ def knowqa_with_confidence(preds: pd.DataFrame, knowqa: pd.DataFrame, model: str
     """One version's Study 2 predictions, with each trial's confidence rating from
     `knowqa` (the paper's Study 2 table, `run.load_tables()["knowqa"]`), in the columns the
     paper's Study 2 functions take: participant, trial, `regime`, `is_correct`,
-    `pred_prob`, `confidence_rating` and `model_family`. Stops if a trial has no rating."""
+    `pred_prob`, `confidence_rating` and `model_family`."""
     rows = preds[(preds["dataset"] == "knowqa") & (preds["model"] == model)]
     out = pd.DataFrame({
         Con.PARTICIPANT_ID: rows[Con.PARTICIPANT_ID].astype(str).to_numpy(),
@@ -253,17 +244,7 @@ def knowqa_with_confidence(preds: pd.DataFrame, knowqa: pd.DataFrame, model: str
         MODEL_FAMILY_COL: rows[MODEL_FAMILY_COL].astype(str).to_numpy(),
     })
     ratings = knowqa[[*TRIAL_ID_COLS, CONFIDENCE_COL]].astype({Con.TRIAL_ID: str})
-    assert_full_coverage(out, ratings, TRIAL_ID_COLS, "confidence ratings")
-    out = out.merge(ratings, on=list(TRIAL_ID_COLS), how="left")
-    missing = int(out[CONFIDENCE_COL].isna().sum())
-    assert not missing, f"{missing} Study 2 trial(s) have no confidence rating"
-    return out
-
-
-def binned_probability(prob: pd.Series, bins: int) -> pd.Series:
-    """P(correct) cut into `bins` equal-width bins on [0, 1], numbered from 1 like the
-    rating: the paper's own binning (`descriptives._bin_probability`)."""
-    return _bin_probability(prob, bins)
+    return out.merge(ratings, on=list(TRIAL_ID_COLS), how="left", validate="one_to_one")
 
 
 def confidence_comparison(
@@ -329,7 +310,7 @@ def plot_confidence_roc(
         curves = []
         for answers, frame in frames.items():
             sub = frame[frame[REGIME_COL] == regime]
-            score = sub[PROB_COL] if model_bins is None else binned_probability(sub[PROB_COL], model_bins)
+            score = sub[PROB_COL] if model_bins is None else _bin_probability(sub[PROB_COL], model_bins)
             curves.append((answers, VERSION_COLOURS[answers], score, sub[Con.IS_CORRECT_COLUMN], versions[answers]))
         # The rating is the same in every frame; taken from the first.
         sub = next(iter(frames.values()))

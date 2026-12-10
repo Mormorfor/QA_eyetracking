@@ -24,7 +24,7 @@ One JSON per named set of model features: `{"identifier": ..., "columns": [...]}
 
 | file | features | what it is |
 |---|---|---|
-| `extended_selection.json` | 14 | the flagship: `select_1_plus_last_confirm`, plus whether the correct answer sat at the top (`at_top__correct`) and its length next to the other answers (`log2_words_rel__correct`). Both describe the screen, not the gaze (`features/layout.py`) |
+| `extended_selection.json` | 14 | the flagship: `select_1_plus_last_confirm`, plus whether the correct answer sat at the top (`at_top__correct`) and its length next to the other answers: its word count minus the mean of the four (`n_words_rel__correct`). Both describe the screen, not the gaze (`features/layout.py`) |
 | `select_1_plus_last_confirm.json` | 12 | attention + last fixation |
 | `last_confirm_compact.json` | 2 | last fixation only |
 | `select_1.json` | 10 | the hand-picked attention set |
@@ -39,6 +39,23 @@ name. `modeling/feature_sets.py::load_feature_sets` reads them all.
 these six, so a set saved here later does not join the paper's comparison by itself. All 41 column
 names across the six files (17 different columns) exist in `features/model_ready.csv`.
 `analyses/correctness_prediction/overview.ipynb` compares every file here.
+
+### `feature_sets/answer_hidden/`
+
+The same models with nothing that says which answer is correct, for
+`analyses/correctness_prediction/answer_hidden/`. Their columns are in
+`features/answer_hidden.csv` (`features/answer_hidden.py`), not in `model_ready.csv`. Each
+file is a set under one of three namings of the answers: by screen position (`_position`),
+against the chosen answer (`_selected`), or as the largest, average and smallest value over the
+four (`_spread`).
+
+| file | what it is |
+|---|---|
+| `select_1_*.json`, `select_1_plus_last_confirm_*.json`, `extended_selection_*.json` | the paper's three models, each feature replaced by its version under that naming |
+| `deliberation_*.json` | the answer-hidden set taken forward: back-and-forth, visits and time (`deliberation.py::CHOSEN_GROUPS`) |
+
+`load_feature_sets` reads only the top folder, so these never join the paper's comparison.
+`answer_hidden/table.py` reads them and says how each paper column becomes its versions.
 
 `src/explorations/feature_search/column_options.py` can also *write* here: it produces
 machine-searched sets (`pruned`, `aic`, …) for the parked feature-search work. Those are

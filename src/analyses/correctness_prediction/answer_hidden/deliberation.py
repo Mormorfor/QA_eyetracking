@@ -5,10 +5,10 @@ answer against the others. Here groups of features that describe how much the pa
 deliberated are added to it, every combination of them, and also tried on their own
 without the base. Every set is scored by the paper's comparison, as in `run.py`.
 
-All the columns come from the answer-hidden table (`table.build_answer_hidden_table`):
-either independent of which answer is correct, or measured on the selected answer against
-the others. A low score under **no knowledge** is not a failure here: those right answers
-were guesses, and a model that reads how sure someone was should not call them right.
+All the columns come from the answer-hidden table (`features/answer_hidden.py`): either
+independent of which answer is correct, or measured on the selected answer against the others.
+A low score under **no knowledge** is not a failure here: those right answers were guesses,
+and a model that reads how sure someone was should not call them right.
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import columns as Con
+from src.features.answer_hidden import SEP, SEQUENCE_FEATURES, TIMING_FEATURES
 from src.lib.plotting.output import save_output
 from src.modeling.models.logreg_model import TrialLevelLogRegModel
 from src.modeling.provenance import MODEL_FAMILY_COL, model_folder
@@ -33,17 +34,16 @@ from src.analyses.correctness_prediction.answer_hidden.run import (
     plot_answer_hidden_comparison,
     study1_split,
 )
-from src.analyses.correctness_prediction.answer_hidden.selected_features import SEQUENCE_FEATURES, TIMING_FEATURES
-from src.analyses.correctness_prediction.answer_hidden.table import SEP, hide_answers
+from src.analyses.correctness_prediction.answer_hidden.table import hidden_feature_sets
 
 # The selected version of the paper's twelve-feature model.
 BASE_NAME = "base"
 
 
 def base_cols() -> List[str]:
-    """The paper's twelve features, selected version (`hide_answers(..., by="selected")`)."""
-    import src.modeling.feature_sets as FS
-    return hide_answers(list(FS.SELECT_1_COLS) + list(FS.LAST_CONFIRM_COMPACT), by="selected")
+    """The paper's twelve features, selected version (the saved set
+    `select_1_plus_last_confirm_selected`)."""
+    return hidden_feature_sets()["select_1_plus_last_confirm_selected"]
 
 
 # Each group is one aspect of deliberating over the answers. A column can sit in the base
@@ -86,17 +86,18 @@ DELIBERATION_GROUPS: Dict[str, List[str]] = {
 # The set taken forward from the search: back-and-forth, visits and time, twelve features
 # like the paper's twelve-feature model. On Study 1's validation scores it is among the best
 # sets, whose balanced accuracies are within 0.001 of each other. It was picked after
-# looking at these scores, so its scores are slightly optimistic.
+# looking at these scores, so its scores are slightly optimistic. It is saved, under each
+# naming, as `deliberation_<naming>` in `configs/feature_sets/answer_hidden/`.
 CHOSEN_NAME = "selected_deliberation"
 CHOSEN_GROUPS = ("back_and_forth", "visits", "time")
 
 
 def chosen_cols() -> List[str]:
-    """The columns of the chosen set (`CHOSEN_GROUPS`)."""
-    return list(dict.fromkeys(c for g in CHOSEN_GROUPS for c in DELIBERATION_GROUPS[g]))
+    """The columns of the chosen set (`CHOSEN_GROUPS`), as saved: `deliberation_selected`."""
+    return hidden_feature_sets()["deliberation_selected"]
 
 
-# The features built around the selected answer (`selected_features.py`), as two groups.
+# The features built around the selected answer (`features/answer_hidden.py`), as two groups.
 SELECTED_GROUPS: Dict[str, List[str]] = {
     "selected_sequence": SEQUENCE_FEATURES,
     "selected_timing": TIMING_FEATURES,

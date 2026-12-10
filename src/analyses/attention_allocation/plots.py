@@ -70,7 +70,7 @@ def plot_area_ci_bar(
 
     area_order = [
         a
-        for a in ["answer_A", "answer_B", "answer_C", "answer_D"]
+        for a in Con.ANSWER_AREAS
         if a in dedup[area_col].unique()
     ]
 
@@ -151,7 +151,7 @@ def run_all_area_barplots(
 
             available_labels = [
                 lab
-                for lab in ["A", "B", "C", "D"]
+                for lab in Con.ANSWER_LABELS
                 if lab in df[Con.SELECTED_ANSWER_LABEL_COLUMN].unique()
             ]
 
@@ -195,15 +195,12 @@ def run_all_area_barplots(
 # Bar grids: the mean on each area, one panel per chosen answer
 # ---------------------------------------------------------------------------
 
-_GRID_AREA_ORDER = ["question", "answer_A", "answer_B", "answer_C", "answer_D"]
+_GRID_AREA_ORDER = list(Con.LABEL_CHOICES)
 _GRID_AREA_DISPLAY = {
-    "question": "Question",
-    "answer_A": "Answer A",
-    "answer_B": "Answer B",
-    "answer_C": "Answer C",
-    "answer_D": "Answer D",
+    Con.QUESTION_AREA: "Question",
+    **{f"{Con.ANSWER_PREFIX}{letter}": f"Answer {letter}" for letter in Con.ANSWER_LABELS},
 }
-_CHOSEN_ANSWERS = ["A", "B", "C", "D"]
+_CHOSEN_ANSWERS = list(Con.ANSWER_LABELS)
 
 # Every per-area measurement once: the model's list (pupil size z-scored) and
 # the plots' list (pupil size in mm) share the other six.
@@ -242,7 +239,7 @@ def summarize_area_by_chosen(
     """
     area_order = (
         _GRID_AREA_ORDER if include_question
-        else [a for a in _GRID_AREA_ORDER if a != "question"]
+        else [a for a in _GRID_AREA_ORDER if a != Con.QUESTION_AREA]
     )
     per_area = df[list(trial_cols) + [area_col, selected_col, stat_col]].drop_duplicates(
         subset=list(trial_cols) + [area_col]
@@ -424,7 +421,7 @@ def matrix_plot_ABCD(
     ].drop_duplicates().copy()
 
     if drop_questions:
-        df = df[df[Con.AREA_LABEL_COLUMN] != "question"]
+        df = df[df[Con.AREA_LABEL_COLUMN] != Con.QUESTION_AREA]
 
     matrix = pd.pivot_table(
         data=df,
@@ -435,7 +432,7 @@ def matrix_plot_ABCD(
     )
 
     if drop_questions:
-        label_order = [lbl for lbl in Con.LABEL_CHOICES if lbl != "question"]
+        label_order = [lbl for lbl in Con.LABEL_CHOICES if lbl != Con.QUESTION_AREA]
     else:
         label_order = list(Con.LABEL_CHOICES)
 
@@ -498,7 +495,7 @@ def label_vs_loc_mat(
     """
     def _run(df: pd.DataFrame, group_label: str) -> None:
         print(f"{group_label.upper()} (drop_questions={drop_questions})")
-        for ans in ["A", "B", "C", "D"]:
+        for ans in Con.ANSWER_LABELS:
             subset = df[df[Con.SELECTED_ANSWER_LABEL_COLUMN] == ans]
             matrix_plot_ABCD(
                 subset,
@@ -589,7 +586,7 @@ def plot_pairwise_significance_heatmap(
     `stats.run_models_for_group` saves it together with the tables behind it.
     """
     if areas is None:
-        canonical = ["answer_A", "answer_B", "answer_C", "answer_D"]
+        canonical = list(Con.ANSWER_AREAS)
         present = set(pairwise["area_i"]).union(set(pairwise["area_j"]))
         areas = [a for a in canonical if a in present]
         if not areas:

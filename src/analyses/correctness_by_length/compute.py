@@ -47,7 +47,7 @@ from src.analyses.correctness_by_length.stats import (
 )
 
 # The trial-level feature built by `features.sequences.longest_alternating_answer_run`.
-ALT_RUN_COL = "longest_alt_answer_run"
+ALT_RUN_COL = Con.LONGEST_ALT_ANSWER_RUN
 
 
 # -----------------------------
@@ -106,7 +106,7 @@ def build_trial_df_for_seq_len_threshold(
     d["_seq_len"] = d[seq_col].apply(sequence_len_literal_eval)
 
     trial_df = d.groupby([Con.TRIAL_ID, Con.PARTICIPANT_ID], as_index=False).agg(
-        seq_len=("_seq_len", "first"), is_correct=(correct_col, "first")
+        seq_len=("_seq_len", "first"), **{Con.IS_CORRECT_COLUMN: (correct_col, "first")}
     )
 
     trial_df["group"] = np.where(
@@ -141,7 +141,7 @@ def build_trial_df_for_back_and_forth_pattern(
     )
 
     trial_df = d.groupby([Con.TRIAL_ID, Con.PARTICIPANT_ID], as_index=False).agg(
-        has_pattern=("_has_pattern", "first"), is_correct=(correct_col, "first")
+        has_pattern=("_has_pattern", "first"), **{Con.IS_CORRECT_COLUMN: (correct_col, "first")}
     )
 
     trial_df["group"] = np.where(
@@ -168,7 +168,7 @@ def build_trial_df_for_alt_run(
     d[correct_col] = d[correct_col].astype(int)
 
     trial_df = d.groupby([Con.TRIAL_ID, Con.PARTICIPANT_ID], as_index=False).agg(
-        alt_run=(alt_run_col, "first"), is_correct=(correct_col, "first")
+        alt_run=(alt_run_col, "first"), **{Con.IS_CORRECT_COLUMN: (correct_col, "first")}
     )
 
     # A missing value would be counted in the "≤ N" bar but left out of the
@@ -213,7 +213,7 @@ def build_trial_df_for_mean_dwell_threshold(
 
     trial_df = d.groupby([Con.TRIAL_ID, Con.PARTICIPANT_ID], as_index=False).agg(
         trial_mean_dwell=("_trial_mean_dwell", "first"),
-        is_correct=(correct_col, "first"),
+        **{Con.IS_CORRECT_COLUMN: (correct_col, "first")},
     )
 
     trial_df["group"] = np.where(
@@ -251,7 +251,7 @@ def compute_seq_len_threshold_summary(
     # Sort into bar order explicitly: as text, "> N" would come before "≤ N", and
     # the error bars and n labels are placed by row.
     summary_df = summarize_binary_by_group(
-        trial_df, group_col="group", outcome_col="is_correct"
+        trial_df, group_col="group", outcome_col=Con.IS_CORRECT_COLUMN
     ).sort_values("group", key=lambda s: s.map({g: i for i, g in enumerate(order)}))
 
     test_res = None
@@ -287,7 +287,7 @@ def compute_back_and_forth_pattern_summary(
         trial_df["group"], categories=order, ordered=True
     )
 
-    summary_df = summarize_binary_by_group(trial_df, "group", "is_correct").sort_values(
+    summary_df = summarize_binary_by_group(trial_df, "group", Con.IS_CORRECT_COLUMN).sort_values(
         "group", key=lambda s: s.map({g: i for i, g in enumerate(order)})
     )
 
@@ -321,7 +321,7 @@ def compute_alt_run_threshold_summary(
         trial_df["group"], categories=order, ordered=True
     )
 
-    summary_df = summarize_binary_by_group(trial_df, "group", "is_correct").sort_values(
+    summary_df = summarize_binary_by_group(trial_df, "group", Con.IS_CORRECT_COLUMN).sort_values(
         "group", key=lambda s: s.map({g: i for i, g in enumerate(order)})
     )
 
@@ -348,7 +348,7 @@ def compute_alt_run_by_value_summary(
     """
     trial_df = build_trial_df_for_alt_run(df, alt_run_col, correct_col)
     return (
-        summarize_binary_by_group(trial_df, group_col="alt_run", outcome_col="is_correct")
+        summarize_binary_by_group(trial_df, group_col="alt_run", outcome_col=Con.IS_CORRECT_COLUMN)
         .rename(columns={"group": "alt_run"})
         .sort_values("alt_run")
         .reset_index(drop=True)
@@ -377,7 +377,7 @@ def compute_trial_mean_dwell_threshold_summary(
         trial_df["group"], categories=order, ordered=True
     )
 
-    summary_df = summarize_binary_by_group(trial_df, "group", "is_correct").sort_values(
+    summary_df = summarize_binary_by_group(trial_df, "group", Con.IS_CORRECT_COLUMN).sort_values(
         "group", key=lambda s: s.map({g: i for i, g in enumerate(order)})
     )
 

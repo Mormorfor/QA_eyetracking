@@ -136,19 +136,25 @@ table, one value per trial and area:
 | `n_words` | how many words the area showed on screen. The reading times divide by the same count |
 | `screen_position` | where the area sat: `question`, `top`, `left`, `right` or `bottom` |
 
-And 28 columns in the model table, one row per trial. A length is `log2` of the word count, so
-one unit is a doubling; a *relative* length (`log2_words_rel`) is that minus the mean over the
-four answers on the trial. A position is a 0/1 column.
+And 41 columns in the model table, one row per trial. Every length comes two ways: `n_words`,
+the word count, and `log2_words`, log2 of it, so one unit is a doubling. A *relative* length
+compares an answer with the four answers on the same trial:
+
+- `n_words_rel` is its word count minus their mean word count, in words;
+- `log2_words_rel` is its log2 length minus the mean of their log2 lengths, so it compares
+  lengths as a ratio: +1 is twice the length of the trial's typical answer.
+
+A position is a 0/1 column.
 
 | Columns | Meaning |
 |---|---|
 | `at_left__answer_A` .. `at_bottom__answer_D` | where each answer sat. Top has no column: it is the one left when the other three are 0 |
-| `log2_words__answer_A` .. `__answer_D` | each answer's length |
-| `at_top__correct`, `log2_words_rel__correct` | the correct answer at the top; its relative length |
-| `at_top__selected` .. `at_bottom__selected`, `log2_words__selected`, `log2_words_rel__selected` | the same for the chosen answer |
-| `log2_words__top` .. `__bottom` | the length of the answer at each position |
+| `n_words__answer_A` .. `__answer_D`, `log2_words__answer_A` .. `__answer_D` | each answer's length |
+| `at_top__correct`; `n_words__correct`, `n_words_rel__correct`, `log2_words__correct`, `log2_words_rel__correct` | the correct answer: whether it sat at the top; its length and its relative length |
+| `at_top__selected` .. `at_bottom__selected`; `n_words__selected`, `n_words_rel__selected`, `log2_words__selected`, `log2_words_rel__selected` | the same for the chosen answer, at each position |
+| `n_words__top` .. `__bottom`, `log2_words__top` .. `__bottom` | the length of the answer at each position |
 
-None of these is in a saved feature set.
+`extended_selection` uses two of them: `at_top__correct` and `n_words_rel__correct`.
 
 ---
 
@@ -506,7 +512,7 @@ Most come from research on value-based choice. **Not reviewed by Diana.**
 | **gaze bias** | how much an option's evidence is discounted while it is not being looked at: θ in the aDDM, γ in GLAM. No discount means gaze does not shape the choice |
 | **GLAM** | the Gaze-weighted Linear Accumulator Model (Thomas et al. 2019): a race between all the options, each one's evidence scaled by its share of the gaze. Fitted per group or knowledge regime, with and without gaze, in `explorations/drift_diffusion/glam.py` |
 | **the decision** (in the drift-diffusion code) | the final selection press. Only gaze before it enters a model (`explorations/drift_diffusion/data.py` says why) |
-| **answer-hidden features** | features that describe the four answers without saying which one is correct: by screen position, by whether the participant selected it, or summarised over all four (`analyses/correctness_prediction/answer_hidden/`). The paper's features, by contrast, are built around the correct answer |
+| **answer-hidden features** | features that describe the four answers without saying which one is correct: by screen position, by whether the participant selected it, or summarised over all four. Built by `features/answer_hidden.py` into `features/answer_hidden.csv`, and used by `analyses/correctness_prediction/answer_hidden/`. The paper's features, by contrast, are built around the correct answer |
 | **selected version** | answer-hidden features rebuilt around the answer the participant selected |
 | **no-eye-tracker set** | answering time, button presses and the time from select to confirm: what a study gets without an eye tracker |
 | **lucky guess** | a right answer under no knowledge |

@@ -4,154 +4,154 @@
     "facets": {
       "model": "extended_selection_position"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_answer_hidden_coefficients",
+    "produced_by": "__main__.plot_answer_hidden_coefficients",
     "figure": "coefficients__model-extended_selection_position.png",
     "subdir": "logreg",
     "tables": [
       "coefficients"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:30"
+    "saved_at": "2026-12-10T10:46:57"
   },
   "coefficients__model-extended_selection_selected": {
     "plot": "coefficients",
     "facets": {
       "model": "extended_selection_selected"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_answer_hidden_coefficients",
+    "produced_by": "__main__.plot_answer_hidden_coefficients",
     "figure": "coefficients__model-extended_selection_selected.png",
     "subdir": "logreg",
     "tables": [
       "coefficients"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:30"
+    "saved_at": "2026-12-10T10:46:57"
   },
   "coefficients__model-extended_selection_spread": {
     "plot": "coefficients",
     "facets": {
       "model": "extended_selection_spread"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_answer_hidden_coefficients",
+    "produced_by": "__main__.plot_answer_hidden_coefficients",
     "figure": "coefficients__model-extended_selection_spread.png",
     "subdir": "logreg",
     "tables": [
       "coefficients"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:30"
+    "saved_at": "2026-12-10T10:46:57"
   },
   "coefficients__model-select_1_plus_last_confirm_position": {
     "plot": "coefficients",
     "facets": {
       "model": "select_1_plus_last_confirm_position"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_answer_hidden_coefficients",
+    "produced_by": "__main__.plot_answer_hidden_coefficients",
     "figure": "coefficients__model-select_1_plus_last_confirm_position.png",
     "subdir": "logreg",
     "tables": [
       "coefficients"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:28"
+    "saved_at": "2026-12-10T10:46:55"
   },
   "coefficients__model-select_1_plus_last_confirm_selected": {
     "plot": "coefficients",
     "facets": {
       "model": "select_1_plus_last_confirm_selected"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_answer_hidden_coefficients",
+    "produced_by": "__main__.plot_answer_hidden_coefficients",
     "figure": "coefficients__model-select_1_plus_last_confirm_selected.png",
     "subdir": "logreg",
     "tables": [
       "coefficients"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:29"
+    "saved_at": "2026-12-10T10:46:56"
   },
   "coefficients__model-select_1_plus_last_confirm_spread": {
     "plot": "coefficients",
     "facets": {
       "model": "select_1_plus_last_confirm_spread"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_answer_hidden_coefficients",
+    "produced_by": "__main__.plot_answer_hidden_coefficients",
     "figure": "coefficients__model-select_1_plus_last_confirm_spread.png",
     "subdir": "logreg",
     "tables": [
       "coefficients"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:29"
+    "saved_at": "2026-12-10T10:46:56"
   },
   "coefficients__model-select_1_position": {
     "plot": "coefficients",
     "facets": {
       "model": "select_1_position"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_answer_hidden_coefficients",
+    "produced_by": "__main__.plot_answer_hidden_coefficients",
     "figure": "coefficients__model-select_1_position.png",
     "subdir": "logreg",
     "tables": [
       "coefficients"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:27"
+    "saved_at": "2026-12-10T10:46:54"
   },
   "coefficients__model-select_1_selected": {
     "plot": "coefficients",
     "facets": {
       "model": "select_1_selected"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_answer_hidden_coefficients",
+    "produced_by": "__main__.plot_answer_hidden_coefficients",
     "figure": "coefficients__model-select_1_selected.png",
     "subdir": "logreg",
     "tables": [
       "coefficients"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:27"
+    "saved_at": "2026-12-10T10:46:55"
   },
   "coefficients__model-select_1_spread": {
     "plot": "coefficients",
     "facets": {
       "model": "select_1_spread"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_answer_hidden_coefficients",
+    "produced_by": "__main__.plot_answer_hidden_coefficients",
     "figure": "coefficients__model-select_1_spread.png",
     "subdir": "logreg",
     "tables": [
       "coefficients"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:28"
+    "saved_at": "2026-12-10T10:46:55"
   },
   "confidence_comparison__bins-5": {
     "plot": "confidence_comparison",
     "facets": {
       "bins": 5
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.discrimination.main",
+    "produced_by": "__main__.main",
     "figure": null,
     "subdir": "logreg",
     "tables": [
       "tests"
     ],
     "source": null,
-    "saved_at": "2026-12-08T20:00:31"
+    "saved_at": "2026-12-10T10:52:14"
   },
   "confidence_comparison__bins-raw": {
     "plot": "confidence_comparison",
     "facets": {
       "bins": "raw"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.discrimination.main",
+    "produced_by": "__main__.main",
     "figure": null,
     "subdir": "logreg",
     "tables": [
       "tests"
     ],
     "source": null,
-    "saved_at": "2026-12-08T20:03:57"
+    "saved_at": "2026-12-10T10:55:06"
   },
   "confidence_roc__model-all_features__bins-5": {
     "plot": "confidence_roc",
@@ -159,7 +159,7 @@
       "model": "all_features",
       "bins": 5
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.discrimination.plot_confidence_roc",
+    "produced_by": "__main__.plot_confidence_roc",
     "figure": "confidence_roc__model-all_features__bins-5.png",
     "subdir": "logreg",
     "tables": [
@@ -167,7 +167,7 @@
       "curves"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:57:20"
+    "saved_at": "2026-12-10T10:49:24"
   },
   "confidence_roc__model-extended_selection__bins-5": {
     "plot": "confidence_roc",
@@ -175,7 +175,7 @@
       "model": "extended_selection",
       "bins": 5
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.discrimination.plot_confidence_roc",
+    "produced_by": "__main__.plot_confidence_roc",
     "figure": "confidence_roc__model-extended_selection__bins-5.png",
     "subdir": "logreg",
     "tables": [
@@ -183,7 +183,7 @@
       "curves"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:57:19"
+    "saved_at": "2026-12-10T10:49:24"
   },
   "confidence_roc__model-select_1__bins-5": {
     "plot": "confidence_roc",
@@ -191,7 +191,7 @@
       "model": "select_1",
       "bins": 5
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.discrimination.plot_confidence_roc",
+    "produced_by": "__main__.plot_confidence_roc",
     "figure": "confidence_roc__model-select_1__bins-5.png",
     "subdir": "logreg",
     "tables": [
@@ -199,7 +199,7 @@
       "curves"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:57:17"
+    "saved_at": "2026-12-10T10:49:22"
   },
   "confidence_roc__model-select_1_plus_last_confirm__bins-5": {
     "plot": "confidence_roc",
@@ -207,7 +207,7 @@
       "model": "select_1_plus_last_confirm",
       "bins": 5
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.discrimination.plot_confidence_roc",
+    "produced_by": "__main__.plot_confidence_roc",
     "figure": "confidence_roc__model-select_1_plus_last_confirm__bins-5.png",
     "subdir": "logreg",
     "tables": [
@@ -215,7 +215,7 @@
       "curves"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:57:18"
+    "saved_at": "2026-12-10T10:49:23"
   },
   "confusion__dataset-knowqa__test-all": {
     "plot": "confusion",
@@ -223,14 +223,14 @@
       "dataset": "knowqa",
       "test": "all"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_confusion_grid",
+    "produced_by": "__main__.plot_confusion_grid",
     "figure": "confusion__dataset-knowqa__test-all.png",
     "subdir": "logreg",
     "tables": [
       "counts"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:15"
+    "saved_at": "2026-12-10T10:26:07"
   },
   "confusion__dataset-knowqa__test-full_knowledge": {
     "plot": "confusion",
@@ -238,14 +238,14 @@
       "dataset": "knowqa",
       "test": "full knowledge"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_confusion_grid",
+    "produced_by": "__main__.plot_confusion_grid",
     "figure": "confusion__dataset-knowqa__test-full_knowledge.png",
     "subdir": "logreg",
     "tables": [
       "counts"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:13"
+    "saved_at": "2026-12-10T10:26:05"
   },
   "confusion__dataset-knowqa__test-no_knowledge": {
     "plot": "confusion",
@@ -253,14 +253,14 @@
       "dataset": "knowqa",
       "test": "no knowledge"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_confusion_grid",
+    "produced_by": "__main__.plot_confusion_grid",
     "figure": "confusion__dataset-knowqa__test-no_knowledge.png",
     "subdir": "logreg",
     "tables": [
       "counts"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:10"
+    "saved_at": "2026-12-10T10:26:02"
   },
   "confusion__dataset-knowqa__test-partial_knowledge": {
     "plot": "confusion",
@@ -268,14 +268,14 @@
       "dataset": "knowqa",
       "test": "partial knowledge"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_confusion_grid",
+    "produced_by": "__main__.plot_confusion_grid",
     "figure": "confusion__dataset-knowqa__test-partial_knowledge.png",
     "subdir": "logreg",
     "tables": [
       "counts"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:12"
+    "saved_at": "2026-12-10T10:26:04"
   },
   "confusion__dataset-l1__test-both": {
     "plot": "confusion",
@@ -283,14 +283,14 @@
       "dataset": "l1",
       "test": "both"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_confusion_grid",
+    "produced_by": "__main__.plot_confusion_grid",
     "figure": "confusion__dataset-l1__test-both.png",
     "subdir": "logreg",
     "tables": [
       "counts"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:53:57"
+    "saved_at": "2026-12-10T10:25:50"
   },
   "confusion__dataset-l1__test-new_item": {
     "plot": "confusion",
@@ -298,14 +298,14 @@
       "dataset": "l1",
       "test": "new_item"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_confusion_grid",
+    "produced_by": "__main__.plot_confusion_grid",
     "figure": "confusion__dataset-l1__test-new_item.png",
     "subdir": "logreg",
     "tables": [
       "counts"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:53:53"
+    "saved_at": "2026-12-10T10:25:47"
   },
   "confusion__dataset-l1__test-new_subject": {
     "plot": "confusion",
@@ -313,14 +313,14 @@
       "dataset": "l1",
       "test": "new_subject"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_confusion_grid",
+    "produced_by": "__main__.plot_confusion_grid",
     "figure": "confusion__dataset-l1__test-new_subject.png",
     "subdir": "logreg",
     "tables": [
       "counts"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:53:55"
+    "saved_at": "2026-12-10T10:25:48"
   },
   "deliberation_search__search-groups": {
     "plot": "deliberation_search",
@@ -383,42 +383,42 @@
     "facets": {
       "dataset": "knowqa"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.discrimination.plot_discrimination",
+    "produced_by": "__main__.plot_discrimination",
     "figure": "discrimination__dataset-knowqa.png",
     "subdir": "logreg",
     "tables": [
       "discrimination"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:57:17"
+    "saved_at": "2026-12-10T10:49:22"
   },
   "discrimination__dataset-l1": {
     "plot": "discrimination",
     "facets": {
       "dataset": "l1"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.discrimination.plot_discrimination",
+    "produced_by": "__main__.plot_discrimination",
     "figure": "discrimination__dataset-l1.png",
     "subdir": "logreg",
     "tables": [
       "discrimination"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:57:16"
+    "saved_at": "2026-12-10T10:49:21"
   },
   "model_comparison__dataset-knowqa": {
     "plot": "model_comparison",
     "facets": {
       "dataset": "knowqa"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_answer_hidden_comparison",
+    "produced_by": "__main__.plot_answer_hidden_comparison",
     "figure": "model_comparison__dataset-knowqa.png",
     "subdir": "logreg",
     "tables": [
       "scores"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:52:47"
+    "saved_at": "2026-12-10T10:24:31"
   },
   "model_comparison__dataset-knowqa__models_shown-deliberation": {
     "plot": "model_comparison",
@@ -440,7 +440,7 @@
     "facets": {
       "dataset": "l1"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_answer_hidden_comparison",
+    "produced_by": "__main__.plot_answer_hidden_comparison",
     "figure": "model_comparison__dataset-l1.png",
     "subdir": "logreg",
     "tables": [
@@ -448,7 +448,7 @@
       "scores"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:52:46"
+    "saved_at": "2026-12-10T10:24:30"
   },
   "model_comparison__dataset-l1__models_shown-deliberation": {
     "plot": "model_comparison",
@@ -472,14 +472,14 @@
       "dataset": "knowqa",
       "model": "all_features"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_boxes",
+    "produced_by": "__main__.plot_probability_boxes",
     "figure": "probability_boxes__dataset-knowqa__model-all_features.png",
     "subdir": "logreg",
     "tables": [
       "boxes"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:26"
+    "saved_at": "2026-12-10T10:26:17"
   },
   "probability_boxes__dataset-knowqa__model-extended_selection": {
     "plot": "probability_boxes",
@@ -487,14 +487,14 @@
       "dataset": "knowqa",
       "model": "extended_selection"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_boxes",
+    "produced_by": "__main__.plot_probability_boxes",
     "figure": "probability_boxes__dataset-knowqa__model-extended_selection.png",
     "subdir": "logreg",
     "tables": [
       "boxes"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:23"
+    "saved_at": "2026-12-10T10:26:15"
   },
   "probability_boxes__dataset-knowqa__model-select_1": {
     "plot": "probability_boxes",
@@ -502,14 +502,14 @@
       "dataset": "knowqa",
       "model": "select_1"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_boxes",
+    "produced_by": "__main__.plot_probability_boxes",
     "figure": "probability_boxes__dataset-knowqa__model-select_1.png",
     "subdir": "logreg",
     "tables": [
       "boxes"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:18"
+    "saved_at": "2026-12-10T10:26:10"
   },
   "probability_boxes__dataset-knowqa__model-select_1_plus_last_confirm": {
     "plot": "probability_boxes",
@@ -517,14 +517,14 @@
       "dataset": "knowqa",
       "model": "select_1_plus_last_confirm"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_boxes",
+    "produced_by": "__main__.plot_probability_boxes",
     "figure": "probability_boxes__dataset-knowqa__model-select_1_plus_last_confirm.png",
     "subdir": "logreg",
     "tables": [
       "boxes"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:21"
+    "saved_at": "2026-12-10T10:26:12"
   },
   "probability_boxes__dataset-l1__model-all_features": {
     "plot": "probability_boxes",
@@ -532,14 +532,14 @@
       "dataset": "l1",
       "model": "all_features"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_boxes",
+    "produced_by": "__main__.plot_probability_boxes",
     "figure": "probability_boxes__dataset-l1__model-all_features.png",
     "subdir": "logreg",
     "tables": [
       "boxes"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:08"
+    "saved_at": "2026-12-10T10:26:01"
   },
   "probability_boxes__dataset-l1__model-extended_selection": {
     "plot": "probability_boxes",
@@ -547,14 +547,14 @@
       "dataset": "l1",
       "model": "extended_selection"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_boxes",
+    "produced_by": "__main__.plot_probability_boxes",
     "figure": "probability_boxes__dataset-l1__model-extended_selection.png",
     "subdir": "logreg",
     "tables": [
       "boxes"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:05"
+    "saved_at": "2026-12-10T10:25:58"
   },
   "probability_boxes__dataset-l1__model-select_1": {
     "plot": "probability_boxes",
@@ -562,14 +562,14 @@
       "dataset": "l1",
       "model": "select_1"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_boxes",
+    "produced_by": "__main__.plot_probability_boxes",
     "figure": "probability_boxes__dataset-l1__model-select_1.png",
     "subdir": "logreg",
     "tables": [
       "boxes"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:53:59"
+    "saved_at": "2026-12-10T10:25:52"
   },
   "probability_boxes__dataset-l1__model-select_1_plus_last_confirm": {
     "plot": "probability_boxes",
@@ -577,14 +577,14 @@
       "dataset": "l1",
       "model": "select_1_plus_last_confirm"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_boxes",
+    "produced_by": "__main__.plot_probability_boxes",
     "figure": "probability_boxes__dataset-l1__model-select_1_plus_last_confirm.png",
     "subdir": "logreg",
     "tables": [
       "boxes"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:02"
+    "saved_at": "2026-12-10T10:25:55"
   },
   "probability_histograms__dataset-knowqa__model-all_features": {
     "plot": "probability_histograms",
@@ -592,7 +592,7 @@
       "dataset": "knowqa",
       "model": "all_features"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_grid",
+    "produced_by": "__main__.plot_probability_grid",
     "figure": "probability_histograms__dataset-knowqa__model-all_features.png",
     "subdir": "logreg",
     "tables": [
@@ -600,7 +600,7 @@
       "means"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:26"
+    "saved_at": "2026-12-10T10:26:16"
   },
   "probability_histograms__dataset-knowqa__model-extended_selection": {
     "plot": "probability_histograms",
@@ -608,7 +608,7 @@
       "dataset": "knowqa",
       "model": "extended_selection"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_grid",
+    "produced_by": "__main__.plot_probability_grid",
     "figure": "probability_histograms__dataset-knowqa__model-extended_selection.png",
     "subdir": "logreg",
     "tables": [
@@ -616,7 +616,7 @@
       "means"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:23"
+    "saved_at": "2026-12-10T10:26:14"
   },
   "probability_histograms__dataset-knowqa__model-select_1": {
     "plot": "probability_histograms",
@@ -624,7 +624,7 @@
       "dataset": "knowqa",
       "model": "select_1"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_grid",
+    "produced_by": "__main__.plot_probability_grid",
     "figure": "probability_histograms__dataset-knowqa__model-select_1.png",
     "subdir": "logreg",
     "tables": [
@@ -632,7 +632,7 @@
       "means"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:17"
+    "saved_at": "2026-12-10T10:26:09"
   },
   "probability_histograms__dataset-knowqa__model-select_1_plus_last_confirm": {
     "plot": "probability_histograms",
@@ -640,7 +640,7 @@
       "dataset": "knowqa",
       "model": "select_1_plus_last_confirm"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_grid",
+    "produced_by": "__main__.plot_probability_grid",
     "figure": "probability_histograms__dataset-knowqa__model-select_1_plus_last_confirm.png",
     "subdir": "logreg",
     "tables": [
@@ -648,7 +648,7 @@
       "means"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:20"
+    "saved_at": "2026-12-10T10:26:11"
   },
   "probability_histograms__dataset-l1__model-all_features": {
     "plot": "probability_histograms",
@@ -656,7 +656,7 @@
       "dataset": "l1",
       "model": "all_features"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_grid",
+    "produced_by": "__main__.plot_probability_grid",
     "figure": "probability_histograms__dataset-l1__model-all_features.png",
     "subdir": "logreg",
     "tables": [
@@ -664,7 +664,7 @@
       "means"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:08"
+    "saved_at": "2026-12-10T10:26:00"
   },
   "probability_histograms__dataset-l1__model-extended_selection": {
     "plot": "probability_histograms",
@@ -672,7 +672,7 @@
       "dataset": "l1",
       "model": "extended_selection"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_grid",
+    "produced_by": "__main__.plot_probability_grid",
     "figure": "probability_histograms__dataset-l1__model-extended_selection.png",
     "subdir": "logreg",
     "tables": [
@@ -680,7 +680,7 @@
       "means"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:05"
+    "saved_at": "2026-12-10T10:25:57"
   },
   "probability_histograms__dataset-l1__model-select_1": {
     "plot": "probability_histograms",
@@ -688,7 +688,7 @@
       "dataset": "l1",
       "model": "select_1"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_grid",
+    "produced_by": "__main__.plot_probability_grid",
     "figure": "probability_histograms__dataset-l1__model-select_1.png",
     "subdir": "logreg",
     "tables": [
@@ -696,7 +696,7 @@
       "means"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:53:59"
+    "saved_at": "2026-12-10T10:25:52"
   },
   "probability_histograms__dataset-l1__model-select_1_plus_last_confirm": {
     "plot": "probability_histograms",
@@ -704,7 +704,7 @@
       "dataset": "l1",
       "model": "select_1_plus_last_confirm"
     },
-    "produced_by": "src.analyses.correctness_prediction.answer_hidden.run.plot_probability_grid",
+    "produced_by": "__main__.plot_probability_grid",
     "figure": "probability_histograms__dataset-l1__model-select_1_plus_last_confirm.png",
     "subdir": "logreg",
     "tables": [
@@ -712,7 +712,7 @@
       "means"
     ],
     "source": null,
-    "saved_at": "2026-12-08T19:54:02"
+    "saved_at": "2026-12-10T10:25:55"
   },
   "showcase_accuracy": {
     "plot": "showcase_accuracy",

@@ -1,0 +1,17 @@
+{
+  "identifier": "deliberation_selected",
+  "columns": [
+    "longest_alt_answer_run",
+    "has_xyx",
+    "has_xyxy",
+    "seq_len",
+    "num_label_visits__selected",
+    "num_label_visits__unselected_mean",
+    "num_label_visits__question",
+    "total_answering_RT_normalized",
+    "RT_normalized_selected",
+    "RT_normalized_unselected_mean",
+    "TimeSinceOffset_normalized_selected",
+    "TimeSinceOffset_normalized_unselected_mean"
+  ]
+}
