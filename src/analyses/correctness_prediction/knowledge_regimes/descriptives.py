@@ -942,29 +942,84 @@ def _bin_probability(prob: pd.Series, n_bins: int) -> pd.Series:
     return binned
 
 
+# The scores that `discrimination_bootstrap` and `plot_discrimination_roc` compare, with
+# their names in figures. Reading time is the time from the answers appearing to the
+# confirming press: in ms, or divided by the number of words on screen.
+SCORE_LABELS: Dict[str, str] = {
+    "model": "model",
+    "confidence": "self-report",
+    "reading_time_absolute": "total reading time",
+    "reading_time_normalized": "reading time per word",
+}
+_SCORE_COLOURS: Dict[str, str] = {
+    "model": "#4c72b0",
+    "confidence": "#dd8452",
+    "reading_time_absolute": "#55a868",
+    "reading_time_normalized": "#55a868",
+}
+_READING_TIME_COLS: Dict[str, str] = {
+    "reading_time_absolute": Con.TOTAL_ANSWERING_RT,
+    "reading_time_normalized": Con.TOTAL_ANSWERING_RT_NORMALIZED,
+}
+
+
+def _discrimination_score(
+    df: pd.DataFrame, name: str, model_bins: Optional[int]
+) -> pd.Series:
+    """The score `name` (a key of `SCORE_LABELS`) for every row of `df`, higher meaning
+    more likely correct.
+
+    The two continuous scores, P(correct) and reading time, are cut into `model_bins`
+    bins numbered from 1, so they have as many levels as the five-point rating.
+    `model_bins=None` leaves both raw. P(correct) gets equal-width bins on [0, 1]
+    (`_bin_probability`). Reading time has no fixed range, so it gets bins holding equal
+    numbers of trials, with cut points taken from every trial in `df`. Pass the whole
+    table, not one regime, so every regime is cut at the same points, as P(correct) is.
+
+    Reading time is negated, so shorter time scores as more likely correct. That direction
+    is set here, not read from the data, so an AUC below 0.5 means longer reading went
+    with correct answers.
+    """
+    if name == "model":
+        if model_bins is None:
+            return df[PROB_COL]
+        return _bin_probability(df[PROB_COL], model_bins)
+    if name == "confidence":
+        return df[CONFIDENCE_COL]
+    rt = df[_READING_TIME_COLS[name]]
+    if model_bins is not None:
+        rt = pd.qcut(rt, model_bins, labels=False) + 1
+    return -rt
+
+
 def discrimination_bootstrap(
     df: pd.DataFrame,
     *,
+    compare: tuple[str, str] = ("model", "confidence"),
     model_bins: Optional[int] = 5,
     n_boot: int = 2000,
     ci: float = 0.95,
     seed: int = 0,
 ) -> pd.DataFrame:
-    """Is the model's AUC higher than the confidence rating's? One row per regime, with
-    intervals from resampling participants.
+    """Is one score's AUC higher than another's? One row per regime, with intervals from
+    resampling participants.
+
+    `compare` names the two scores, from `SCORE_LABELS`. The default is the model's
+    P(correct) against the confidence rating. The table's AUC columns are named after
+    them (`auc_model`, `auc_confidence`, ...), and `diff` is the first minus the second.
 
     A test that treats trials as independent (DeLong) is too confident here: each person
     gives about 48 trials per regime, and wrong answers cluster within person. So whole
     participants are resampled instead. Each of the `n_boot` resamples draws as many
     participants as the regime has, with replacement, takes all their trials in that
-    regime, and scores both AUCs on those same trials. `diff` is model minus rating. The
-    intervals are the middle `ci` of the resampled values; the two-sided p is 2 x the
-    smaller share of resampled differences at or below 0 and at or above 0, floored at
-    1 / n_boot_ok.
+    regime, and scores both AUCs on those same trials. The intervals are the middle `ci`
+    of the resampled values; the two-sided p is 2 x the smaller share of resampled
+    differences at or below 0 and at or above 0, floored at 1 / n_boot_ok. The resamples
+    depend only on `seed`, so every pair compared with the same seed uses the same ones.
 
-    P(correct) is binned as in `plot_discrimination_roc`, so both scores have five levels
-    and the model is not favoured for being finer-grained. `model_bins=None` uses the raw
-    probability.
+    P(correct) and reading time are cut into `model_bins` bins, with cut points from all
+    the trials in `df` (`_discrimination_score`), so each has five levels like the rating
+    and neither is favoured for being finer-grained. `model_bins=None` uses both raw.
 
     A resample in which every trial is correct, or every one wrong, has no AUC and is
     skipped; `n_boot_ok` says how many were used.
@@ -975,18 +1030,17 @@ def discrimination_bootstrap(
     """
     from sklearn.metrics import roc_auc_score
 
-    model_col = PROB_COL
-    if model_bins is not None:
-        model_col = f"{PROB_COL}_bin"
-        df = df.assign(**{model_col: _bin_probability(df[PROB_COL], model_bins)})
+    first, second = compare
+    scores = {name: _discrimination_score(df, name, model_bins) for name in compare}
 
     rng = np.random.default_rng(seed)
     lo_q, hi_q = 100 * (1 - ci) / 2, 100 * (1 + ci) / 2
     rows = []
     for r in _ordered_regimes(df):
-        sub = df[df[REGIME_COL] == r]
+        in_regime = df[REGIME_COL] == r
+        sub = df[in_regime]
         y = sub[Con.IS_CORRECT_COLUMN].astype(int).to_numpy()
-        model, conf = sub[model_col].to_numpy(), sub[CONFIDENCE_COL].to_numpy()
+        a, b = scores[first][in_regime].to_numpy(), scores[second][in_regime].to_numpy()
         # Row positions within `sub`, one array per participant.
         people = list(sub.groupby(Con.PARTICIPANT_ID).indices.values())
 
@@ -997,26 +1051,24 @@ def discrimination_bootstrap(
             )
             if y[idx].min() == y[idx].max():
                 continue
-            boots.append(
-                (roc_auc_score(y[idx], model[idx]), roc_auc_score(y[idx], conf[idx]))
-            )
+            boots.append((roc_auc_score(y[idx], a[idx]), roc_auc_score(y[idx], b[idx])))
         boots = np.array(boots)
         diffs = boots[:, 0] - boots[:, 1]
 
-        auc_model, auc_conf = roc_auc_score(y, model), roc_auc_score(y, conf)
+        auc_a, auc_b = roc_auc_score(y, a), roc_auc_score(y, b)
         rows.append(
             {
                 REGIME_COL: r,
                 "n": len(sub),
                 "n_correct": int(y.sum()),
                 "n_participants": len(people),
-                "auc_model": auc_model,
-                "auc_model_ci_low": np.percentile(boots[:, 0], lo_q),
-                "auc_model_ci_high": np.percentile(boots[:, 0], hi_q),
-                "auc_confidence": auc_conf,
-                "auc_confidence_ci_low": np.percentile(boots[:, 1], lo_q),
-                "auc_confidence_ci_high": np.percentile(boots[:, 1], hi_q),
-                "diff": auc_model - auc_conf,
+                f"auc_{first}": auc_a,
+                f"auc_{first}_ci_low": np.percentile(boots[:, 0], lo_q),
+                f"auc_{first}_ci_high": np.percentile(boots[:, 0], hi_q),
+                f"auc_{second}": auc_b,
+                f"auc_{second}_ci_low": np.percentile(boots[:, 1], lo_q),
+                f"auc_{second}_ci_high": np.percentile(boots[:, 1], hi_q),
+                "diff": auc_a - auc_b,
                 "diff_ci_low": np.percentile(diffs, lo_q),
                 "diff_ci_high": np.percentile(diffs, hi_q),
                 "p": np.clip(
@@ -1028,7 +1080,8 @@ def discrimination_bootstrap(
     out = pd.DataFrame(rows).assign(
         model_bins=model_bins, n_boot=n_boot, ci=ci, seed=seed
     )
-    return _with_family(out, df)
+    # Without the model in the pair, the table holds data alone and names no model.
+    return _with_family(out, df) if "model" in compare else out
 
 
 # ---------------------------------------------------------------------------
@@ -1548,6 +1601,7 @@ def plot_discrimination_roc(
     df: pd.DataFrame,
     *,
     model_bins: Optional[int] = 5,
+    reading_time: Optional[str] = None,
     figsize=(13, 4.2),
     save: Optional[bool] = None,
     to_paper=None,
@@ -1565,6 +1619,12 @@ def plot_discrimination_roc(
     resolution, P(correct) is cut into `model_bins` equal-width bins on [0, 1], numbered
     from 1 like the rating. The AUC in the legend is then the binned one; the unbinned
     AUC is in `discrimination_comparison`. `model_bins=None` plots the raw probability.
+
+    `reading_time` adds a third curve: the time from the answers appearing to the
+    confirming press, used alone as the score. `"absolute"` is that time in ms,
+    `"normalized"` is the same time divided by the number of words on screen. Shorter
+    time is scored as more likely correct. It is cut into `model_bins` bins holding equal
+    numbers of trials, with the same cut points in every regime (`_discrimination_score`).
     """
     from sklearn.metrics import roc_curve
 
@@ -1575,6 +1635,12 @@ def plot_discrimination_roc(
             f"model P(correct), {model_bins} bins",
         )
         df = df.assign(**{model_col: _bin_probability(df[PROB_COL], model_bins)})
+    if reading_time is not None:
+        # Scored on the whole table, so the bins' cut points are shared by every regime.
+        rt = f"reading_time_{reading_time}"
+        rt_col = f"{rt}_score"
+        rt_name = SCORE_LABELS[rt] + (f", {model_bins} bins" if model_bins else "")
+        df = df.assign(**{rt_col: _discrimination_score(df, rt, model_bins)})
 
     regimes = _ordered_regimes(df)
     fig, axes = plt.subplots(1, len(regimes), figsize=figsize, sharey=True)
@@ -1583,10 +1649,15 @@ def plot_discrimination_roc(
     for ax, r in zip(axes, regimes):
         sub = df[df[REGIME_COL] == r]
         y = sub[Con.IS_CORRECT_COLUMN].astype(int)
-        for score, colour, name in [
+        curves = [
             (sub[model_col], "#4c72b0", model_name),
             (sub[CONFIDENCE_COL], "#dd8452", "self-report"),
-        ]:
+        ]
+        if reading_time is not None:
+            curves.append(
+                (sub[rt_col], _SCORE_COLOURS[rt], f"{rt_name}, shorter = correct")
+            )
+        for score, colour, name in curves:
             if y.nunique() < 2:
                 continue
             fpr, tpr, _ = roc_curve(y, score)
@@ -1599,7 +1670,10 @@ def plot_discrimination_roc(
         ax.legend(fontsize=7, frameon=False, loc="lower right")
 
     axes[0].set_ylabel("true positive rate")
-    fig.suptitle("Discriminating correct from wrong: model vs self-report", fontsize=11)
+    title = "Discriminating correct from wrong: model vs self-report"
+    if reading_time is not None:
+        title += f" vs {SCORE_LABELS[f'reading_time_{reading_time}']}"
+    fig.suptitle(title, fontsize=11)
     fig.tight_layout()
     save_output(
         fig,
@@ -1610,6 +1684,7 @@ def plot_discrimination_roc(
         save=save,
         to_paper=to_paper,
         model_bins=model_bins,
+        reading_time=reading_time,
     )
     return fig
 
@@ -1623,20 +1698,38 @@ def plot_discrimination_bootstrap(
     Read the right panel. The two scores are measured on the same trials, so whether
     their intervals on the left overlap says little about whether they differ.
     """
+    # The two scores compared, first one first, read from the table's AUC columns.
+    first, second = [
+        c[len("auc_") :]
+        for c in boot.columns
+        if c.startswith("auc_") and not c.endswith(("_ci_low", "_ci_high"))
+    ]
     regimes = list(boot[REGIME_COL])
     x = np.arange(len(regimes))
     bins = boot["model_bins"].iloc[0]
     bins = None if pd.isna(bins) else int(bins)
-    model_name = "model P(correct)" + (f", {bins} bins" if bins is not None else "")
+    in_bins = f", {bins} bins" if bins is not None else ""
+    legend_names = {
+        "model": f"model P(correct){in_bins}",
+        "confidence": "self-report",
+        **{
+            rt: f"{SCORE_LABELS[rt]}{in_bins}, shorter = correct"
+            for rt in _READING_TIME_COLS
+        },
+    }
     fig, (ax_auc, ax_diff) = plt.subplots(1, 2, figsize=figsize)
 
-    for dx, col, colour, name in [
-        (-0.1, "auc_model", "#4c72b0", model_name),
-        (0.1, "auc_confidence", "#dd8452", "self-report"),
-    ]:
+    for dx, name in [(-0.1, first), (0.1, second)]:
+        col = f"auc_{name}"
         err = [boot[col] - boot[f"{col}_ci_low"], boot[f"{col}_ci_high"] - boot[col]]
         ax_auc.errorbar(
-            x + dx, boot[col], yerr=err, fmt="o", color=colour, capsize=4, label=name
+            x + dx,
+            boot[col],
+            yerr=err,
+            fmt="o",
+            color=_SCORE_COLOURS[name],
+            capsize=4,
+            label=legend_names[name],
         )
     ax_auc.axhline(0.5, ls=":", c="grey", lw=1)
     ax_auc.set_ylim(0.3, 1.02)
@@ -1655,7 +1748,7 @@ def plot_discrimination_bootstrap(
             fontsize=8,
             va="center",
         )
-    ax_diff.set_ylabel("AUC difference, model − self-report")
+    ax_diff.set_ylabel(f"AUC difference\n{SCORE_LABELS[first]} − {SCORE_LABELS[second]}")
     ax_diff.set_xlim(
         -0.5, len(regimes) - 0.2
     )  # room for the p labels right of the last point
@@ -1670,8 +1763,9 @@ def plot_discrimination_bootstrap(
         )
         ax.grid(axis="y", alpha=0.25)
     pct = int(round(100 * boot["ci"].iloc[0]))
+    pair = f"{SCORE_LABELS[first]} vs {SCORE_LABELS[second]}"
     fig.suptitle(
-        f"Model vs self-report: {pct}% intervals from {boot['n_boot'].iloc[0]} "
+        f"{pair[0].upper()}{pair[1:]}: {pct}% intervals from {boot['n_boot'].iloc[0]} "
         f"resamples of {boot['n_participants'].max()} participants",
         fontsize=11,
     )
@@ -1680,11 +1774,15 @@ def plot_discrimination_bootstrap(
         fig,
         analysis="correctness_prediction/knowledge_regimes",
         plot="discrimination_bootstrap",
-        subdir=model_folder(boot),
+        subdir=_folder(boot),
         tables={"summary": boot},
         save=save,
         to_paper=to_paper,
         model_bins=bins,
+        # The model against the rating is the main comparison and keeps the plain name.
+        compare=None
+        if (first, second) == ("model", "confidence")
+        else f"{first}_vs_{second}",
     )
     return fig
 

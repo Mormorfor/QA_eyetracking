@@ -1,0 +1,20 @@
+{
+ "eval_split": "val",
+ "features": [
+  "seq_len",
+  "num_label_visits__selected",
+  "num_label_visits__unselected_mean",
+  "num_label_visits__question",
+  "ANSWER_PRESS_NUMBER",
+  "last_before_select_selected",
+  "last_before_confirm_selected",
+  "last_before_confirm_question"
+ ],
+ "folds": "624191519898c289",
+ "model": "TrialLevelLogRegModel(name='trial_level_log_reg', max_iter=100000, class_weight='balanced', fill_value=0.0, model=None, scaler_=None, feature_cols_=[], imputed_counts_=None, imputed_mask_=None, unexpected_imputed_=None)",
+ "tables": {
+  "knowqa_hidden": "a2caf6eac18f0bf7",
+  "l1_hidden": "92f557428408edc1"
+ },
+ "trial_ids": "6248f0b41916ae61"
+}

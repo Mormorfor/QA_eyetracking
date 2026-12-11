@@ -237,6 +237,11 @@ ABBREVIATIONS: Dict[str, str] = {
     "dwell_proportions": "dwell_props",
     "no_knowledge+partial_knowledge+full_knowledge": "regimes",
     "normalized": "norm",
+    # pairs of scores compared by knowledge_regimes' discrimination_bootstrap
+    "model_vs_reading_time_absolute": "model_vs_rt_abs",
+    "model_vs_reading_time_normalized": "model_vs_rt_norm",
+    "reading_time_absolute_vs_confidence": "rt_abs_vs_conf",
+    "reading_time_normalized_vs_confidence": "rt_norm_vs_conf",
 }
 
 # Safety checks on the table, run on import. If two names shortened to the same
