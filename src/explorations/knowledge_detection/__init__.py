@@ -11,7 +11,11 @@ the regime alone, whether the answer was right or not.
   apart better (training on right answers only, centring each feature within the person).
 * `answer_free.py` -- partial and full knowledge each against none, with gaze features that
   do not know the answer key, set against response time.
-* `overview.ipynb` -- walks through all three, showing every figure without saving it.
+* `regime_pairs.py` -- every pair of regimes (full, partial, and both together, against none;
+  full against partial), on every answer and on right answers only: what the eye tracker,
+  with and without the answer key, adds to response time, and to everything measured without
+  an eye tracker.
+* `overview.ipynb` -- walks through all four, showing every figure without saving it.
 
 Imports Study 2's trial table and the paper's feature lists from
 `analyses/correctness_prediction/` (`load_showcase_frame`, `SHOWCASE_FEATURE_COLS`,

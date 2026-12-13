@@ -112,5 +112,20 @@
     ],
     "source": null,
     "saved_at": "2026-11-08T13:04:36"
+  },
+  "regime_pairs": {
+    "plot": "regime_pairs",
+    "facets": {},
+    "produced_by": "__main__.plot_regime_pairs",
+    "figure": "regime_pairs.png",
+    "subdir": "logreg",
+    "tables": [
+      "columns",
+      "feature_sets",
+      "pairs",
+      "scores"
+    ],
+    "source": null,
+    "saved_at": "2026-12-12T10:38:01"
   }
 }
