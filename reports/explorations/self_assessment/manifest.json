@@ -1,0 +1,57 @@
+{
+  "per_person": {
+    "plot": "per_person",
+    "facets": {},
+    "produced_by": "src.explorations.self_assessment.plots.plot_per_person",
+    "figure": "per_person.png",
+    "subdir": "logreg",
+    "tables": [
+      "group",
+      "people",
+      "spread",
+      "what_goes_with_it"
+    ],
+    "source": null,
+    "saved_at": "2026-12-17T10:10:50"
+  },
+  "regime_change": {
+    "plot": "regime_change",
+    "facets": {},
+    "produced_by": "src.explorations.self_assessment.plots.plot_regime_change",
+    "figure": "regime_change.png",
+    "subdir": "logreg",
+    "tables": [
+      "change"
+    ],
+    "source": null,
+    "saved_at": "2026-12-17T10:10:50"
+  },
+  "replication": {
+    "plot": "replication",
+    "facets": {},
+    "produced_by": "src.explorations.self_assessment.plots.plot_replication",
+    "figure": "replication.png",
+    "subdir": null,
+    "tables": [
+      "across_people",
+      "paper",
+      "rating_people",
+      "sure_unsure",
+      "thirds"
+    ],
+    "source": null,
+    "saved_at": "2026-12-17T10:10:49"
+  },
+  "replication_sure_is_5": {
+    "plot": "replication_sure_is_5",
+    "facets": {},
+    "produced_by": "__main__.run",
+    "figure": null,
+    "subdir": null,
+    "tables": [
+      "sure_unsure"
+    ],
+    "source": null,
+    "saved_at": "2026-12-17T10:10:50"
+  }
+}

@@ -1,0 +1,25 @@
+condition,chosen,share,source
+full knowledge,A,0.967816091954023,data
+full knowledge,B,0.01954022988505747,data
+full knowledge,D,0.006896551724137931,data
+full knowledge,C,0.005747126436781609,data
+no knowledge,A,0.37471264367816093,data
+no knowledge,D,0.25862068965517243,data
+no knowledge,B,0.19425287356321838,data
+no knowledge,C,0.1724137931034483,data
+partial knowledge,A,0.7965517241379311,data
+partial knowledge,B,0.11724137931034483,data
+partial knowledge,C,0.06321839080459771,data
+partial knowledge,D,0.022988505747126436,data
+full knowledge,A,0.9232714523823208,model
+full knowledge,C,0.027587792401862175,model
+full knowledge,B,0.02569113167423415,model
+full knowledge,D,0.02344962354158285,model
+no knowledge,A,0.2974108170310702,model
+no knowledge,D,0.2595512082853855,model
+no knowledge,B,0.22284234752589183,model
+no knowledge,C,0.22019562715765248,model
+partial knowledge,A,0.7378735632183908,model
+partial knowledge,B,0.14574712643678162,model
+partial knowledge,C,0.0853448275862069,model
+partial knowledge,D,0.03103448275862069,model

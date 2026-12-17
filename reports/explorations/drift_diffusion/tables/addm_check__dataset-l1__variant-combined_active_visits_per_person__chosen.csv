@@ -1,0 +1,17 @@
+condition,chosen,share,source
+gatherers,A,0.8119975262832406,data
+gatherers,B,0.1028653885796743,data
+gatherers,C,0.05844155844155844,data
+gatherers,D,0.026695526695526696,data
+hunters,A,0.8692965289937171,data
+hunters,B,0.07652693377278813,data
+hunters,C,0.03852095993408178,data
+hunters,D,0.015655577299412915,data
+gatherers,A,0.7874986682796234,model
+gatherers,B,0.10497049594985171,model
+gatherers,C,0.06857930351883482,model
+gatherers,D,0.03895153225169,model
+hunters,A,0.8451322569563724,model
+hunters,B,0.07992098935073857,model
+hunters,C,0.04788732394366197,model
+hunters,D,0.02705942974922707,model

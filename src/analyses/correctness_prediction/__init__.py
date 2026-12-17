@@ -17,6 +17,8 @@ picks the correct answer.
   studies: what they can still predict, and against what needs no eye tracker.
 * `mixed_model/` -- the same model with random intercepts per participant and item,
   run through all of the above (`model_builder`), plus what only it has.
+* The decision tree (`modeling/models/tree_model.py`) also runs through the above, given
+  `model_builder`. Section 5 of `overview.ipynb` sets it against the logistic regression.
 
 The general machinery -- folds, cross-validation, the model, coefficient intervals --
 is in `modeling/`. What is here is how this analysis uses it. Outputs go to

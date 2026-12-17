@@ -16,6 +16,12 @@ and not used in the paper.
   without the most guessable questions. Imports the Study 2 analysis
   (`analyses/correctness_prediction/knowledge_regimes/`) so the model and figures are its own.
 * `no_knowledge.ipynb` -- walks through both.
+* `calibrated_correction.py` -- the error analysis's guessing correction for Study 1, with
+  the guess rate and the share of lucky guesses the model calls wrong measured in Study 2's
+  no-knowledge regime instead of assumed. Takes Study 1's counts from the error analysis and
+  Study 2's predictions from `no_knowledge.py`; reads two column names from the Study 2
+  analysis (`knowledge_regimes/descriptives.py`).
+* `calibrated_correction.ipynb` -- walks through it. Saves the figure and its table.
 
 **Few guesses per item in `guess.tsv`.** About three, so an item can only score 0, 1/3,
 2/3 or 3/3, and luck alone puts many items at both ends. Each histogram therefore carries

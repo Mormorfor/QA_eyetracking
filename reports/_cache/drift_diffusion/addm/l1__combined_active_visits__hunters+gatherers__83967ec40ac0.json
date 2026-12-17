@@ -1,0 +1,78 @@
+{
+ "code": "490411a7470740be",
+ "data": {
+  "gatherers": "2ac26dbd405d1924",
+  "hunters": "8a7730fedf03d79e"
+ },
+ "dataset": "l1",
+ "group": [
+  "hunters",
+  "gatherers"
+ ],
+ "guess": "6c9e520cad9df326",
+ "layout": "77dad07c9c696267",
+ "n_reps": 2,
+ "seed": 0,
+ "spec": {
+  "cut_ms": 0.0,
+  "difficulty": true,
+  "fixed": {
+   "collapse": 0.0,
+   "eta": 0.0,
+   "g0": 0.0,
+   "gamma": 0.0,
+   "kappa": 0.0,
+   "lam": 0.0,
+   "pace_sd": 0.0,
+   "pd_mean": 0.0,
+   "pd_p": 0.0,
+   "r2": 0.75,
+   "r3": 0.6666666666666666,
+   "r4": 0.5,
+   "theta": 1.0,
+   "u": 0.0,
+   "v0": 0.0
+  },
+  "free": [
+   "d",
+   "sigma",
+   "eta",
+   "kappa",
+   "pd_mean",
+   "pd_p",
+   "gamma",
+   "r2",
+   "r3",
+   "r4"
+  ],
+  "gaze": "active",
+  "objective": "full_visits",
+  "pace": null,
+  "pace_side": "both",
+  "per_person": null,
+  "post": true,
+  "read_gate": true,
+  "rule": "next",
+  "start_from": "combined_active",
+  "values": "guess"
+ },
+ "starts": [
+  {
+   "d": 0.14601708849414688,
+   "eta": 0.06983670961808439,
+   "gamma": 2.5728037540091586,
+   "kappa": 7.081998434309182,
+   "pd_mean": 0.11954980018715665,
+   "pd_p": 0.48890909807979316,
+   "r2": 0.15896980029224478,
+   "r3": 0.7037256665471392,
+   "r4": 0.9794428886551331,
+   "sigma": 0.08274755811721286
+  }
+ ],
+ "variant": "combined_active_visits",
+ "visits": {
+  "gatherers": "80d098f856406057",
+  "hunters": "72352abb7864a8c8"
+ }
+}

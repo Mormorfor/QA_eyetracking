@@ -6,8 +6,8 @@ areas) is a gap. Only gaze before the final selection press counts, and the visi
 the press is cut at it. Model and data are compared on visits on both sides, so the short
 saccades inside a visit count as looking at that area in both.
 
-**A value-blind reading habit** (`fit_habit`, `generate`), learned from the real visits of one
-group or regime, by place on screen (question, top, left, right, bottom), never by letter:
+**A value-blind reading habit** (`fit_habit`, `generate`), learned from real visits (in
+`addm.py`, all of one study's), by place on screen (question, top, left, right, bottom), never by letter:
 
 * where the first visit goes;
 * where the next one goes, given the current place and how many of the four answers have been
@@ -20,8 +20,8 @@ group or regime, by place on screen (question, top, left, right, bottom), never 
 **Look lengths follow the text.** Answers run from 2 to 13 words, and reading a long one takes
 longer. So each real visit's length is first brought to a reference text length (divided by its
 words over the reference, to a power), and a simulated look's length is multiplied by the same
-power of the words at the place it looks at (`look_scale`). The power is measured per group or
-regime, separately for the question and the answers and for first visits and returns, as the
+power of the words at the place it looks at (`look_scale`). The power is measured on the visits
+the habit is learned from, separately for the question and the answers and for first visits and returns, as the
 within-person slope of log visit length on log words (`fit_habit`). In the data it is about 0.6
 for first reads of answers, 0.4 for returns, and close to 0 for the first glance at the
 question, which is not a read.
@@ -105,7 +105,7 @@ def visit_rows(visits: pd.DataFrame) -> pd.DataFrame:
 
 
 def fit_habit(visits: pd.DataFrame, place_values: pd.DataFrame | None = None) -> dict:
-    """The reading habit of one group or regime (see the module docstring), from its visits.
+    """The reading habit (see the module docstring), from `visits`.
     With `place_values` -- the trial ids and the value of the answer at each place (`top`,
     `left`, `right`, `bottom`) -- the habit is also conditioned on the values."""
     v = visits.sort_values([*KEYS, "start"], kind="stable").reset_index(drop=True)

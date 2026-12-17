@@ -410,9 +410,6 @@ def probability_by_regime(df: pd.DataFrame) -> pd.DataFrame:
     """Predicted P(correct) for a pooled `all` row and each regime: mean, median and SD,
     and the mean on correct and on wrong answers separately.
 
-    The key number is `mean_prob_correct` under **no knowledge**. Those answers were
-    right, but there was nothing to answer from, so a model that reads behaviour rather
-    than outcome should not be confident about them.
     """
     rows = []
     for label, sub in [("all", df)] + [

@@ -17,8 +17,9 @@ from src.explorations.drift_diffusion.data import load_fixations, load_layout, l
 
 
 def run(dataset_key: str, save: Optional[bool] = True) -> dict:
-    """The model-free figures, the EZ fits, the GLAM fits (pooled and per person) and the aDDM
-    fits with their variations, for one study."""
+    """The model-free figures, the EZ fits, the GLAM fits (pooled and per person) and the best aDDM
+    fit (`addm.BEST`; `addm.run_variants` with `variants=list(addm.VARIANTS)` fits every variation,
+    which takes hours), for one study."""
     print(f"\n=== {dataset_key} ===")
     fix = load_fixations(dataset_key)
     trials = load_trials(dataset_key, fix)

@@ -1,4 +1,944 @@
 {
+  "addm_check__dataset-knowqa__variant-combined_active": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "combined_active"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-combined_active.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T15:32:55"
+  },
+  "addm_check__dataset-knowqa__variant-combined_active__trials-validation": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "combined_active",
+      "trials": "validation"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-combined_active__trials-validation.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:29:37"
+  },
+  "addm_check__dataset-knowqa__variant-combined_active_choice": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "combined_active_choice"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-combined_active_choice.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T18:12:38"
+  },
+  "addm_check__dataset-knowqa__variant-combined_active_choice_per_person": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "combined_active_choice_per_person"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-combined_active_choice_per_person.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T18:12:49"
+  },
+  "addm_check__dataset-knowqa__variant-combined_active_per_person": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "combined_active_per_person"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-combined_active_per_person.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T15:33:05"
+  },
+  "addm_check__dataset-knowqa__variant-combined_active_visits": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "combined_active_visits"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-combined_active_visits.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T22:34:47"
+  },
+  "addm_check__dataset-knowqa__variant-combined_active_visits__trials-validation": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "combined_active_visits",
+      "trials": "validation"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-combined_active_visits__trials-validation.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:29:46"
+  },
+  "addm_check__dataset-knowqa__variant-combined_active_visits_per_person": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "combined_active_visits_per_person"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-combined_active_visits_per_person.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T22:34:57"
+  },
+  "addm_check__dataset-knowqa__variant-combined_active_visits_per_person__trials-validation": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "combined_active_visits_per_person",
+      "trials": "validation"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-combined_active_visits_per_person__trials-validation.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:29:57"
+  },
+  "addm_check__dataset-knowqa__variant-settle_text": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "settle_text"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-settle_text.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T15:33:13"
+  },
+  "addm_check__dataset-knowqa__variant-settle_text_choice": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "settle_text_choice"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-settle_text_choice.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T18:12:57"
+  },
+  "addm_check__dataset-knowqa__variant-settle_text_choice_per_person": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "settle_text_choice_per_person"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-settle_text_choice_per_person.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T18:13:10"
+  },
+  "addm_check__dataset-knowqa__variant-settle_text_per_person": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "settle_text_per_person"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-settle_text_per_person.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T15:33:24"
+  },
+  "addm_check__dataset-knowqa__variant-settle_text_visits": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "settle_text_visits"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-settle_text_visits.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T22:35:04"
+  },
+  "addm_check__dataset-knowqa__variant-settle_text_visits__trials-validation": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "settle_text_visits",
+      "trials": "validation"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-settle_text_visits__trials-validation.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:30:05"
+  },
+  "addm_check__dataset-knowqa__variant-settle_text_visits_per_person": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "settle_text_visits_per_person"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-settle_text_visits_per_person.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T22:35:13"
+  },
+  "addm_check__dataset-knowqa__variant-settle_text_visits_per_person__trials-validation": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "settle_text_visits_per_person",
+      "trials": "validation"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-knowqa__variant-settle_text_visits_per_person__trials-validation.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:30:16"
+  },
+  "addm_check__dataset-l1__variant-combined_active": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "combined_active"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-combined_active.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T16:02:13"
+  },
+  "addm_check__dataset-l1__variant-combined_active__trials-validation": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "combined_active",
+      "trials": "validation"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-combined_active__trials-validation.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:33:37"
+  },
+  "addm_check__dataset-l1__variant-combined_active_choice": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "combined_active_choice"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-combined_active_choice.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T18:36:42"
+  },
+  "addm_check__dataset-l1__variant-combined_active_choice_per_person": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "combined_active_choice_per_person"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-combined_active_choice_per_person.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T18:37:59"
+  },
+  "addm_check__dataset-l1__variant-combined_active_per_person": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "combined_active_per_person"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-combined_active_per_person.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T16:03:33"
+  },
+  "addm_check__dataset-l1__variant-combined_active_visits": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "combined_active_visits"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-combined_active_visits.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T23:08:28"
+  },
+  "addm_check__dataset-l1__variant-combined_active_visits__trials-validation": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "combined_active_visits",
+      "trials": "validation"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-combined_active_visits__trials-validation.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:33:49"
+  },
+  "addm_check__dataset-l1__variant-combined_active_visits_per_person": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "combined_active_visits_per_person"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-combined_active_visits_per_person.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T23:09:42"
+  },
+  "addm_check__dataset-l1__variant-combined_active_visits_per_person__trials-validation": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "combined_active_visits_per_person",
+      "trials": "validation"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-combined_active_visits_per_person__trials-validation.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:36:14"
+  },
+  "addm_check__dataset-l1__variant-settle_text": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "settle_text"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-settle_text.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T16:03:40"
+  },
+  "addm_check__dataset-l1__variant-settle_text_choice": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "settle_text_choice"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-settle_text_choice.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T18:38:05"
+  },
+  "addm_check__dataset-l1__variant-settle_text_choice_per_person": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "settle_text_choice_per_person"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-settle_text_choice_per_person.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T18:39:20"
+  },
+  "addm_check__dataset-l1__variant-settle_text_per_person": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "settle_text_per_person"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-settle_text_per_person.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T16:05:02"
+  },
+  "addm_check__dataset-l1__variant-settle_text_visits": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "settle_text_visits"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-settle_text_visits.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T23:09:49"
+  },
+  "addm_check__dataset-l1__variant-settle_text_visits__trials-validation": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "settle_text_visits",
+      "trials": "validation"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-settle_text_visits__trials-validation.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:36:23"
+  },
+  "addm_check__dataset-l1__variant-settle_text_visits_per_person": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "settle_text_visits_per_person"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-settle_text_visits_per_person.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T23:10:54"
+  },
+  "addm_check__dataset-l1__variant-settle_text_visits_per_person__trials-validation": {
+    "plot": "addm_check",
+    "facets": {
+      "dataset": "l1",
+      "variant": "settle_text_visits_per_person",
+      "trials": "validation"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_check",
+    "figure": "addm_check__dataset-l1__variant-settle_text_visits_per_person__trials-validation.png",
+    "subdir": null,
+    "tables": [
+      "cascade",
+      "chosen",
+      "first_last",
+      "gaze_bias",
+      "rt_quantiles",
+      "visits"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:38:17"
+  },
+  "addm_eyes__dataset-knowqa": {
+    "plot": "addm_eyes",
+    "facets": {
+      "dataset": "knowqa"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_eyes",
+    "figure": "addm_eyes__dataset-knowqa.png",
+    "subdir": null,
+    "tables": [
+      "timecourse"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T15:32:47"
+  },
+  "addm_eyes__dataset-l1": {
+    "plot": "addm_eyes",
+    "facets": {
+      "dataset": "l1"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_eyes",
+    "figure": "addm_eyes__dataset-l1.png",
+    "subdir": null,
+    "tables": [
+      "timecourse"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T16:02:06"
+  },
+  "addm_validation__dataset-knowqa": {
+    "plot": "addm_validation",
+    "facets": {
+      "dataset": "knowqa"
+    },
+    "produced_by": "__main__.plot_validation",
+    "figure": "addm_validation__dataset-knowqa.png",
+    "subdir": null,
+    "tables": [
+      "behaviour",
+      "scores",
+      "split",
+      "training_behaviour",
+      "training_fits",
+      "training_people"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:29:28"
+  },
+  "addm_validation__dataset-l1": {
+    "plot": "addm_validation",
+    "facets": {
+      "dataset": "l1"
+    },
+    "produced_by": "__main__.plot_validation",
+    "figure": "addm_validation__dataset-l1.png",
+    "subdir": null,
+    "tables": [
+      "behaviour",
+      "scores",
+      "split",
+      "training_behaviour",
+      "training_fits",
+      "training_people"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:33:22"
+  },
+  "addm_value_networks__dataset-knowqa": {
+    "plot": "addm_value_networks",
+    "facets": {
+      "dataset": "knowqa"
+    },
+    "produced_by": "src.explorations.drift_diffusion.value_networks.compare",
+    "figure": null,
+    "subdir": null,
+    "tables": [
+      "scores"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T16:14:15"
+  },
+  "addm_value_recovery__dataset-knowqa": {
+    "plot": "addm_value_recovery",
+    "facets": {
+      "dataset": "knowqa"
+    },
+    "produced_by": "src.explorations.drift_diffusion.value_recovery.plot_values",
+    "figure": "addm_value_recovery__dataset-knowqa.png",
+    "subdir": null,
+    "tables": [
+      "answers",
+      "by_letter",
+      "guess_agreement",
+      "scores",
+      "unchosen_contrasts"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T15:34:16"
+  },
+  "addm_value_recovery__dataset-knowqa__variant-settle_text_visits__trials-validation": {
+    "plot": "addm_value_recovery",
+    "facets": {
+      "dataset": "knowqa",
+      "variant": "settle_text_visits",
+      "trials": "validation"
+    },
+    "produced_by": "src.explorations.drift_diffusion.value_recovery.plot_values",
+    "figure": "addm_value_recovery__dataset-knowqa__variant-settle_text_visits__trials-validation.png",
+    "subdir": null,
+    "tables": [
+      "answers",
+      "by_letter",
+      "guess_agreement",
+      "scores",
+      "spread",
+      "unchosen_contrasts"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:31:02"
+  },
+  "addm_value_recovery__dataset-l1": {
+    "plot": "addm_value_recovery",
+    "facets": {
+      "dataset": "l1"
+    },
+    "produced_by": "src.explorations.drift_diffusion.value_recovery.plot_values",
+    "figure": "addm_value_recovery__dataset-l1.png",
+    "subdir": null,
+    "tables": [
+      "answers",
+      "by_letter",
+      "scores",
+      "unchosen_contrasts"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T16:06:36"
+  },
+  "addm_value_recovery__dataset-l1__variant-settle_text_visits__trials-validation": {
+    "plot": "addm_value_recovery",
+    "facets": {
+      "dataset": "l1",
+      "variant": "settle_text_visits",
+      "trials": "validation"
+    },
+    "produced_by": "src.explorations.drift_diffusion.value_recovery.plot_values",
+    "figure": "addm_value_recovery__dataset-l1__variant-settle_text_visits__trials-validation.png",
+    "subdir": null,
+    "tables": [
+      "answers",
+      "by_letter",
+      "scores",
+      "spread",
+      "unchosen_contrasts"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T11:39:15"
+  },
+  "addm_variants__dataset-knowqa": {
+    "plot": "addm_variants",
+    "facets": {
+      "dataset": "knowqa"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_variants",
+    "figure": "addm_variants__dataset-knowqa.png",
+    "subdir": null,
+    "tables": [
+      "fits",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T18:13:11"
+  },
+  "addm_variants__dataset-knowqa__set-answer_visits_per_trial": {
+    "plot": "addm_variants",
+    "facets": {
+      "dataset": "knowqa",
+      "set": "answer_visits_per_trial"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_variants",
+    "figure": "addm_variants__dataset-knowqa__set-answer_visits_per_trial.png",
+    "subdir": null,
+    "tables": [
+      "fits",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T22:35:14"
+  },
+  "addm_variants__dataset-knowqa__set-visits": {
+    "plot": "addm_variants",
+    "facets": {
+      "dataset": "knowqa",
+      "set": "visits"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_variants",
+    "figure": "addm_variants__dataset-knowqa__set-visits.png",
+    "subdir": null,
+    "tables": [
+      "fits",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T23:11:45"
+  },
+  "addm_variants__dataset-l1": {
+    "plot": "addm_variants",
+    "facets": {
+      "dataset": "l1"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_variants",
+    "figure": "addm_variants__dataset-l1.png",
+    "subdir": null,
+    "tables": [
+      "fits",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T18:39:21"
+  },
+  "addm_variants__dataset-l1__set-answer_visits_per_trial": {
+    "plot": "addm_variants",
+    "facets": {
+      "dataset": "l1",
+      "set": "answer_visits_per_trial"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_variants",
+    "figure": "addm_variants__dataset-l1__set-answer_visits_per_trial.png",
+    "subdir": null,
+    "tables": [
+      "fits",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T23:10:55"
+  },
+  "addm_variants__dataset-l1__set-visits": {
+    "plot": "addm_variants",
+    "facets": {
+      "dataset": "l1",
+      "set": "visits"
+    },
+    "produced_by": "src.explorations.drift_diffusion.addm.plot_variants",
+    "figure": "addm_variants__dataset-l1__set-visits.png",
+    "subdir": null,
+    "tables": [
+      "fits",
+      "summary"
+    ],
+    "source": null,
+    "saved_at": "2026-12-13T23:11:46"
+  },
   "decision_times__dataset-knowqa": {
     "plot": "decision_times",
     "facets": {

@@ -64,7 +64,7 @@ RUNNERS: dict[str, list[tuple]] = {
         ("src.analyses.last_visitation.plots", "run_all_last_label_before_confirm_plots"),
     ],
     # Takes held-out predictions, not the word-level frame, so `_run`
-    # cross-validates first -- see the special case below.
+    # cross-validates first, once per model -- see the special case below.
     "error_analysis": [
         ("src.analyses.error_analysis.plots", "run_error_analysis"),
     ],
@@ -109,21 +109,43 @@ def _run(name: str, save: bool, verbose: bool) -> None:
     all_participants = load_model_input(ds, verbose=verbose)
 
     # The one analysis that takes a model's predictions rather than the
-    # measurements. The cross-validation runs once and feeds every figure; it is
-    # the slowest thing this script does, a minute or two.
-    preds = None
+    # measurements. Each model is cross-validated once and feeds every figure: the
+    # logistic regression, then the mixed model scored on its fixed effects, each
+    # saved in its own folder. The mixed model is the slowest thing this script
+    # does, about three minutes.
+    preds_by_model = None
     if name == "error_analysis":
         from src.analyses.error_analysis.compute import run_crossval_predictions
+        from src.modeling.models.glmm_model import TrialLevelJuliaGLMERModel
 
-        preds = run_crossval_predictions(all_participants, verbose=verbose)
+        preds_by_model = [
+            run_crossval_predictions(all_participants, verbose=verbose),
+            run_crossval_predictions(
+                all_participants, model_builder=TrialLevelJuliaGLMERModel, verbose=verbose
+            ),
+        ]
 
     for mod_name, fn_name, *extra in RUNNERS[name]:
         kwargs = extra[0] if extra else {}
         fn = getattr(importlib.import_module(mod_name), fn_name)
         if verbose:
             print(f"  {fn_name}" + (f" {kwargs}" if kwargs else ""))
-        if preds is not None:
-            fn(preds, save=save, verbose=verbose)
+        if preds_by_model is not None:
+            for preds in preds_by_model:
+                fn(preds, save=save, verbose=verbose)
+            # The two models side by side, at every threshold. The class ratio is that
+            # of all Study 1 trials, which every training fold is close to.
+            from src.analyses.error_analysis.plots import run_threshold_comparison
+            from src.features.build import load_model_ready
+            import src.config.columns as Con
+
+            y = load_model_ready()[Con.IS_CORRECT_COLUMN]
+            run_threshold_comparison(
+                {"logistic regression": preds_by_model[0],
+                 "mixed model (fixed effects)": preds_by_model[1]},
+                class_ratio=float((y == 1).sum() / (y == 0).sum()),
+                save=save,
+            )
         elif fn_name == "run_all_area_mixed_models":
             # The one runner that wants the two groups' frames rather than the pooled
             # one. The groups' tables are written in the same build as the pooled

@@ -1,7 +1,7 @@
 """Which model made a set of predictions, so that everything saved from them says so.
 
 Every model class has a `family`: "logreg" for the logistic regression, "glmm" for the
-mixed model. Whatever makes predictions writes it into its tables as a `model_family`
+mixed model, "tree" for the decision tree. Whatever makes predictions writes it into its tables as a `model_family`
 column (cross-validation, the model comparison, the Study 2 predictions, the error
 analysis). Whatever saves figures or tables from those predictions puts them in a folder
 named after it, `reports/<analysis>/{figures,tables}/<family>/...`, through

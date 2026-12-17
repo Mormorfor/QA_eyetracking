@@ -15,7 +15,8 @@ of Krajbich et al. (2010) and the GLAM paper (Thomas et al. 2019). Each trial is
 
 **What a fit is allowed to see.** Only the training trials of its fold: the reading habit the
 pretend reader's eyes follow, the decision-time bins the score uses, the per-person speed and
-noise, and GLAM's worths all come from them. The held-out trials enter only as settings to
+noise, and GLAM's worths all come from them. As in `addm.py`, one aDDM fit covers all of a
+study's groups or regimes, with one reading habit; GLAM is fitted per group or regime. The held-out trials enter only as settings to
 simulate (which letter sat where, the texts' lengths, the question's ease, the values) and as the
 real choices and times the simulations are scored against.
 
@@ -66,7 +67,7 @@ from src.explorations.drift_diffusion import addm as A
 from src.explorations.drift_diffusion import gaze_process as G
 from src.explorations.drift_diffusion import glam
 from src.explorations.drift_diffusion.data import (
-    CONDITION, CONDITION_ORDER, KEYS, LABELS, load_fixations, load_layout, load_trials, usable,
+    CONDITION, CONDITION_ORDER, GAZE_COLS, KEYS, LABELS, load_fixations, load_layout, load_trials, usable,
 )
 from src.explorations.drift_diffusion.signatures import ANALYSIS
 
@@ -93,21 +94,28 @@ def assign_folds(tr: pd.DataFrame, n_folds: int = N_FOLDS) -> np.ndarray:
     return fold.reindex(tr.index).to_numpy()
 
 
-def held_out_target(train: pd.DataFrame, test: pd.DataFrame) -> dict:
-    """The choice-and-time cells of the held-out trials `test`, on the decision-time deciles of the
-    training trials `train`."""
-    t = A._target(train, "choice")
+def held_out_target(train: pd.DataFrame, test: pd.DataFrame, objective: str = "choice") -> dict:
+    """The cells of the held-out trials `test` for the score `objective` (`addm.OBJECTIVES`), on
+    the bins of the training trials `train`: the decision-time bins, and where the score uses them
+    the quartiles of the chosen answer's share of looking and of the number of answer visits. The
+    held-out trials' numbers are read as `addm._target` reads them."""
+    t = A._target(train, objective)
+    _, use_share, use_last, use_visits = A.OBJECTIVES[objective]
     label = test["chosen"].map(LABEL_INDEX).to_numpy()
-    return {**t, "cells": A._cells(label, test["decision_ms"].to_numpy(float), None, None, t)}
+    share = test[GAZE_COLS].to_numpy()[np.arange(len(test)), label] if use_share else None
+    last = (test["last_answer"] == test["chosen"]).to_numpy().astype(int) if use_last else None
+    visits = test["n_answer_visits"].to_numpy() if use_visits else None
+    return {**t, "cells": A._cells(label, test["decision_ms"].to_numpy(float), share, last, t, visits)}
 
 
-def reference_scores(train: pd.DataFrame, test: pd.DataFrame) -> dict:
-    """The two references on the held-out trials: chance, and the training trials' own cell
+def reference_scores(train: pd.DataFrame, test: pd.DataFrame, objective: str = "choice") -> dict:
+    """The two references on the held-out trials, for the score `objective`: chance (every cell
+    a trial with a decision can fall in equally likely), and the training trials' own cell
     frequencies, smoothed as `addm._loglik` smooths the simulated ones."""
-    t_train, t_test = A._target(train, "choice"), held_out_target(train, test)
+    t_train, t_test = A._target(train, objective), held_out_target(train, test, objective)
     counts = np.bincount(t_train["cells"], minlength=t_train["n_cells"])
     p = (counts + 0.5) / (counts.sum() + 0.5 * t_train["n_cells"])
-    return {"chance": len(test) * np.log(1 / (len(LABELS) * t_test["n_rt"])),
+    return {"chance": len(test) * np.log(1 / (t_test["n_cells"] - 1)),
             "training data": float(np.log(p[t_test["cells"]]).sum())}
 
 
@@ -137,10 +145,10 @@ def addm_cv(fix: pd.DataFrame, trials: pd.DataFrame, layout: pd.DataFrame, datas
     n_reps = n_reps or (2 if dataset_key == "l1" else 20)
     visits = G.load_visits(fix, trials, layout)
     tr = A.trial_items(usable(trials), dataset_key)
-    per = {c: tr[tr[CONDITION] == c].reset_index(drop=True) for c in conds}
     # A question's ease comes from Study 1's accuracy at it, never from the trial's own answer, so
-    # it is worked out once over all of a group's or regime's trials.
-    per = {c: per[c].assign(ease=A.item_ease(per[c], dataset_key)) for c in conds}
+    # it is worked out once over all of the study's trials.
+    tr = tr.assign(ease=A.item_ease(tr, dataset_key))
+    per = {c: tr[tr[CONDITION] == c].reset_index(drop=True) for c in conds}
     per = {c: per[c].assign(fold=assign_folds(per[c], n_folds)) for c in conds}
     vis_c = {c: visits.merge(per[c][KEYS], on=KEYS) for c in conds}
     data_c = {c: A.with_visit_dwell(per[c], vis_c[c]).reset_index(drop=True) for c in conds}
@@ -159,91 +167,94 @@ def addm_cv(fix: pd.DataFrame, trials: pd.DataFrame, layout: pd.DataFrame, datas
         train_d = {c: data_c[c][data_c[c]["fold"] != k].reset_index(drop=True) for c in conds}
         test_d = {c: data_c[c][data_c[c]["fold"] == k].reset_index(drop=True) for c in conds}
         train_vis = {c: vis_c[c].merge(train[c][KEYS], on=KEYS) for c in conds}
-        habits = {c: G.fit_habit(train_vis[c]) for c in conds}
+        habit = G.fit_habit(pd.concat(train_vis.values(), ignore_index=True))
         targets = {c: held_out_target(train_d[c], test_d[c]) for c in conds}
         for c in conds:
             for ref, ll in reference_scores(train_d[c], test_d[c]).items():
                 rows.append({"fold": k, CONDITION: c, "family": "reference", "model": ref, "loglik": ll,
                              "n_trials": len(test_d[c]), "n_free": 0, "given": ""})
 
-        def inputs(name, spec, group):
-            return {"dataset": dataset_key, "variant": name, "spec": spec, "group": list(group), "n_reps": n_reps,
-                    "seed": seed, "code": A._CODE_DIGEST, "layout": layout_digest, "fold": k, "n_folds": n_folds,
-                    "data": {c: A._table_digest(train_d[c]) for c in group},
-                    "visits": {c: A._table_digest(train_vis[c]) for c in group},
+        def inputs(name, spec):
+            return {"dataset": dataset_key, "variant": name, "spec": spec, "group": list(conds), "n_reps": n_reps,
+                    "seed": seed, "code": A._CODE_DIGEST[spec["gaze"] == "active"], "layout": layout_digest,
+                    "fold": k, "n_folds": n_folds,
+                    "data": {c: A._table_digest(train_d[c]) for c in conds},
+                    "visits": {c: A._table_digest(train_vis[c]) for c in conds},
                     # Read only where the values come from the guesses (`addm._guess_counts` keeps it).
                     "guess": A._table_digest(A._guess_counts().reset_index()) if spec["values"] == "guess" else None}
 
-        def cache_name(name, group):
-            return f"{dataset_key}__cv{k + 1}of{n_folds}__{name}__{'+'.join(c.replace(' ', '-') for c in group)}"
+        def cache_name(name):
+            return f"{dataset_key}__cv{k + 1}of{n_folds}__{name}__{'+'.join(c.replace(' ', '-') for c in conds)}"
 
         fold_fits = {}
         for name in names:
             spec = A.spec_of(name)
             if spec["values"] == "fixed_order" and not any(c in A.KNOWS for c in conds):
                 continue
-            if spec["shared"] and dataset_key != "knowqa":
+            if spec["values"] == "low_none" and "no knowledge" not in conds:
                 continue
+            spec = {**spec, "free": [p for p in spec["free"] if p not in A.R_KEYS or any(c in A.KNOWS for c in conds)]}
             if spec["per_person"]:
-                for ci, c in enumerate(conds):
-                    if (spec["per_person"], c) not in fold_fits:
-                        raise ValueError(f"{name} builds on {spec['per_person']!r}: include that variation, before it")
-                    group_fit = fold_fits[(spec["per_person"], c)]
-                    p_inputs = {**inputs(name, spec, [c]), "n_reps_person": n_reps_person,
-                                "group_fit": {p: float(group_fit[p]) for p in ["d", "sigma", *A.DEFAULTS]}}
-                    people = A._cached(cache_name(name, [c]), p_inputs,
-                                       lambda: A.fit_per_person(spec, group_fit, train_d[c], visits, layout, habits[c],
-                                                                c, n_reps=n_reps_person,
-                                                                seed=seed + 101 * ci + 10_000 + 1_000 * (k + 1)),
-                                       rerun=rerun, verbose=verbose)
-                    ll = _per_person_held_out(spec, group_fit, people, test_d[c], visits, layout, habits[c],
-                                              targets[c], n_reps=n_reps_person,
-                                              seed=TEST_SEED + 50_000 + 101 * ci + 1_000 * k)
-                    rows.append({"fold": k, CONDITION: c, "family": "aDDM", "model": name, "loglik": ll,
-                                 "n_trials": len(test_d[c]), "n_free": group_fit["n_free"] - 2 + 2 * len(people),
+                if spec["per_person"] not in fold_fits:
+                    raise ValueError(f"{name} builds on {spec['per_person']!r}: include that variation, before it")
+                group_fit = fold_fits[spec["per_person"]]
+                p_inputs = {**inputs(name, spec), "n_reps_person": n_reps_person,
+                            "group_fit": {p: float(group_fit[p]) for p in ["d", "sigma", *A.DEFAULTS]}}
+                people = A._cached(cache_name(name), p_inputs,
+                                   lambda: A.fit_per_person(spec, group_fit, train_d, visits, layout, habit,
+                                                            n_reps=n_reps_person,
+                                                            seed=seed + 10_000 + 1_000_000 * (k + 1)),
+                                   rerun=rerun, verbose=verbose)
+                ll = _per_person_held_out(spec, group_fit, people, test_d, visits, layout, habit, targets,
+                                          n_reps=n_reps_person, seed=TEST_SEED + 50_000 + 1_000_000 * k)
+                for c in conds:
+                    rows.append({"fold": k, CONDITION: c, "family": "aDDM", "model": name, "loglik": ll[c],
+                                 "n_trials": len(test_d[c]),
+                                 "n_free": group_fit["n_free"] - 2 + 2 * people[PID].nunique(),
                                  "given": _given_addm(spec, c)})
                 continue
-            groups = [conds] if spec["shared"] else [[c] for c in conds]
-            sims = {c: A.make_sims(train[c], visits, layout, habits[c], n_reps=n_reps, gaze=spec["gaze"],
+            sims = {c: A.make_sims(train[c], visits, layout, habit, n_reps=n_reps, gaze=spec["gaze"],
                                    cut_ms=spec["cut_ms"], values=spec["values"], seed=seed + 101 * ci + 1_000 * (k + 1))
                     for ci, c in enumerate(conds)}
-            for group in groups:
-                g_spec = {**spec, "free": [p for p in spec["free"] if p not in A.R_KEYS or all(c in A.KNOWS for c in group)]}
-                f = A._cached(cache_name(name, group), inputs(name, g_spec, group),
-                              lambda: A.fit(g_spec, {c: sims[c] for c in group}, {c: train_d[c] for c in group}),
-                              rerun=rerun, verbose=verbose)
-                for c in group:
-                    fold_fits[(name, c)] = f
-                    ci = conds.index(c)
-                    test_sims = A.make_sims(test[c], visits, layout, habits[c], n_reps=n_reps, gaze=g_spec["gaze"],
-                                            cut_ms=g_spec["cut_ms"], values=g_spec["values"],
-                                            seed=TEST_SEED + 101 * ci + 1_000 * k)
-                    out = A.simulate(test_sims, f, g_spec)
-                    rows.append({"fold": k, CONDITION: c, "family": "aDDM", "model": name,
-                                 "loglik": _score_sims(targets[c], out["choice"], out["rt_ms"]),
-                                 "n_trials": len(test_d[c]), "n_free": f["n_free"], "given": _given_addm(g_spec, c)})
+            starts = []
+            if spec["start_from"]:
+                if spec["start_from"] not in fold_fits:
+                    raise ValueError(f"{name} starts from {spec['start_from']!r}: include that variation, before it")
+                starts = A.starts_of(spec, fold_fits[spec["start_from"]])
+            f = A._cached(cache_name(name), {**inputs(name, spec), "starts": starts},
+                          lambda: A.fit(spec, sims, train_d, starts), rerun=rerun, verbose=verbose)
+            fold_fits[name] = f
+            for ci, c in enumerate(conds):
+                test_sims = A.make_sims(test[c], visits, layout, habit, n_reps=n_reps, gaze=spec["gaze"],
+                                        cut_ms=spec["cut_ms"], values=spec["values"],
+                                        seed=TEST_SEED + 101 * ci + 1_000 * k)
+                out = A.simulate(test_sims, f, spec)
+                rows.append({"fold": k, CONDITION: c, "family": "aDDM", "model": name,
+                             "loglik": _score_sims(targets[c], out["choice"], out["rt_ms"]),
+                             "n_trials": len(test_d[c]), "n_free": f["n_free"], "given": _given_addm(spec, c)})
         if verbose:
             print(f"  fold {k + 1} of {n_folds}: {len(names)} variations in {time.perf_counter() - start:.0f} s")
     return pd.DataFrame(rows)
 
 
-def _per_person_held_out(spec: dict, group_fit: dict, people: pd.DataFrame, test_c: pd.DataFrame,
-                         visits: pd.DataFrame, layout: pd.DataFrame, habit: dict, t: dict, *, n_reps: int,
-                         seed: int) -> float:
-    """A per-person variation on the held-out trials: each person's held-out trials simulated at
-    the speed and noise fitted to their own training trials, and scored against those simulations,
-    as `addm.loglik_fresh_per_person` scores them."""
+def _per_person_held_out(spec: dict, group_fit: dict, people: pd.DataFrame, test: dict, visits: pd.DataFrame,
+                         layout: pd.DataFrame, habit: dict, targets: dict, *, n_reps: int, seed: int) -> dict:
+    """A per-person variation on the held-out trials (`test`, one table per group or regime), per
+    group or regime: each person's held-out trials simulated at the speed and noise fitted to their
+    own training trials, and scored against those simulations, as `addm.loglik_fresh_per_person`
+    scores them."""
     person_spec = A._person_spec(spec, group_fit)
-    fitted = people.set_index(PID)
-    assert test_c[PID].isin(fitted.index).all(), "a held-out trial's person has no fit on the training trials"
-    total = 0.0
-    for j, (pid, tp) in enumerate(test_c.groupby(PID, sort=True)):
-        sims = A.make_sims(tp.reset_index(drop=True), visits, layout, habit, n_reps=n_reps, gaze=spec["gaze"],
-                           cut_ms=spec["cut_ms"], values=spec["values"], seed=seed + j)
+    fitted = people.drop_duplicates(PID).set_index(PID)
+    for c, test_c in test.items():
+        assert test_c[PID].isin(fitted.index).all(), f"{c}: a held-out trial's person has no fit on the training trials"
+    total = {c: 0.0 for c in test}
+    for pid, _, sims in A._person_sims(spec, test, visits, layout, habit, n_reps=n_reps, seed=seed):
         p = {**person_spec["fixed"], "d": fitted.at[pid, "d"], "sigma": fitted.at[pid, "sigma"]}
-        out = A.simulate(sims, p, person_spec)
-        mine = {**t, "cells": t["cells"][(test_c[PID] == pid).to_numpy()]}
-        total += _score_sims(mine, out["choice"], out["rt_ms"])
+        for c in sims:
+            out = A.simulate(sims[c], p, person_spec)
+            t = targets[c]
+            mine = {**t, "cells": t["cells"][(test[c][PID] == pid).to_numpy()]}
+            total[c] += _score_sims(mine, out["choice"], out["rt_ms"])
     return total
 
 

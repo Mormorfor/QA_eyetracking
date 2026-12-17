@@ -14,7 +14,8 @@ columns -- and scores every one twice:
 
 By default every model is the project's logistic regression and only the features
 differ; `model_builder` swaps in another model class for all of them, such as the mixed
-model (`modeling/models/glmm_model.py`). The score is balanced accuracy, so chance is 0.5
+model (`modeling/models/glmm_model.py`) or the decision tree
+(`modeling/models/tree_model.py`). The score is balanced accuracy, so chance is 0.5
 whatever the share of correct answers.
 
 **A model that uses paragraph features is not tested on KnowQA**, because KnowQA has no
@@ -144,6 +145,7 @@ def run_model_comparison(
     ci: float = 0.95,
     model_builder: Callable[[], Any] = TrialLevelLogRegModel,
     eval_split: str = "val",
+    score_knowqa: bool = True,
     verbose: bool = True,
 ) -> Dict[str, pd.DataFrame]:
     """Score every model in `models` on Study 1 and on Study 2.
@@ -177,6 +179,10 @@ def run_model_comparison(
     `eval_split` is which half of Study 1's held-out trials is scored: "val" (the
     default), "test" or "both" (`modeling/crossval.py`). Study 2 is scored in full
     whatever it is.
+
+    `score_knowqa=False` scores Study 1 only, and the tables then have no Study 2 rows.
+    Study 2 has no validation half, so a model being tried out is scored this way until
+    Diana asks for Study 2 (`docs/conventions.md`).
 
     With the logistic regression, Study 1 takes about seven seconds per model, Study 2
     about one. The mixed model takes about two minutes per model.
@@ -245,12 +251,12 @@ def run_model_comparison(
                 }))
 
     # --- Study 2 ------------------------------------------------------------------
-    if knowqa_df is None:
+    if score_knowqa and knowqa_df is None:
         knowqa_df = D.load_showcase_frame(verbose=verbose)
 
     knowqa_rows: List[Dict[str, Any]] = []
     knowqa_predictions: List[pd.DataFrame] = []
-    for name in names:
+    for name in (names if score_knowqa else []):
         cols = list(models[name])
         reason = _why_not_on_knowqa(name, cols, knowqa_df)
         if reason is not None:
@@ -282,7 +288,8 @@ def run_model_comparison(
                 n_scored=metrics.loc[test, "n"],
             ))
 
-    scores = pd.concat([l1_scores, pd.DataFrame(knowqa_rows)], ignore_index=True)
+    scores = pd.concat([l1_scores] + ([pd.DataFrame(knowqa_rows)] if knowqa_rows else []),
+                       ignore_index=True)
     # Which model made these scores, so a saved table and figure say so
     # (`modeling/provenance.py`). One builder makes every model here.
     scores[MODEL_FAMILY_COL] = model_builder().family

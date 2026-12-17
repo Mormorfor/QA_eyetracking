@@ -1,0 +1,69 @@
+{
+ "code": "c4b51100dfcee777",
+ "data": {
+  "full knowledge": "06ea062abedede36",
+  "no knowledge": "0462cca0d9912f02",
+  "partial knowledge": "68950fc81673a553"
+ },
+ "dataset": "knowqa",
+ "group": [
+  "no knowledge",
+  "partial knowledge",
+  "full knowledge"
+ ],
+ "guess": "6c9e520cad9df326",
+ "layout": "08e865959012a6af",
+ "n_reps": 20,
+ "seed": 0,
+ "spec": {
+  "cut_ms": 0.0,
+  "difficulty": "text",
+  "fixed": {
+   "collapse": 0.0,
+   "eta": 0.0,
+   "g0": 0.0,
+   "gamma": 0.0,
+   "kappa": 0.0,
+   "lam": 0.0,
+   "pace_sd": 0.0,
+   "pd_mean": 0.0,
+   "pd_p": 0.0,
+   "r2": 0.75,
+   "r3": 0.6666666666666666,
+   "r4": 0.5,
+   "theta": 1.0,
+   "u": 0.0,
+   "v0": 0.0
+  },
+  "free": [
+   "d",
+   "sigma",
+   "eta",
+   "kappa",
+   "pd_mean",
+   "pd_p",
+   "gamma",
+   "v0",
+   "lam",
+   "g0",
+   "r2",
+   "r3",
+   "r4"
+  ],
+  "gaze": "active",
+  "objective": "full",
+  "pace": null,
+  "pace_side": "behind",
+  "per_person": null,
+  "post": true,
+  "read_gate": true,
+  "rule": "next",
+  "values": "guess"
+ },
+ "variant": "reject_reading",
+ "visits": {
+  "full knowledge": "bedf5794927e8852",
+  "no knowledge": "3260e9eb1f7ca1ea",
+  "partial knowledge": "b6f97c447a63bac3"
+ }
+}

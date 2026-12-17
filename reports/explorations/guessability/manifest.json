@@ -1,4 +1,16 @@
 {
+  "calibrated_correction": {
+    "plot": "calibrated_correction",
+    "facets": {},
+    "produced_by": "src.explorations.guessability.calibrated_correction.plot_calibrated_correction",
+    "figure": "calibrated_correction.png",
+    "subdir": "logreg",
+    "tables": [
+      "correction"
+    ],
+    "source": null,
+    "saved_at": "2026-12-14T12:02:50"
+  },
   "items_by_share_guessed_right__dataset-guess": {
     "plot": "items_by_share_guessed_right",
     "facets": {

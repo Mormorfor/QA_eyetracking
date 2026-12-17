@@ -1,0 +1,3 @@
+model,regime,n_trials,auc,called_correct_at_0.5,FN_rate_at_0.5,FP_rate_at_0.5,balanced_accuracy_at_0.5,equal_error_threshold,best_threshold,best_balanced_accuracy,model_family
+logistic regression,val_unseen_subject_seen_item,15548,0.8993884755378677,0.6901852328273733,0.20514587640707557,0.14102049015668944,0.8269168167181176,0.44,0.455,0.8292301272240019,logreg
+mixed model (fixed effects),val_unseen_subject_seen_item,15548,0.8975294650470802,0.7748263442243375,0.12405237767057202,0.24427480916030533,0.8158364065845614,0.635,0.68,0.826900464809539,glmm

@@ -1,0 +1,105 @@
+{
+ "code": "490411a7470740be",
+ "data": {
+  "full knowledge": "f9a0ce023b690297",
+  "no knowledge": "8193667ed79db1ba",
+  "partial knowledge": "a51cf40d7f6d4d9f"
+ },
+ "dataset": "knowqa",
+ "fitted": {
+  "collapse": 0.0,
+  "d": 0.1594952838010894,
+  "eta": 0.00043256892952217693,
+  "g0": 0.0,
+  "gamma": 0.5145577823503632,
+  "kappa": 1.4416994334640698,
+  "lam": 0.0,
+  "pace_sd": 0.0,
+  "pd_mean": 0.12633181379436512,
+  "pd_p": 0.6320094891579399,
+  "r2": 0.37834809211818105,
+  "r3": 0.986407617732565,
+  "r4": 0.9782789158359233,
+  "sigma": 0.1845430162614942,
+  "theta": 1.0,
+  "u": 0.0,
+  "v0": 0.0
+ },
+ "fresh_code": "902ad616efe9fcc5",
+ "fresh_seeds": [
+  500000,
+  900000
+ ],
+ "group": [
+  "no knowledge",
+  "partial knowledge",
+  "full knowledge"
+ ],
+ "guess": "6c9e520cad9df326",
+ "layout": "08e865959012a6af",
+ "n_reps": 20,
+ "seed": 0,
+ "spec": {
+  "cut_ms": 0.0,
+  "difficulty": true,
+  "fixed": {
+   "collapse": 0.0,
+   "eta": 0.0,
+   "g0": 0.0,
+   "gamma": 0.0,
+   "kappa": 0.0,
+   "lam": 0.0,
+   "pace_sd": 0.0,
+   "pd_mean": 0.0,
+   "pd_p": 0.0,
+   "r2": 0.75,
+   "r3": 0.6666666666666666,
+   "r4": 0.5,
+   "theta": 1.0,
+   "u": 0.0,
+   "v0": 0.0
+  },
+  "free": [
+   "d",
+   "sigma",
+   "eta",
+   "kappa",
+   "pd_mean",
+   "pd_p",
+   "gamma",
+   "r2",
+   "r3",
+   "r4"
+  ],
+  "gaze": "active",
+  "objective": "full_visits",
+  "pace": null,
+  "pace_side": "both",
+  "per_person": null,
+  "post": true,
+  "read_gate": true,
+  "rule": "next",
+  "start_from": "combined_active",
+  "values": "guess"
+ },
+ "starts": [
+  {
+   "d": 0.15952549783490635,
+   "eta": 0.0004124329740426752,
+   "gamma": 0.5115308523292343,
+   "kappa": 1.4171973806161553,
+   "pd_mean": 0.1268729691901479,
+   "pd_p": 0.6442272799124675,
+   "r2": 0.3815526519676334,
+   "r3": 0.985972665606181,
+   "r4": 0.9777614772924577,
+   "sigma": 0.18462913955663166
+  }
+ ],
+ "variant": "combined_active_visits",
+ "visits": {
+  "full knowledge": "5037ff2614b90cab",
+  "no knowledge": "a7cff5a22554463e",
+  "partial knowledge": "44e5189ec8a92686"
+ }
+}

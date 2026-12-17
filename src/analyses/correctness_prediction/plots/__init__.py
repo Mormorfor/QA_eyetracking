@@ -10,6 +10,7 @@
 * `probabilities.py` -- the predicted probability of a correct answer, by outcome.
 * `results.py` -- the scores of a fitted model, printed or as a table.
 * `run_comparison.py` -- comparing saved runs, and comparing cross-validated models.
+* `tree.py` -- the decision tree drawn, with a table of its nodes.
 
 Every figure is saved by `lib/plotting/output.py::save_output`, with its numbers,
 under `reports/correctness_prediction/`.

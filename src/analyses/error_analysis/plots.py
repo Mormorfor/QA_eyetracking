@@ -1,6 +1,6 @@
 """Figures for the error analysis: which mistakes the model makes, and whether guessing explains them.
 
-Six figures.
+Eleven figures.
 
 Two show what the errors are: a bar chart of the four quadrants for one regime,
 and the same chart side by side for all three. The three panels have independent
@@ -21,14 +21,27 @@ here rather than in `lib.plotting.confusion` because that one names its axes by
 class value (`true_1`, `pred_0`), and what matters here is which cell is which
 and that "positive" means the participant got it right.
 
+Two use error rates instead of counts: the share of correct answers the model
+called wrong (FN rate) and the share of wrong answers it called correct (FP
+rate). One splits each regime's FN/FP into the rate ratio and the class sizes.
+The other asks at what guessing chance the two rates come out equal, one curve
+per placement rule, with the count balance point beside it.
+
+The last three are about the threshold. One draws several models' error rates
+as the threshold moves, against the threshold and against the share of trials
+called correct. One shows how the guessing chance that would balance the errors
+moves with the threshold. One shows, in the ideal case, where balanced class
+weights put the 0.5 threshold on the real chance of a correct answer.
+
 Every figure saves its numbers beside it; see `conventions.md`. Each is saved in the
 folder of the model whose predictions it shows (`logreg/`, `glmm/`), read from the
-predictions themselves (`modeling/provenance.py`).
+predictions themselves (`modeling/provenance.py`); a figure of several models goes in a
+folder naming all of them (`glmm+logreg/`).
 """
 
 from __future__ import annotations
 
-from typing import Optional, Sequence, Tuple
+from typing import Dict, Optional, Sequence, Tuple
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -52,11 +65,17 @@ from src.analyses.error_analysis.compute import (
     balance_point,
     build_trial_prediction_table,
     confusion_summary,
+    error_rates_by_regime,
+    error_rates_by_threshold,
     fn_fp_ratio,
+    guessing_balance_by_threshold,
     guessing_scenarios,
     guessing_scenarios_by_regime,
     quadrants_by_regime,
+    rate_balance_point,
     ratio_curve,
+    reweighted_probability,
+    threshold_summary,
 )
 
 ANALYSIS = "error_analysis"
@@ -68,6 +87,28 @@ HEADLINE_REGIME = "val_unseen_subject_unseen_item"
 # Colours for the two ways of placing the lucky guesses. Separate from the
 # quadrant colours because nothing in those figures is a quadrant.
 MODE_COLORS = {"excuse_false_negatives": "#4C72B0", "proportional": "#DD8452"}
+
+# How each model is named in figure titles, by its `model_family`.
+MODEL_TITLES = {
+    "logreg": "logistic regression",
+    "glmm": "mixed model, fixed effects only",
+    "glmm_known": "mixed model, known intercepts",
+    "tree": "decision tree",
+}
+
+
+def _model_and_threshold(preds: pd.DataFrame) -> str:
+    """The model's name and its threshold, for a figure title.
+
+    The figures use the model's own labels (`y_pred`), which call a trial correct when
+    its probability (`y_prob`) is above 0.5. The check makes sure that is the rule that
+    made them, so the title cannot state the wrong threshold.
+    """
+    called = (preds["y_prob"] > 0.5).to_numpy()
+    assert (called == preds["y_pred"].astype(bool).to_numpy()).all(), (
+        "y_pred is not y_prob > 0.5, so 'threshold 0.5' in the title would be wrong"
+    )
+    return f"{MODEL_TITLES[model_folder(preds)]}; threshold 0.5"
 
 
 # ---------------------------------------------------------------------------
@@ -500,6 +541,362 @@ def plot_guessing_balance(
 
 
 # ---------------------------------------------------------------------------
+# The same in rates
+# ---------------------------------------------------------------------------
+
+
+def plot_error_rates_by_regime(
+    preds: pd.DataFrame,
+    *,
+    regimes: Sequence[str] = tuple(VAL_REGIMES),
+    save: Optional[bool] = None,
+    to_paper=None,
+    close: Optional[bool] = None,
+) -> Tuple[plt.Figure, pd.DataFrame]:
+    """FN rate and FP rate for every regime, and how they make up FN / FP.
+
+    Two bars per regime: the share of correct answers the model called wrong,
+    and the share of wrong answers it called correct. Rates have no units, so
+    the regimes share one axis. Under each pair is the split
+
+        FN / FP = (FN rate / FP rate) x (correct answers / wrong answers)
+
+    so the part of the count ratio that is only class sizes can be read off.
+    """
+    table = error_rates_by_regime(preds, regimes=regimes)
+
+    fig, ax = plt.subplots(figsize=(9.0, 4.8))
+    x = np.arange(len(table))
+    for col, quad, off in [("FN_rate", "FN", -0.19), ("FP_rate", "FP", 0.19)]:
+        bars = ax.bar(x + off, table[col], width=0.36, color=QUAD_COLORS[quad],
+                      label=f"{QUAD_LABELS[quad]} rate")
+        ax.bar_label(bars, fmt="%.3f", fontsize=8, padding=2)
+
+    ax.set_xticks(
+        x,
+        labels=[
+            f"{row.regime_title}\n(n={row.n_trials})\n"
+            f"rates {row['FN_rate/FP_rate']:.2f} x classes {row.class_ratio:.2f}"
+            f" = FN/FP {row['FN/FP']:.2f}"
+            for _, row in table.iterrows()
+        ],
+        fontsize=9,
+    )
+    ax.set_ylabel("share of that kind of answer the model got wrong")
+    ax.set_ylim(0, float(table[["FN_rate", "FP_rate"]].max().max()) * 1.25)
+    ax.set_title(f"Error rates by held-out regime\n{_model_and_threshold(preds)}")
+    ax.legend(fontsize=8)
+    plt.tight_layout()
+
+    save_output(
+        fig,
+        analysis=ANALYSIS,
+        plot="error_rates_by_regime",
+        subdir=model_folder(preds),
+        tables={"rates": table},
+        save=save,
+        to_paper=to_paper,
+        close=close,
+    )
+    return fig, table
+
+
+def plot_guessing_rate_balance(
+    counts: pd.Series,
+    *,
+    regime: str = HEADLINE_REGIME,
+    p_grid: Optional[Sequence[float]] = None,
+    marks: Sequence[Tuple[str, float]] = tuple(GUESS_RATES),
+    save: Optional[bool] = None,
+    to_paper=None,
+    close: Optional[bool] = None,
+) -> Tuple[plt.Figure, pd.DataFrame]:
+    """FN rate / FP rate against the guessing chance, one curve per placement rule.
+
+    The rate version of `plot_guessing_balance`. In rates the two placement
+    rules cross 1 at different places, so each gets its own point
+    (`compute.rate_balance_point`). The grey dashed line is where the counts
+    balance, for comparison. If the FN rate already starts at or below the FP
+    rate, the panel says so and there is no point to mark.
+
+    Returns the balance table (one row per rule, with the count balance point
+    beside it) rather than the curve, which is saved but rarely worth reading.
+    """
+    curve = ratio_curve(counts, p_grid=p_grid)
+    balance = rate_balance_point(counts).assign(p_star_counts=balance_point(counts)["p_star"])
+
+    wide = curve.pivot(index="p", columns="mode", values="FN_rate/FP_rate")
+
+    fig, ax = plt.subplots(figsize=(7.4, 4.6))
+    for mode in wide.columns:
+        ax.plot(wide.index, wide[mode], lw=1.8,
+                color=MODE_COLORS.get(mode, "#888888"), label=MODE_LABELS.get(mode, mode))
+
+    ax.axhline(1.0, ls=":", c="black", lw=1)
+    ax.text(float(wide.index.max()), 1.0, "equal rates ", va="bottom", ha="right", fontsize=8)
+
+    for _, row in balance.iterrows():
+        p = row["p_star_rates"]
+        if np.isfinite(p):
+            color = MODE_COLORS.get(row["mode"], "#888888")
+            ax.plot([p], [1.0], "o", color=color, ms=6, zorder=5)
+            ax.annotate(f"p = {p:.3f}", xy=(p, 1.0), xytext=(p + 0.01, 1.12),
+                        fontsize=9, color=color)
+    if not balance["p_star_rates"].notna().any():
+        ax.text(0.5, 0.92, "the FN rate is already at or below the FP rate:\n"
+                "guessing cannot bring them together",
+                transform=ax.transAxes, ha="center", va="top", fontsize=9, color="#C44E52")
+
+    p_counts = float(balance["p_star_counts"].iloc[0])
+    if np.isfinite(p_counts):
+        ax.axvline(p_counts, ls="--", c="grey", lw=1.2,
+                   label=f"counts balance at p = {p_counts:.3f}")
+
+    y_top = max(1.3, float(np.nanmax(wide.to_numpy())) * 1.15)
+    for name, p in marks:
+        if wide.index.min() <= p <= wide.index.max():
+            ax.plot([p, p], [0, y_top], c="grey", lw=0.8, alpha=0.5, zorder=0)
+            ax.text(p, y_top * 0.985, f"p = {name}", ha="center", va="top",
+                    fontsize=8, color="grey")
+
+    # Past here the estimate wants to move more trials than there are false
+    # negatives, so `excuse_false_negatives` runs out and its curve stops at 0.
+    clamped = curve.loc[curve["clamped"], "p"]
+    if len(clamped):
+        ax.axvspan(float(clamped.min()), float(wide.index.max()), color="grey", alpha=0.10)
+
+    ax.set_xlabel("assumed chance a non-knower guesses correctly (p)")
+    ax.set_ylabel("FN rate / FP rate")
+    ax.set_ylim(0, y_top)
+    ax.set_title(f"Where the error rates balance\n{REGIME_TITLES.get(regime, regime)}")
+    ax.legend(fontsize=8, loc="lower left")
+    plt.tight_layout()
+
+    save_output(
+        fig,
+        analysis=ANALYSIS,
+        plot="guessing_rate_balance",
+        subdir=model_folder(counts),
+        tables={"curve": curve, "balance": balance},
+        save=save,
+        to_paper=to_paper,
+        close=close,
+        regime=regime,
+    )
+    return fig, balance
+
+
+# ---------------------------------------------------------------------------
+# Thresholds: comparing models whose 0.5 falls in different places
+# ---------------------------------------------------------------------------
+
+# One colour per model in the comparison figures, in the order the models are passed.
+COMPARISON_COLORS = ["#4C72B0", "#DD8452", "#55A868", "#8172B3"]
+
+
+def plot_error_rates_by_threshold(
+    preds_by_model: Dict[str, pd.DataFrame],
+    *,
+    regime: str = HEADLINE_REGIME,
+    save: Optional[bool] = None,
+    to_paper=None,
+    close: Optional[bool] = None,
+) -> Tuple[plt.Figure, pd.DataFrame]:
+    """FN rate and FP rate of several models as the threshold moves, and balanced accuracy.
+
+    Left, the error rates against the threshold: each model's two rates cross at its own
+    place, and the distance between that and 0.5 is how far off-centre 0.5 is for that
+    model. Middle, the same against the share of trials called correct: models that rank
+    the trials alike give the same curves here, and their 0.5 points (the circles) are just
+    different places on them. Right, balanced accuracy against the threshold, with each
+    model's best threshold marked; that one is found on the trials it is scored on.
+
+    `preds_by_model` maps a label for each model to its held-out predictions. Returns the
+    summary table (`compute.threshold_summary`); the full sweep is saved beside it.
+    """
+    sweep = pd.concat(
+        [error_rates_by_threshold(p, regimes=[regime]).assign(model=label)
+         for label, p in preds_by_model.items()],
+        ignore_index=True,
+    )
+    summary = threshold_summary(preds_by_model, regimes=[regime])
+
+    fig, axes = plt.subplots(1, 3, figsize=(18, 5.0))
+    axes[1].sharey(axes[0])
+    for (label, _), color in zip(preds_by_model.items(), COMPARISON_COLORS):
+        s = sweep[sweep["model"] == label]
+        row = summary[summary["model"] == label].iloc[0]
+        half = s[np.isclose(s["threshold"], 0.5)].iloc[0]
+        for ax, x in [(axes[0], "threshold"), (axes[1], "called_correct")]:
+            ax.plot(s[x], s["FN_rate"], color=color, lw=1.8)
+            ax.plot(s[x], s["FP_rate"], color=color, lw=1.8, ls="--")
+            ax.plot([half[x]] * 2, [half["FN_rate"], half["FP_rate"]], "o", color=color, ms=6)
+        eq = s[np.isclose(s["threshold"], row["equal_error_threshold"])]
+        if len(eq):
+            axes[0].plot(eq["threshold"], eq["FN_rate"], "D", color=color, ms=6, mfc="white")
+        axes[2].plot(s["threshold"], s["balanced_accuracy"], color=color, lw=1.8)
+        axes[2].plot(0.5, half["balanced_accuracy"], "o", color=color, ms=6)
+        axes[2].plot(row["best_threshold"], row["best_balanced_accuracy"], "^", color=color,
+                     ms=8, mfc="white")
+
+    for ax in (axes[0], axes[2]):
+        ax.axvline(0.5, c="grey", lw=0.8)
+        ax.set_xlabel("threshold (a trial is called correct above it)")
+    axes[1].set_xlabel("share of trials called correct")
+    axes[0].set_ylabel("error rate")
+    axes[2].set_ylabel("balanced accuracy")
+    axes[2].set_ylim(0.6, 0.9)
+    axes[0].set_title("Error rates against the threshold\n(diamond: where the two rates are equal)", fontsize=10)
+    axes[1].set_title("Error rates against the share called correct", fontsize=10)
+    axes[2].set_title("Balanced accuracy against the threshold\n(triangle: the best threshold on these trials)", fontsize=10)
+
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], color=c, lw=2, label=l)
+               for l, c in zip(preds_by_model, COMPARISON_COLORS)]
+    handles += [Line2D([], [], color="black", lw=1.5, label="FN rate (correct answers called wrong)"),
+                Line2D([], [], color="black", lw=1.5, ls="--", label="FP rate (wrong answers called correct)"),
+                Line2D([], [], color="black", marker="o", ls="", label="the model's own threshold, 0.5")]
+    axes[1].legend(handles=handles, fontsize=8, loc="upper center")
+    fig.suptitle(f"Error rates as the threshold moves: {REGIME_TITLES.get(regime, regime)}", fontsize=12)
+    plt.tight_layout()
+
+    save_output(
+        fig,
+        analysis=ANALYSIS,
+        plot="error_rates_by_threshold",
+        subdir=model_folder(sweep),
+        tables={"sweep": sweep, "summary": summary},
+        save=save,
+        to_paper=to_paper,
+        close=close,
+        regime=regime,
+    )
+    return fig, summary
+
+
+def plot_reweighted_probability(
+    class_ratio: float,
+    *,
+    save: Optional[bool] = None,
+    to_paper=None,
+    close: Optional[bool] = None,
+) -> Tuple[plt.Figure, pd.DataFrame]:
+    """What balanced class weights do to a probability, in the ideal case
+    (`compute.reweighted_probability`).
+
+    The x-axis is a trial's real chance of a correct answer, the y-axis what a model
+    trained with balanced weights would output for it. The grey diagonal is no weighting.
+    The weighted model's 0.5 (dotted) meets the curve at the share of correct answers in
+    training: only trials more likely than that to be correct are called correct.
+    """
+    p = np.linspace(0.005, 0.995, 199)
+    curve = pd.DataFrame({"p_real": p, "p_weighted": reweighted_probability(p, class_ratio),
+                          "class_ratio": class_ratio})
+    p_cut = class_ratio / (1 + class_ratio)
+
+    fig, ax = plt.subplots(figsize=(6.2, 5.0))
+    ax.plot(p, p, c="grey", lw=1, label="no class weights")
+    ax.plot(curve["p_real"], curve["p_weighted"], c="#4C72B0", lw=2,
+            label=f"balanced class weights (ratio {class_ratio:.2f})")
+    ax.axhline(0.5, ls=":", c="black", lw=1)
+    ax.axvline(p_cut, ls="--", c="#C44E52", lw=1)
+    ax.text(p_cut - 0.01, 0.03, f"real chance {p_cut:.3f}", ha="right", fontsize=9, color="#C44E52")
+    ax.set_xlabel("real chance that the answer is correct")
+    ax.set_ylabel("probability the weighted model gives")
+    ax.set_title("Balanced class weights move where 0.5 falls")
+    ax.legend(fontsize=8, loc="upper left")
+    plt.tight_layout()
+
+    save_output(
+        fig,
+        analysis=ANALYSIS,
+        plot="reweighted_probability",
+        tables={"curve": curve},
+        save=save,
+        to_paper=to_paper,
+        close=close,
+    )
+    return fig, curve
+
+
+def plot_guessing_balance_by_threshold(
+    preds_by_model: Dict[str, pd.DataFrame],
+    *,
+    regime: str = HEADLINE_REGIME,
+    save: Optional[bool] = None,
+    to_paper=None,
+    close: Optional[bool] = None,
+) -> Tuple[plt.Figure, pd.DataFrame]:
+    """The guessing chance needed to balance the errors, against the threshold.
+
+    One line style per question: balance the counts (solid), or balance the rates under
+    each placement rule (dashed: the model spots every guesser; dotted: it cannot tell
+    them apart). One colour per model. A line stops where the errors are already balanced
+    without any guessing. Grey: one in four, the chance of guessing right among four
+    answers. Data from `compute.guessing_balance_by_threshold`.
+    """
+    table = pd.concat(
+        [guessing_balance_by_threshold(p, regime).assign(model=label)
+         for label, p in preds_by_model.items()],
+        ignore_index=True,
+    )
+    styles = [("p_star_counts", "-", "counts"),
+              ("p_star_rates_excuse_false_negatives", "--", "rates, model spots guessers"),
+              ("p_star_rates_proportional", ":", "rates, model can't tell")]
+
+    fig, ax = plt.subplots(figsize=(8.5, 5.0))
+    for (label, _), color in zip(preds_by_model.items(), COMPARISON_COLORS):
+        s = table[table["model"] == label]
+        for col, ls, _ in styles:
+            ax.plot(s["threshold"], s[col], color=color, ls=ls, lw=1.8)
+    ax.axvline(0.5, c="grey", lw=0.8)
+    ax.axhline(0.25, c="grey", lw=0.8, ls="--")
+    ax.set_xlabel("threshold (a trial is called correct above it)")
+    ax.set_ylabel("guessing chance needed to balance the errors")
+    ax.set_ylim(0, 1)
+
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], color=c, lw=2, label=l)
+               for l, c in zip(preds_by_model, COMPARISON_COLORS)]
+    handles += [Line2D([], [], color="black", ls=ls, lw=1.5, label=name) for _, ls, name in styles]
+    ax.legend(handles=handles, fontsize=8, loc="upper left")
+    ax.set_title(f"Where guessing would balance the errors, by threshold\n"
+                 f"{REGIME_TITLES.get(regime, regime)}", fontsize=11)
+    plt.tight_layout()
+
+    save_output(
+        fig,
+        analysis=ANALYSIS,
+        plot="guessing_balance_by_threshold",
+        subdir=model_folder(table),
+        tables={"balance": table},
+        save=save,
+        to_paper=to_paper,
+        close=close,
+        regime=regime,
+    )
+    return fig, table
+
+
+def run_threshold_comparison(
+    preds_by_model: Dict[str, pd.DataFrame],
+    class_ratio: float,
+    *,
+    regimes: Sequence[str] = tuple(VAL_REGIMES),
+    save: Optional[bool] = None,
+) -> pd.DataFrame:
+    """The threshold figures: `plot_error_rates_by_threshold` and
+    `plot_guessing_balance_by_threshold` for every regime, and `plot_reweighted_probability`
+    for `class_ratio` (correct / wrong answers in the data the models were trained on).
+    Returns the summary of all regimes."""
+    for r in regimes:
+        plot_error_rates_by_threshold(preds_by_model, regime=r, save=save)
+        plot_guessing_balance_by_threshold(preds_by_model, regime=r, save=save)
+    plot_reweighted_probability(class_ratio, save=save)
+    return threshold_summary(preds_by_model, regimes=regimes)
+
+
+# ---------------------------------------------------------------------------
 # The runner
 # ---------------------------------------------------------------------------
 
@@ -537,5 +934,11 @@ def run_error_analysis(
 
     for r in regimes:
         plot_guessing_balance(
+            confusion_counts(build_trial_prediction_table(preds, r)), regime=r, save=save
+        )
+
+    plot_error_rates_by_regime(preds, regimes=regimes, save=save)
+    for r in regimes:
+        plot_guessing_rate_balance(
             confusion_counts(build_trial_prediction_table(preds, r)), regime=r, save=save
         )

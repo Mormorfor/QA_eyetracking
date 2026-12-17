@@ -1,0 +1,93 @@
+{
+ "code": "3f33b6853935e68d",
+ "data": {
+  "gatherers": "e7cf71ba1efda6b8",
+  "hunters": "2175d4a63daf515b"
+ },
+ "dataset": "l1",
+ "fitted": "459ff091ff2a8c99",
+ "fresh_code": "902ad616efe9fcc5",
+ "fresh_seeds": [
+  500000,
+  900000
+ ],
+ "group": [
+  "hunters",
+  "gatherers"
+ ],
+ "group_fit": {
+  "collapse": 0.0,
+  "d": 0.14713604493356097,
+  "eta": 0.04669980487145208,
+  "g0": 1.0072397993523925e-06,
+  "gamma": 2.608918471466125,
+  "kappa": 7.72515548082066,
+  "lam": 1.1735428854772892e-06,
+  "pace_sd": 0.0,
+  "pd_mean": 0.11054042725295617,
+  "pd_p": 0.5159917345842412,
+  "r2": 0.16285675891505677,
+  "r3": 0.7101971227620457,
+  "r4": 0.9815725031090322,
+  "sigma": 0.09050917058306021,
+  "theta": 1.0,
+  "u": 0.0,
+  "v0": 1.244984739162273e-06
+ },
+ "guess": "6c9e520cad9df326",
+ "layout": "77dad07c9c696267",
+ "n_reps": 2,
+ "n_reps_person": 30,
+ "seed": 0,
+ "spec": {
+  "cut_ms": 0.0,
+  "difficulty": "text",
+  "fixed": {
+   "collapse": 0.0,
+   "eta": 0.0,
+   "g0": 0.0,
+   "gamma": 0.0,
+   "kappa": 0.0,
+   "lam": 0.0,
+   "pace_sd": 0.0,
+   "pd_mean": 0.0,
+   "pd_p": 0.0,
+   "r2": 0.75,
+   "r3": 0.6666666666666666,
+   "r4": 0.5,
+   "theta": 1.0,
+   "u": 0.0,
+   "v0": 0.0
+  },
+  "free": [
+   "d",
+   "sigma",
+   "eta",
+   "kappa",
+   "pd_mean",
+   "pd_p",
+   "gamma",
+   "v0",
+   "lam",
+   "g0",
+   "r2",
+   "r3",
+   "r4"
+  ],
+  "gaze": "active",
+  "objective": "full",
+  "pace": null,
+  "pace_side": "both",
+  "per_person": "settle_text",
+  "post": true,
+  "read_gate": true,
+  "rule": "next",
+  "start_from": null,
+  "values": "guess"
+ },
+ "variant": "settle_text_per_person",
+ "visits": {
+  "gatherers": "80d098f856406057",
+  "hunters": "72352abb7864a8c8"
+ }
+}

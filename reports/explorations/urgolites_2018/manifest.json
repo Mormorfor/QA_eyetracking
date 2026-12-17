@@ -1,0 +1,118 @@
+{
+  "across_people": {
+    "plot": "across_people",
+    "facets": {},
+    "produced_by": "src.explorations.urgolites_2018.plots.plot_across_people",
+    "figure": "across_people.png",
+    "subdir": null,
+    "tables": [
+      "knowqa_correlations",
+      "knowqa_people",
+      "l1_correlations",
+      "l1_people"
+    ],
+    "source": null,
+    "saved_at": "2026-12-17T09:36:46"
+  },
+  "adjusted": {
+    "plot": "adjusted",
+    "facets": {},
+    "produced_by": "src.explorations.urgolites_2018.plots.plot_adjusted",
+    "figure": "adjusted.png",
+    "subdir": null,
+    "tables": [
+      "knowqa",
+      "l1"
+    ],
+    "source": null,
+    "saved_at": "2026-12-17T09:36:45"
+  },
+  "confidence__dataset-knowqa": {
+    "plot": "confidence",
+    "facets": {
+      "dataset": "knowqa"
+    },
+    "produced_by": "src.explorations.urgolites_2018.plots.plot_confidence",
+    "figure": "confidence__dataset-knowqa.png",
+    "subdir": null,
+    "tables": [
+      "levels",
+      "slopes"
+    ],
+    "source": null,
+    "saved_at": "2026-12-17T09:36:45"
+  },
+  "correct_answer_not_chosen": {
+    "plot": "correct_answer_not_chosen",
+    "facets": {},
+    "produced_by": "src.explorations.urgolites_2018.plots.plot_correct_answer",
+    "figure": "correct_answer_not_chosen.png",
+    "subdir": null,
+    "tables": [
+      "knowqa",
+      "l1",
+      "paper"
+    ],
+    "source": null,
+    "saved_at": "2026-12-17T09:36:47"
+  },
+  "decision_time": {
+    "plot": "decision_time",
+    "facets": {},
+    "produced_by": "src.explorations.urgolites_2018.plots.plot_time",
+    "figure": "decision_time.png",
+    "subdir": null,
+    "tables": [
+      "knowqa_matched_time",
+      "knowqa_time_bins",
+      "l1_matched_time",
+      "l1_time_bins"
+    ],
+    "source": null,
+    "saved_at": "2026-12-17T09:36:44"
+  },
+  "effect": {
+    "plot": "effect",
+    "facets": {},
+    "produced_by": "src.explorations.urgolites_2018.plots.plot_effect",
+    "figure": "effect.png",
+    "subdir": null,
+    "tables": [
+      "knowqa_description",
+      "knowqa_effect",
+      "l1_description",
+      "l1_effect",
+      "paper"
+    ],
+    "source": null,
+    "saved_at": "2026-12-17T09:36:43"
+  },
+  "windows__dataset-knowqa": {
+    "plot": "windows",
+    "facets": {
+      "dataset": "knowqa"
+    },
+    "produced_by": "src.explorations.urgolites_2018.plots.plot_windows",
+    "figure": "windows__dataset-knowqa.png",
+    "subdir": null,
+    "tables": [
+      "windows"
+    ],
+    "source": null,
+    "saved_at": "2026-12-17T09:36:44"
+  },
+  "windows__dataset-l1": {
+    "plot": "windows",
+    "facets": {
+      "dataset": "l1"
+    },
+    "produced_by": "src.explorations.urgolites_2018.plots.plot_windows",
+    "figure": "windows__dataset-l1.png",
+    "subdir": null,
+    "tables": [
+      "windows"
+    ],
+    "source": null,
+    "saved_at": "2026-12-17T09:36:43"
+  }
+}

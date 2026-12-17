@@ -1,0 +1,73 @@
+mean,n_participants,n_rows,se,condition,label,what,source
+0.3154320987654321,18,174,0.0346291215333141,no knowledge,A,chosen at all,data
+0.4083333333333333,18,46,0.08996741522612026,no knowledge,A,chosen | looked at first,data
+0.7127450980392157,17,50,0.07048688939311197,no knowledge,A,chosen | looked at last,data
+0.20185185185185184,18,174,0.03841919908571494,no knowledge,B,chosen at all,data
+0.26862745098039215,17,43,0.08793521959408297,no knowledge,B,chosen | looked at first,data
+0.7083333333333334,16,36,0.09316949906249122,no knowledge,B,chosen | looked at last,data
+0.20493827160493827,18,174,0.028705948639770537,no knowledge,C,chosen at all,data
+0.18529411764705883,17,43,0.07145606243091966,no knowledge,C,chosen | looked at first,data
+0.5644444444444444,15,47,0.08161509007340245,no knowledge,C,chosen | looked at last,data
+0.2777777777777778,18,174,0.03907260268373374,no knowledge,D,chosen at all,data
+0.43148148148148147,18,42,0.09004445856730942,no knowledge,D,chosen | looked at first,data
+0.7401960784313726,17,41,0.06812226524356517,no knowledge,D,chosen | looked at last,data
+0.8061728395061728,18,174,0.03339648124324631,partial knowledge,A,chosen at all,data
+0.723529411764706,17,44,0.0712152165916964,partial knowledge,A,chosen | looked at first,data
+0.9559523809523809,18,99,0.020451176826451034,partial knowledge,A,chosen | looked at last,data
+0.09135802469135802,18,174,0.023139310828207877,partial knowledge,B,chosen at all,data
+0.0,16,45,0.0,partial knowledge,B,chosen | looked at first,data
+0.375,16,32,0.10374916331657276,partial knowledge,B,chosen | looked at last,data
+0.0734567901234568,18,174,0.017856102172787942,partial knowledge,C,chosen at all,data
+0.04411764705882353,17,35,0.03205072752603437,partial knowledge,C,chosen | looked at first,data
+0.46153846153846156,13,23,0.12106167071978884,partial knowledge,C,chosen | looked at last,data
+0.029012345679012348,18,174,0.0139490747921357,partial knowledge,D,chosen at all,data
+0.0,18,50,0.0,partial knowledge,D,chosen | looked at first,data
+0.17948717948717946,13,20,0.08742424164734523,partial knowledge,D,chosen | looked at last,data
+0.9598765432098766,18,174,0.012222515639472928,full knowledge,A,chosen at all,data
+0.9558823529411765,17,40,0.03205072752603437,full knowledge,A,chosen | looked at first,data
+0.9907407407407407,18,106,0.00925925925925926,full knowledge,A,chosen | looked at last,data
+0.034567901234567905,18,174,0.011879355644394766,full knowledge,B,chosen at all,data
+0.02222222222222222,15,37,0.022222222222222223,full knowledge,B,chosen | looked at first,data
+0.08928571428571429,14,26,0.04977382124174023,full knowledge,B,chosen | looked at last,data
+0.0,18,174,0.0,full knowledge,C,chosen at all,data
+0.0,17,43,0.0,full knowledge,C,chosen | looked at first,data
+0.0,14,25,0.0,full knowledge,C,chosen | looked at last,data
+0.005555555555555556,18,174,0.005555555555555556,full knowledge,D,chosen at all,data
+0.0,18,54,0.0,full knowledge,D,chosen | looked at first,data
+0.045454545454545456,11,17,0.045454545454545456,full knowledge,D,chosen | looked at last,data
+0.3385951068061699,18,25997,0.024365690296332985,no knowledge,A,chosen at all,model
+0.5720992031479889,18,6893,0.05147593312962472,no knowledge,A,chosen | looked at first,model
+0.7723751559836659,18,7879,0.02588588239796997,no knowledge,A,chosen | looked at last,model
+0.20034479869262975,18,25997,0.015980106763591104,no knowledge,B,chosen at all,model
+0.41895366915596743,18,6553,0.054518884702776174,no knowledge,B,chosen | looked at first,model
+0.6184351060827082,18,5937,0.027814519400066455,no knowledge,B,chosen | looked at last,model
+0.19541432796991723,18,25997,0.015584680605456242,no knowledge,C,chosen at all,model
+0.4138900100267906,18,6757,0.04786175617781204,no knowledge,C,chosen | looked at first,model
+0.6176072771973133,18,5657,0.026068713828203135,no knowledge,C,chosen | looked at last,model
+0.2656457665312832,18,25997,0.03128159093705539,no knowledge,D,chosen at all,model
+0.5580028855903797,18,5794,0.05896110386796541,no knowledge,D,chosen | looked at first,model
+0.6894653991419297,18,6524,0.032988196867173476,no knowledge,D,chosen | looked at last,model
+0.6992551440329219,18,26100,0.03088958228265063,partial knowledge,A,chosen at all,model
+0.7635983457101679,18,5859,0.04740339172438307,partial knowledge,A,chosen | looked at first,model
+0.9365875929777042,18,13335,0.01071967490296995,partial knowledge,A,chosen | looked at last,model
+0.126,18,26100,0.0196513684589625,partial knowledge,B,chosen at all,model
+0.17291880828340123,18,6568,0.02846504416540269,partial knowledge,B,chosen | looked at first,model
+0.43886976070580397,18,4632,0.04815690084344191,partial knowledge,B,chosen | looked at last,model
+0.11104938271604937,18,26100,0.019304560291233543,partial knowledge,C,chosen at all,model
+0.1998403781879029,18,6124,0.03543457929999784,partial knowledge,C,chosen | looked at first,model
+0.39032376248129796,18,4557,0.05054302082953569,partial knowledge,C,chosen | looked at last,model
+0.06369547325102881,18,26100,0.012163978634146786,partial knowledge,D,chosen at all,model
+0.1401210559257032,18,7549,0.02085624351084509,partial knowledge,D,chosen | looked at first,model
+0.2904829123328317,18,3576,0.04357640759480513,partial knowledge,D,chosen | looked at last,model
+0.9220246913580247,18,26100,0.011126807278570879,full knowledge,A,chosen at all,model
+1.0,18,6438,0.0,full knowledge,A,chosen | looked at first,model
+0.9912448815396717,18,16737,0.0015791038833572414,full knowledge,A,chosen | looked at last,model
+0.024185185185185185,18,26100,0.004575103744812882,full knowledge,B,chosen at all,model
+0.08513070286555867,18,5461,0.012805667592133745,full knowledge,B,chosen | looked at first,model
+0.12822076522893394,18,3126,0.022701718607945193,full knowledge,B,chosen | looked at last,model
+0.028683127572016458,18,26100,0.00526798215442036,full knowledge,C,chosen at all,model
+0.08952906793278861,18,6425,0.014070645231785847,full knowledge,C,chosen | looked at first,model
+0.15221905937516744,18,3204,0.026830440636824632,full knowledge,C,chosen | looked at last,model
+0.025106995884773664,18,26100,0.004029635824812536,full knowledge,D,chosen at all,model
+0.07196147178118488,18,7776,0.012140882007765376,full knowledge,D,chosen | looked at first,model
+0.13504160019331798,18,3033,0.01918315766610179,full knowledge,D,chosen | looked at last,model
