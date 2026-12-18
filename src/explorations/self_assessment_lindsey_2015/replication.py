@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from src.explorations.self_assessment.data import FULL, MIXED, NONE, PARTIAL, PID, RATING, REGIME, RIGHT
+from src.explorations.self_assessment_lindsey_2015.data import FULL, MIXED, NONE, PARTIAL, PID, RATING, REGIME, RIGHT
 
 THIRDS = ["bottom", "middle", "top"]
 SURE_FROM = 4

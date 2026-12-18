@@ -2,7 +2,7 @@
   "across_people": {
     "plot": "across_people",
     "facets": {},
-    "produced_by": "src.explorations.urgolites_2018.plots.plot_across_people",
+    "produced_by": "src.explorations.selected_gaze_gap_urgolites_2018.plots.plot_across_people",
     "figure": "across_people.png",
     "subdir": null,
     "tables": [
@@ -12,12 +12,12 @@
       "l1_people"
     ],
     "source": null,
-    "saved_at": "2026-12-17T09:36:46"
+    "saved_at": "2026-12-17T11:24:17"
   },
   "adjusted": {
     "plot": "adjusted",
     "facets": {},
-    "produced_by": "src.explorations.urgolites_2018.plots.plot_adjusted",
+    "produced_by": "src.explorations.selected_gaze_gap_urgolites_2018.plots.plot_adjusted",
     "figure": "adjusted.png",
     "subdir": null,
     "tables": [
@@ -25,14 +25,14 @@
       "l1"
     ],
     "source": null,
-    "saved_at": "2026-12-17T09:36:45"
+    "saved_at": "2026-12-17T11:24:16"
   },
   "confidence__dataset-knowqa": {
     "plot": "confidence",
     "facets": {
       "dataset": "knowqa"
     },
-    "produced_by": "src.explorations.urgolites_2018.plots.plot_confidence",
+    "produced_by": "src.explorations.selected_gaze_gap_urgolites_2018.plots.plot_confidence",
     "figure": "confidence__dataset-knowqa.png",
     "subdir": null,
     "tables": [
@@ -40,12 +40,12 @@
       "slopes"
     ],
     "source": null,
-    "saved_at": "2026-12-17T09:36:45"
+    "saved_at": "2026-12-17T11:24:16"
   },
   "correct_answer_not_chosen": {
     "plot": "correct_answer_not_chosen",
     "facets": {},
-    "produced_by": "src.explorations.urgolites_2018.plots.plot_correct_answer",
+    "produced_by": "src.explorations.selected_gaze_gap_urgolites_2018.plots.plot_correct_answer",
     "figure": "correct_answer_not_chosen.png",
     "subdir": null,
     "tables": [
@@ -54,12 +54,12 @@
       "paper"
     ],
     "source": null,
-    "saved_at": "2026-12-17T09:36:47"
+    "saved_at": "2026-12-17T11:24:17"
   },
   "decision_time": {
     "plot": "decision_time",
     "facets": {},
-    "produced_by": "src.explorations.urgolites_2018.plots.plot_time",
+    "produced_by": "src.explorations.selected_gaze_gap_urgolites_2018.plots.plot_time",
     "figure": "decision_time.png",
     "subdir": null,
     "tables": [
@@ -69,12 +69,12 @@
       "l1_time_bins"
     ],
     "source": null,
-    "saved_at": "2026-12-17T09:36:44"
+    "saved_at": "2026-12-17T11:24:15"
   },
   "effect": {
     "plot": "effect",
     "facets": {},
-    "produced_by": "src.explorations.urgolites_2018.plots.plot_effect",
+    "produced_by": "src.explorations.selected_gaze_gap_urgolites_2018.plots.plot_effect",
     "figure": "effect.png",
     "subdir": null,
     "tables": [
@@ -85,34 +85,34 @@
       "paper"
     ],
     "source": null,
-    "saved_at": "2026-12-17T09:36:43"
+    "saved_at": "2026-12-17T11:24:14"
   },
   "windows__dataset-knowqa": {
     "plot": "windows",
     "facets": {
       "dataset": "knowqa"
     },
-    "produced_by": "src.explorations.urgolites_2018.plots.plot_windows",
+    "produced_by": "src.explorations.selected_gaze_gap_urgolites_2018.plots.plot_windows",
     "figure": "windows__dataset-knowqa.png",
     "subdir": null,
     "tables": [
       "windows"
     ],
     "source": null,
-    "saved_at": "2026-12-17T09:36:44"
+    "saved_at": "2026-12-17T11:24:15"
   },
   "windows__dataset-l1": {
     "plot": "windows",
     "facets": {
       "dataset": "l1"
     },
-    "produced_by": "src.explorations.urgolites_2018.plots.plot_windows",
+    "produced_by": "src.explorations.selected_gaze_gap_urgolites_2018.plots.plot_windows",
     "figure": "windows__dataset-l1.png",
     "subdir": null,
     "tables": [
       "windows"
     ],
     "source": null,
-    "saved_at": "2026-12-17T09:36:43"
+    "saved_at": "2026-12-17T11:24:14"
   }
 }

@@ -28,5 +28,5 @@ trials with very little looking time; here every trial with a choice and a look 
 before it is kept.
 
 Uses the answer-screen fixations and decision times of `explorations/drift_diffusion/data.py`.
-Outputs go to `reports/explorations/urgolites_2018/`.
+Outputs go to `reports/explorations/selected_gaze_gap_urgolites_2018/`.
 """

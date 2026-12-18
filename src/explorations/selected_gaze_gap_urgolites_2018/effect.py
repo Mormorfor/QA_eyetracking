@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from src.explorations.urgolites_2018.data import PID, RIGHT, WINDOWS, groups
+from src.explorations.selected_gaze_gap_urgolites_2018.data import PID, RIGHT, WINDOWS, groups
 
 # What the paper reports for experiment 1 (30 people, three options), pages 7600-7601: % of looking
 # time on right and on wrong trials, their standard errors, and t. In the last two rows `right` and

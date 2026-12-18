@@ -2,7 +2,7 @@
   "per_person": {
     "plot": "per_person",
     "facets": {},
-    "produced_by": "src.explorations.self_assessment.plots.plot_per_person",
+    "produced_by": "src.explorations.self_assessment_lindsey_2015.plots.plot_per_person",
     "figure": "per_person.png",
     "subdir": "logreg",
     "tables": [
@@ -12,24 +12,24 @@
       "what_goes_with_it"
     ],
     "source": null,
-    "saved_at": "2026-12-17T10:10:50"
+    "saved_at": "2026-12-17T10:51:25"
   },
   "regime_change": {
     "plot": "regime_change",
     "facets": {},
-    "produced_by": "src.explorations.self_assessment.plots.plot_regime_change",
+    "produced_by": "src.explorations.self_assessment_lindsey_2015.plots.plot_regime_change",
     "figure": "regime_change.png",
     "subdir": "logreg",
     "tables": [
       "change"
     ],
     "source": null,
-    "saved_at": "2026-12-17T10:10:50"
+    "saved_at": "2026-12-17T10:51:26"
   },
   "replication": {
     "plot": "replication",
     "facets": {},
-    "produced_by": "src.explorations.self_assessment.plots.plot_replication",
+    "produced_by": "src.explorations.self_assessment_lindsey_2015.plots.plot_replication",
     "figure": "replication.png",
     "subdir": null,
     "tables": [
@@ -40,7 +40,7 @@
       "thirds"
     ],
     "source": null,
-    "saved_at": "2026-12-17T10:10:49"
+    "saved_at": "2026-12-17T10:51:25"
   },
   "replication_sure_is_5": {
     "plot": "replication_sure_is_5",
@@ -52,6 +52,6 @@
       "sure_unsure"
     ],
     "source": null,
-    "saved_at": "2026-12-17T10:10:50"
+    "saved_at": "2026-12-17T10:51:26"
   }
 }

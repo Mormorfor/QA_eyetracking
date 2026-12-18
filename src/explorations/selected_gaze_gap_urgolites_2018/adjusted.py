@@ -25,8 +25,8 @@ from patsy import dmatrix
 from scipy import stats
 
 from src.explorations.drift_diffusion.data import CONDITION
-from src.explorations.urgolites_2018.data import EVERYONE, PID, RIGHT, groups
-from src.explorations.urgolites_2018.effect import right_vs_wrong
+from src.explorations.selected_gaze_gap_urgolites_2018.data import EVERYONE, PID, RIGHT, groups
+from src.explorations.selected_gaze_gap_urgolites_2018.effect import right_vs_wrong
 
 BY_PARTICIPANT = "participant averages"
 BY_TRIAL = "trial by trial"

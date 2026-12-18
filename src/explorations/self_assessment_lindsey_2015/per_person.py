@@ -27,7 +27,7 @@ import pandas as pd
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
-from src.explorations.self_assessment.data import LEXTALE, NONE, PARTIAL, PID, PROB, PROB_BINNED, RATING, RIGHT, trial_sets
+from src.explorations.self_assessment_lindsey_2015.data import LEXTALE, NONE, PARTIAL, PID, PROB, PROB_BINNED, RATING, RIGHT, trial_sets
 
 SCORES = {"gaze": PROB_BINNED, "gaze_raw": PROB, "confidence": RATING}
 DIFFERENCES = {"difference": ("gaze", "confidence"), "difference_raw": ("gaze_raw", "confidence")}

@@ -12,12 +12,12 @@ import numpy as np
 import pandas as pd
 from matplotlib.ticker import FixedLocator, NullLocator, ScalarFormatter
 
-from src.explorations.urgolites_2018.adjusted import BY_PARTICIPANT, BY_TRIAL, PARTICIPANT_SETS, TRIAL_SETS
-from src.explorations.urgolites_2018.data import EVERYONE, GROUPS, HALF_SECONDS, STUDY_NAMES
-from src.explorations.urgolites_2018.effect import PAPER_CORRELATIONS
+from src.explorations.selected_gaze_gap_urgolites_2018.adjusted import BY_PARTICIPANT, BY_TRIAL, PARTICIPANT_SETS, TRIAL_SETS
+from src.explorations.selected_gaze_gap_urgolites_2018.data import EVERYONE, GROUPS, HALF_SECONDS, STUDY_NAMES
+from src.explorations.selected_gaze_gap_urgolites_2018.effect import PAPER_CORRELATIONS
 from src.lib.plotting.output import save_output
 
-ANALYSIS = "explorations/urgolites_2018"
+ANALYSIS = "explorations/selected_gaze_gap_urgolites_2018"
 OUTCOMES = {"right": dict(color="#257de0", marker="o"), "wrong": dict(color="#f47230", marker="s")}
 SHIFT = {"right": -0.1, "wrong": 0.1}  # keeps the two markers apart where the values are equal
 METHODS = {BY_PARTICIPANT: dict(color="#8a8a8a", marker="D"), BY_TRIAL: dict(color="#222222", marker="o")}

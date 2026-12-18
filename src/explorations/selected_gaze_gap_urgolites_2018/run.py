@@ -1,6 +1,6 @@
 """Every table and figure of this exploration, for both studies, saved.
 
-    python -m src.explorations.urgolites_2018.run
+    python -m src.explorations.selected_gaze_gap_urgolites_2018.run
 
 Run from the repo root. Under a minute once `explorations/drift_diffusion/data.py` has saved its
 placed fixations. Without them it reads Study 1's fixation report (1.8 GB) first, which takes longer.
@@ -12,8 +12,8 @@ from typing import Dict, Optional
 
 import pandas as pd
 
-from src.explorations.urgolites_2018 import adjusted, effect, plots
-from src.explorations.urgolites_2018.data import STUDY_NAMES, load
+from src.explorations.selected_gaze_gap_urgolites_2018 import adjusted, effect, plots
+from src.explorations.selected_gaze_gap_urgolites_2018.data import STUDY_NAMES, load
 
 
 def compute(dataset_key: str, *, verbose: bool = True) -> Dict[str, pd.DataFrame]:

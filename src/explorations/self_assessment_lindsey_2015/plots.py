@@ -10,11 +10,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from src.explorations.self_assessment.data import NONE, PARTIAL, PID, SETS
-from src.explorations.self_assessment.replication import THIRDS
+from src.explorations.self_assessment_lindsey_2015.data import NONE, PARTIAL, PID, SETS
+from src.explorations.self_assessment_lindsey_2015.replication import THIRDS
 from src.lib.plotting.output import save_output
 
-ANALYSIS = "explorations/self_assessment"
+ANALYSIS = "explorations/self_assessment_lindsey_2015"
 GAZE, OWN, INK, GREY = "#4c72b0", "#dd8452", "#222222", "#BBBBBB"
 COLOURS = {"gaze": GAZE, "confidence": OWN}
 NAMES = {"gaze": "gaze model", "confidence": "own rating"}

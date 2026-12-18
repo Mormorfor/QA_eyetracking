@@ -17,6 +17,7 @@ Study 2 is the only data with a confidence rating, so everything here is on Stud
   the difference.
 * `plots.py` -- the figures.
 * `run.py` -- everything, saved.
+* `overview.ipynb` -- walks through it all. Shows without saving.
 
 **Differences from the paper.** Our rating is given right after each answer and is about that
 answer. The paper's was given days before the exam, about a similar question. We have 145 answers
@@ -32,5 +33,5 @@ higher AUC for the model does not mean it knows better than the person what the 
 
 The model is the paper's, fitted on all of Study 1 and applied to Study 2 unchanged. Study 2 has no
 validation half; nothing here is chosen by its score. Outputs go to
-`reports/explorations/self_assessment/`.
+`reports/explorations/self_assessment_lindsey_2015/`.
 """

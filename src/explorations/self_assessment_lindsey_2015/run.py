@@ -1,6 +1,6 @@
 """Every table and figure of this exploration, saved.
 
-    python -m src.explorations.self_assessment.run
+    python -m src.explorations.self_assessment_lindsey_2015.run
 
 Run from the repo root. Under a minute.
 """
@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from typing import Any, Dict, Optional
 
-from src.explorations.self_assessment import per_person, plots, replication
-from src.explorations.self_assessment.data import load
+from src.explorations.self_assessment_lindsey_2015 import per_person, plots, replication
+from src.explorations.self_assessment_lindsey_2015.data import load
 from src.lib.plotting.output import save_output
 from src.modeling.provenance import MODEL_FAMILY_COL, model_folder
 
